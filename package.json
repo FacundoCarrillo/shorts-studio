@@ -1,0 +1,19 @@
+{
+  "name": "shorts-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estudio automatizado de YouTube Shorts / Reels / TikTok (9:16)",
+  "scripts": {
+    "render": "node --max-semi-space-size=4 scripts/render-video.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.242",
+    "@remotion/renderer": "^4.0.242",
+    "ffmpeg-static": "^5.2.0",
+    "node-edge-tts": "^1.2.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.242",
+    "ws": "^8.18.0"
+  }
+}

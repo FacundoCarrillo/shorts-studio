@@ -1,0 +1,2671 @@
+{
+  "storySlug": "estacionamiento-diplomatico-25d",
+  "storyTitle": "El Estacionamiento Diplomático",
+  "voice": "es-AR-TomasNeural",
+  "rate": "+18%",
+  "pitch": "-2Hz",
+  "fps": 30,
+  "totalDurationSec": 58.265,
+  "totalFrames": 1748,
+  "sceneCount": 22,
+  "wordCount": 225,
+  "scenes": [
+    {
+      "index": 0,
+      "id": "s01",
+      "beat": "premisa",
+      "camera": "pan-right",
+      "env": "bedroom",
+      "prop": "bed_alarm",
+      "text": "Bruno estaba agotado de nunca encontrar lugar para estacionar.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 520,
+          "y": 1210,
+          "scale": 1,
+          "emotion": "exhausted",
+          "action": "idle",
+          "flip": false
+        }
+      ],
+      "startSec": 0.06,
+      "endSec": 2.485,
+      "durationSec": 2.425,
+      "startFrame": 0,
+      "endFrame": 75
+    },
+    {
+      "index": 1,
+      "id": "s02",
+      "beat": "premisa",
+      "camera": "crash-zoom-in",
+      "env": "kitchen_hall",
+      "prop": "paint_bucket",
+      "text": "Así que agarró pintura blanca de su casa y salió decidido.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 540,
+          "y": 1230,
+          "scale": 1.02,
+          "emotion": "smirk",
+          "action": "holding_roller",
+          "flip": false
+        }
+      ],
+      "startSec": 2.485,
+      "endSec": 5.14,
+      "durationSec": 2.655,
+      "startFrame": 75,
+      "endFrame": 154
+    },
+    {
+      "index": 2,
+      "id": "s03",
+      "beat": "premisa",
+      "camera": "low-angle",
+      "env": "house_front_street",
+      "prop": "painted_spot",
+      "text": "En la puerta dibujó un recuadro con un código oficial inventado.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 650,
+          "y": 1240,
+          "scale": 0.98,
+          "emotion": "smirk",
+          "action": "painting",
+          "flip": true
+        }
+      ],
+      "startSec": 5.14,
+      "endSec": 7.805,
+      "durationSec": 2.665,
+      "startFrame": 154,
+      "endFrame": 234
+    },
+    {
+      "index": 3,
+      "id": "s04",
+      "beat": "premisa",
+      "camera": "pan-left",
+      "env": "living_room",
+      "prop": "window_peek",
+      "text": "Desde su sillón vio que ningún vecino se animaba a usarlo.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 460,
+          "y": 1215,
+          "scale": 1,
+          "emotion": "smirk",
+          "action": "coffee",
+          "flip": false
+        }
+      ],
+      "startSec": 7.805,
+      "endSec": 10.29,
+      "durationSec": 2.485,
+      "startFrame": 234,
+      "endFrame": 309
+    },
+    {
+      "index": 4,
+      "id": "s05",
+      "beat": "escalada_1",
+      "camera": "pan-right",
+      "env": "house_front_street",
+      "prop": "painted_spot",
+      "text": "Tres días después pasó un policía revisando toda la cuadra.",
+      "actors": [
+        {
+          "role": "police",
+          "x": 420,
+          "y": 1235,
+          "scale": 1,
+          "emotion": "confused",
+          "action": "walking",
+          "flip": false
+        }
+      ],
+      "startSec": 10.29,
+      "endSec": 12.915,
+      "durationSec": 2.625,
+      "startFrame": 309,
+      "endFrame": 387
+    },
+    {
+      "index": 5,
+      "id": "s06",
+      "beat": "escalada_1",
+      "camera": "crash-zoom-in",
+      "env": "house_front_street",
+      "prop": "clipboard_alert",
+      "text": "No encontró ese código en su base y entró en pánico.",
+      "actors": [
+        {
+          "role": "police",
+          "x": 540,
+          "y": 1235,
+          "scale": 1.04,
+          "emotion": "shocked",
+          "action": "panicking",
+          "flip": false
+        }
+      ],
+      "startSec": 12.915,
+      "endSec": 15.13,
+      "durationSec": 2.215,
+      "startFrame": 387,
+      "endFrame": 454
+    },
+    {
+      "index": 6,
+      "id": "s07",
+      "beat": "escalada_1",
+      "camera": "low-angle",
+      "env": "house_front_street",
+      "prop": "velvet_barriers",
+      "text": "Creyó que era zona diplomática secreta y puso vallas oficiales.",
+      "actors": [
+        {
+          "role": "police",
+          "x": 330,
+          "y": 1240,
+          "scale": 0.96,
+          "emotion": "angry",
+          "action": "pointing",
+          "flip": false
+        },
+        {
+          "role": "police",
+          "x": 750,
+          "y": 1240,
+          "scale": 0.96,
+          "emotion": "neutral",
+          "action": "guarding",
+          "flip": true
+        }
+      ],
+      "startSec": 15.13,
+      "endSec": 17.975,
+      "durationSec": 2.845,
+      "startFrame": 454,
+      "endFrame": 539
+    },
+    {
+      "index": 7,
+      "id": "s08",
+      "beat": "escalada_1",
+      "camera": "crash-zoom-in",
+      "env": "bedroom",
+      "prop": "siren_window_glow",
+      "text": "Al despertar, Bruno vio dos patrulleros custodiando su pintura.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 540,
+          "y": 1215,
+          "scale": 1.02,
+          "emotion": "shocked",
+          "action": "panicking",
+          "flip": false
+        }
+      ],
+      "startSec": 17.975,
+      "endSec": 20.64,
+      "durationSec": 2.665,
+      "startFrame": 539,
+      "endFrame": 619
+    },
+    {
+      "index": 8,
+      "id": "s09",
+      "beat": "escalada_2",
+      "camera": "camera-shake",
+      "env": "ministry_office",
+      "prop": "office_papers",
+      "text": "El error subió al ministerio y nadie quiso quedar pegado.",
+      "actors": [
+        {
+          "role": "minister",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.04,
+          "emotion": "shocked",
+          "action": "panicking",
+          "flip": false
+        },
+        {
+          "role": "police",
+          "x": 260,
+          "y": 1235,
+          "scale": 0.94,
+          "emotion": "confused",
+          "action": "guarding",
+          "flip": false
+        }
+      ],
+      "startSec": 20.64,
+      "endSec": 23.105,
+      "durationSec": 2.465,
+      "startFrame": 619,
+      "endFrame": 693
+    },
+    {
+      "index": 9,
+      "id": "s10",
+      "beat": "escalada_2",
+      "camera": "crash-zoom-in",
+      "env": "ministry_office",
+      "prop": "official_stamp",
+      "text": "Para taparlo firmaron que ese recuadro era territorio extranjero.",
+      "actors": [
+        {
+          "role": "minister",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.04,
+          "emotion": "angry",
+          "action": "stamping",
+          "flip": false
+        }
+      ],
+      "startSec": 23.105,
+      "endSec": 26.04,
+      "durationSec": 2.935,
+      "startFrame": 693,
+      "endFrame": 781
+    },
+    {
+      "index": 10,
+      "id": "s11",
+      "beat": "escalada_2",
+      "camera": "low-angle",
+      "env": "house_front_street",
+      "prop": "velvet_barriers",
+      "text": "Esa misma tarde frenaron limusinas negras frente a su puerta.",
+      "actors": [
+        {
+          "role": "police",
+          "x": 320,
+          "y": 1240,
+          "scale": 0.96,
+          "emotion": "neutral",
+          "action": "guarding",
+          "flip": false
+        },
+        {
+          "role": "minister",
+          "x": 740,
+          "y": 1240,
+          "scale": 0.98,
+          "emotion": "smirk",
+          "action": "walking",
+          "flip": true
+        }
+      ],
+      "startSec": 26.04,
+      "endSec": 28.725,
+      "durationSec": 2.685,
+      "startFrame": 781,
+      "endFrame": 862
+    },
+    {
+      "index": 11,
+      "id": "s12",
+      "beat": "escalada_2",
+      "camera": "pan-left",
+      "env": "house_front_street",
+      "prop": "tv_live",
+      "text": "Los noticieros transmitían en vivo desde la vereda de Bruno.",
+      "actors": [
+        {
+          "role": "reporter",
+          "x": 340,
+          "y": 1235,
+          "scale": 0.98,
+          "emotion": "shocked",
+          "action": "mic",
+          "flip": false
+        },
+        {
+          "role": "police",
+          "x": 700,
+          "y": 1235,
+          "scale": 0.96,
+          "emotion": "neutral",
+          "action": "guarding",
+          "flip": true
+        }
+      ],
+      "startSec": 28.725,
+      "endSec": 31.23,
+      "durationSec": 2.505,
+      "startFrame": 862,
+      "endFrame": 937
+    },
+    {
+      "index": 12,
+      "id": "s13",
+      "beat": "escalada_3",
+      "camera": "pan-right",
+      "env": "kitchen_hall",
+      "prop": "fridge_open_note",
+      "text": "Bruno abrió la heladera, buscó sus llaves y salió en pantuflas.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 500,
+          "y": 1230,
+          "scale": 1,
+          "emotion": "exhausted",
+          "action": "walking",
+          "flip": false
+        }
+      ],
+      "startSec": 31.23,
+      "endSec": 33.875,
+      "durationSec": 2.645,
+      "startFrame": 937,
+      "endFrame": 1016
+    },
+    {
+      "index": 13,
+      "id": "s14",
+      "beat": "escalada_3",
+      "camera": "low-angle",
+      "env": "house_front_street",
+      "prop": "velvet_barriers",
+      "text": "Tres policías le exigieron pasaporte para pisar su propia vereda.",
+      "actors": [
+        {
+          "role": "police",
+          "x": 290,
+          "y": 1240,
+          "scale": 1,
+          "emotion": "angry",
+          "action": "blocking",
+          "flip": false
+        },
+        {
+          "role": "police",
+          "x": 540,
+          "y": 1245,
+          "scale": 1.06,
+          "emotion": "angry",
+          "action": "blocking",
+          "flip": false
+        },
+        {
+          "role": "police",
+          "x": 790,
+          "y": 1240,
+          "scale": 1,
+          "emotion": "neutral",
+          "action": "guarding",
+          "flip": true
+        }
+      ],
+      "startSec": 33.875,
+      "endSec": 36.68,
+      "durationSec": 2.805,
+      "startFrame": 1016,
+      "endFrame": 1100
+    },
+    {
+      "index": 14,
+      "id": "s15",
+      "beat": "escalada_3",
+      "camera": "camera-shake",
+      "env": "house_front_street",
+      "prop": "glass_dome",
+      "text": "Incluso instalaron una cúpula blindada sobre la pintura barata.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 250,
+          "y": 1240,
+          "scale": 0.96,
+          "emotion": "shocked",
+          "action": "panicking",
+          "flip": false
+        },
+        {
+          "role": "police",
+          "x": 830,
+          "y": 1240,
+          "scale": 0.96,
+          "emotion": "neutral",
+          "action": "guarding",
+          "flip": true
+        }
+      ],
+      "startSec": 36.68,
+      "endSec": 39.555,
+      "durationSec": 2.875,
+      "startFrame": 1100,
+      "endFrame": 1187
+    },
+    {
+      "index": 15,
+      "id": "s16",
+      "beat": "escalada_3",
+      "camera": "crash-zoom-in",
+      "env": "ministry_office",
+      "prop": "money_stacks",
+      "text": "Y aprobaron millones del presupuesto para lustrar la línea blanca.",
+      "actors": [
+        {
+          "role": "minister",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.04,
+          "emotion": "smirk",
+          "action": "celebrating",
+          "flip": false
+        }
+      ],
+      "startSec": 39.555,
+      "endSec": 42.22,
+      "durationSec": 2.665,
+      "startFrame": 1187,
+      "endFrame": 1267
+    },
+    {
+      "index": 16,
+      "id": "s17",
+      "beat": "climax",
+      "camera": "pan-left",
+      "env": "living_room",
+      "prop": "giant_fine",
+      "text": "Esa tarde le clavaron una multa millonaria bajo la puerta.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.02,
+          "emotion": "angry",
+          "action": "panicking",
+          "flip": false
+        }
+      ],
+      "startSec": 42.22,
+      "endSec": 44.675,
+      "durationSec": 2.455,
+      "startFrame": 1267,
+      "endFrame": 1340
+    },
+    {
+      "index": 17,
+      "id": "s18",
+      "beat": "climax",
+      "camera": "crash-zoom-in",
+      "env": "living_room",
+      "prop": "giant_fine",
+      "text": "Lo acusaban de estacionar sin visa frente a su propio living.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.05,
+          "emotion": "angry",
+          "action": "pointing",
+          "flip": false
+        }
+      ],
+      "startSec": 44.675,
+      "endSec": 47.15,
+      "durationSec": 2.475,
+      "startFrame": 1340,
+      "endFrame": 1414
+    },
+    {
+      "index": 18,
+      "id": "s19",
+      "beat": "climax",
+      "camera": "low-angle",
+      "env": "house_front_street",
+      "prop": "rain_washout",
+      "text": "Pero esa noche una tormenta lavó toda la pintura del piso.",
+      "actors": [],
+      "startSec": 47.15,
+      "endSec": 49.605,
+      "durationSec": 2.455,
+      "startFrame": 1414,
+      "endFrame": 1488
+    },
+    {
+      "index": 19,
+      "id": "s20",
+      "beat": "giro",
+      "camera": "camera-shake",
+      "env": "house_front_street",
+      "prop": "stolen_outline",
+      "text": "La policía juró que un ladrón profesional se había robado la embajada.",
+      "actors": [
+        {
+          "role": "police",
+          "x": 320,
+          "y": 1240,
+          "scale": 0.98,
+          "emotion": "shocked",
+          "action": "panicking",
+          "flip": false
+        },
+        {
+          "role": "thief",
+          "x": 730,
+          "y": 1230,
+          "scale": 0.98,
+          "emotion": "smirk",
+          "action": "sneaking",
+          "flip": false
+        }
+      ],
+      "startSec": 49.605,
+      "endSec": 52.61,
+      "durationSec": 3.005,
+      "startFrame": 1488,
+      "endFrame": 1578
+    },
+    {
+      "index": 20,
+      "id": "s21",
+      "beat": "giro",
+      "camera": "crash-zoom-in",
+      "env": "ministry_office",
+      "prop": "official_stamp",
+      "text": "Para ocultar el papelón mundial tomaron una medida desesperada.",
+      "actors": [
+        {
+          "role": "minister",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.04,
+          "emotion": "shocked",
+          "action": "stamping",
+          "flip": false
+        }
+      ],
+      "startSec": 52.61,
+      "endSec": 55.305,
+      "durationSec": 2.695,
+      "startFrame": 1578,
+      "endFrame": 1659
+    },
+    {
+      "index": 21,
+      "id": "s22",
+      "beat": "giro",
+      "camera": "pan-right",
+      "env": "living_room",
+      "prop": "money_stacks",
+      "text": "Nombraron a Bruno embajador con sueldo en dólares desde su sillón.",
+      "actors": [
+        {
+          "role": "dad",
+          "x": 520,
+          "y": 1215,
+          "scale": 1.06,
+          "emotion": "smirk",
+          "action": "celebrating",
+          "flip": false
+        },
+        {
+          "role": "police",
+          "x": 230,
+          "y": 1235,
+          "scale": 0.92,
+          "emotion": "neutral",
+          "action": "guarding",
+          "flip": false
+        },
+        {
+          "role": "minister",
+          "x": 830,
+          "y": 1235,
+          "scale": 0.92,
+          "emotion": "exhausted",
+          "action": "idle",
+          "flip": true
+        }
+      ],
+      "startSec": 55.305,
+      "endSec": 58.265,
+      "durationSec": 2.96,
+      "startFrame": 1659,
+      "endFrame": 1748
+    }
+  ],
+  "wordTimestamps": [
+    {
+      "index": 0,
+      "word": "Bruno",
+      "sceneId": "s01",
+      "startSec": 0.06,
+      "endSec": 0.3,
+      "startFrame": 2,
+      "endFrame": 9
+    },
+    {
+      "index": 1,
+      "word": "estaba",
+      "sceneId": "s01",
+      "startSec": 0.3,
+      "endSec": 0.554,
+      "startFrame": 9,
+      "endFrame": 17
+    },
+    {
+      "index": 2,
+      "word": "agotado",
+      "sceneId": "s01",
+      "startSec": 0.554,
+      "endSec": 0.882,
+      "startFrame": 17,
+      "endFrame": 26
+    },
+    {
+      "index": 3,
+      "word": "de",
+      "sceneId": "s01",
+      "startSec": 0.935,
+      "endSec": 1.025,
+      "startFrame": 28,
+      "endFrame": 30
+    },
+    {
+      "index": 4,
+      "word": "nunca",
+      "sceneId": "s01",
+      "startSec": 0.999,
+      "endSec": 1.189,
+      "startFrame": 30,
+      "endFrame": 36
+    },
+    {
+      "index": 5,
+      "word": "encontrar",
+      "sceneId": "s01",
+      "startSec": 1.19,
+      "endSec": 1.55,
+      "startFrame": 36,
+      "endFrame": 47
+    },
+    {
+      "index": 6,
+      "word": "lugar",
+      "sceneId": "s01",
+      "startSec": 1.55,
+      "endSec": 1.814,
+      "startFrame": 47,
+      "endFrame": 54
+    },
+    {
+      "index": 7,
+      "word": "para",
+      "sceneId": "s01",
+      "startSec": 1.878,
+      "endSec": 1.973,
+      "startFrame": 56,
+      "endFrame": 59
+    },
+    {
+      "index": 8,
+      "word": "estacionar.",
+      "sceneId": "s01",
+      "startSec": 1.984,
+      "endSec": 2.397,
+      "startFrame": 60,
+      "endFrame": 72
+    },
+    {
+      "index": 9,
+      "word": "Así",
+      "sceneId": "s02",
+      "startSec": 2.485,
+      "endSec": 2.662,
+      "startFrame": 75,
+      "endFrame": 80
+    },
+    {
+      "index": 10,
+      "word": "que",
+      "sceneId": "s02",
+      "startSec": 2.715,
+      "endSec": 2.805,
+      "startFrame": 81,
+      "endFrame": 83
+    },
+    {
+      "index": 11,
+      "word": "agarró",
+      "sceneId": "s02",
+      "startSec": 2.768,
+      "endSec": 3.043,
+      "startFrame": 83,
+      "endFrame": 91
+    },
+    {
+      "index": 12,
+      "word": "pintura",
+      "sceneId": "s02",
+      "startSec": 3.107,
+      "endSec": 3.414,
+      "startFrame": 93,
+      "endFrame": 102
+    },
+    {
+      "index": 13,
+      "word": "blanca",
+      "sceneId": "s02",
+      "startSec": 3.446,
+      "endSec": 3.71,
+      "startFrame": 103,
+      "endFrame": 111
+    },
+    {
+      "index": 14,
+      "word": "de",
+      "sceneId": "s02",
+      "startSec": 3.742,
+      "endSec": 3.832,
+      "startFrame": 112,
+      "endFrame": 114
+    },
+    {
+      "index": 15,
+      "word": "su",
+      "sceneId": "s02",
+      "startSec": 3.806,
+      "endSec": 3.901,
+      "startFrame": 114,
+      "endFrame": 117
+    },
+    {
+      "index": 16,
+      "word": "casa",
+      "sceneId": "s02",
+      "startSec": 3.965,
+      "endSec": 4.251,
+      "startFrame": 119,
+      "endFrame": 128
+    },
+    {
+      "index": 17,
+      "word": "y",
+      "sceneId": "s02",
+      "startSec": 4.304,
+      "endSec": 4.394,
+      "startFrame": 129,
+      "endFrame": 131
+    },
+    {
+      "index": 18,
+      "word": "salió",
+      "sceneId": "s02",
+      "startSec": 4.367,
+      "endSec": 4.579,
+      "startFrame": 131,
+      "endFrame": 137
+    },
+    {
+      "index": 19,
+      "word": "decidido.",
+      "sceneId": "s02",
+      "startSec": 4.611,
+      "endSec": 5.077,
+      "startFrame": 138,
+      "endFrame": 152
+    },
+    {
+      "index": 20,
+      "word": "En",
+      "sceneId": "s03",
+      "startSec": 5.14,
+      "endSec": 5.23,
+      "startFrame": 154,
+      "endFrame": 155
+    },
+    {
+      "index": 21,
+      "word": "la",
+      "sceneId": "s03",
+      "startSec": 5.178,
+      "endSec": 5.274,
+      "startFrame": 155,
+      "endFrame": 158
+    },
+    {
+      "index": 22,
+      "word": "puerta",
+      "sceneId": "s03",
+      "startSec": 5.337,
+      "endSec": 5.56,
+      "startFrame": 160,
+      "endFrame": 167
+    },
+    {
+      "index": 23,
+      "word": "dibujó",
+      "sceneId": "s03",
+      "startSec": 5.581,
+      "endSec": 5.909,
+      "startFrame": 167,
+      "endFrame": 177
+    },
+    {
+      "index": 24,
+      "word": "un",
+      "sceneId": "s03",
+      "startSec": 5.909,
+      "endSec": 6.015,
+      "startFrame": 177,
+      "endFrame": 180
+    },
+    {
+      "index": 25,
+      "word": "recuadro",
+      "sceneId": "s03",
+      "startSec": 6.036,
+      "endSec": 6.407,
+      "startFrame": 181,
+      "endFrame": 192
+    },
+    {
+      "index": 26,
+      "word": "con",
+      "sceneId": "s03",
+      "startSec": 6.46,
+      "endSec": 6.566,
+      "startFrame": 194,
+      "endFrame": 197
+    },
+    {
+      "index": 27,
+      "word": "un",
+      "sceneId": "s03",
+      "startSec": 6.587,
+      "endSec": 6.704,
+      "startFrame": 198,
+      "endFrame": 201
+    },
+    {
+      "index": 28,
+      "word": "código",
+      "sceneId": "s03",
+      "startSec": 6.714,
+      "endSec": 6.947,
+      "startFrame": 201,
+      "endFrame": 208
+    },
+    {
+      "index": 29,
+      "word": "oficial",
+      "sceneId": "s03",
+      "startSec": 6.947,
+      "endSec": 7.255,
+      "startFrame": 208,
+      "endFrame": 218
+    },
+    {
+      "index": 30,
+      "word": "inventado.",
+      "sceneId": "s03",
+      "startSec": 7.265,
+      "endSec": 7.731,
+      "startFrame": 218,
+      "endFrame": 232
+    },
+    {
+      "index": 31,
+      "word": "Desde",
+      "sceneId": "s04",
+      "startSec": 7.805,
+      "endSec": 7.993,
+      "startFrame": 234,
+      "endFrame": 240
+    },
+    {
+      "index": 32,
+      "word": "su",
+      "sceneId": "s04",
+      "startSec": 8.004,
+      "endSec": 8.099,
+      "startFrame": 240,
+      "endFrame": 243
+    },
+    {
+      "index": 33,
+      "word": "sillón",
+      "sceneId": "s04",
+      "startSec": 8.12,
+      "endSec": 8.395,
+      "startFrame": 244,
+      "endFrame": 252
+    },
+    {
+      "index": 34,
+      "word": "vio",
+      "sceneId": "s04",
+      "startSec": 8.459,
+      "endSec": 8.586,
+      "startFrame": 254,
+      "endFrame": 258
+    },
+    {
+      "index": 35,
+      "word": "que",
+      "sceneId": "s04",
+      "startSec": 8.639,
+      "endSec": 8.703,
+      "startFrame": 259,
+      "endFrame": 261
+    },
+    {
+      "index": 36,
+      "word": "ningún",
+      "sceneId": "s04",
+      "startSec": 8.724,
+      "endSec": 8.946,
+      "startFrame": 262,
+      "endFrame": 268
+    },
+    {
+      "index": 37,
+      "word": "vecino",
+      "sceneId": "s04",
+      "startSec": 8.989,
+      "endSec": 9.317,
+      "startFrame": 270,
+      "endFrame": 280
+    },
+    {
+      "index": 38,
+      "word": "se",
+      "sceneId": "s04",
+      "startSec": 9.328,
+      "endSec": 9.423,
+      "startFrame": 280,
+      "endFrame": 283
+    },
+    {
+      "index": 39,
+      "word": "animaba",
+      "sceneId": "s04",
+      "startSec": 9.423,
+      "endSec": 9.751,
+      "startFrame": 283,
+      "endFrame": 293
+    },
+    {
+      "index": 40,
+      "word": "a",
+      "sceneId": "s04",
+      "startSec": 9.751,
+      "endSec": 9.841,
+      "startFrame": 293,
+      "endFrame": 295
+    },
+    {
+      "index": 41,
+      "word": "usarlo.",
+      "sceneId": "s04",
+      "startSec": 9.826,
+      "endSec": 10.228,
+      "startFrame": 295,
+      "endFrame": 307
+    },
+    {
+      "index": 42,
+      "word": "Tres",
+      "sceneId": "s05",
+      "startSec": 10.29,
+      "endSec": 10.403,
+      "startFrame": 309,
+      "endFrame": 312
+    },
+    {
+      "index": 43,
+      "word": "días",
+      "sceneId": "s05",
+      "startSec": 10.446,
+      "endSec": 10.647,
+      "startFrame": 313,
+      "endFrame": 319
+    },
+    {
+      "index": 44,
+      "word": "después",
+      "sceneId": "s05",
+      "startSec": 10.647,
+      "endSec": 10.954,
+      "startFrame": 319,
+      "endFrame": 329
+    },
+    {
+      "index": 45,
+      "word": "pasó",
+      "sceneId": "s05",
+      "startSec": 11.007,
+      "endSec": 11.219,
+      "startFrame": 330,
+      "endFrame": 337
+    },
+    {
+      "index": 46,
+      "word": "un",
+      "sceneId": "s05",
+      "startSec": 11.219,
+      "endSec": 11.325,
+      "startFrame": 337,
+      "endFrame": 340
+    },
+    {
+      "index": 47,
+      "word": "policía",
+      "sceneId": "s05",
+      "startSec": 11.335,
+      "endSec": 11.695,
+      "startFrame": 340,
+      "endFrame": 351
+    },
+    {
+      "index": 48,
+      "word": "revisando",
+      "sceneId": "s05",
+      "startSec": 11.717,
+      "endSec": 12.14,
+      "startFrame": 352,
+      "endFrame": 364
+    },
+    {
+      "index": 49,
+      "word": "toda",
+      "sceneId": "s05",
+      "startSec": 12.215,
+      "endSec": 12.384,
+      "startFrame": 366,
+      "endFrame": 372
+    },
+    {
+      "index": 50,
+      "word": "la",
+      "sceneId": "s05",
+      "startSec": 12.405,
+      "endSec": 12.469,
+      "startFrame": 372,
+      "endFrame": 374
+    },
+    {
+      "index": 51,
+      "word": "cuadra.",
+      "sceneId": "s05",
+      "startSec": 12.532,
+      "endSec": 12.85,
+      "startFrame": 376,
+      "endFrame": 385
+    },
+    {
+      "index": 52,
+      "word": "No",
+      "sceneId": "s06",
+      "startSec": 12.915,
+      "endSec": 12.996,
+      "startFrame": 387,
+      "endFrame": 390
+    },
+    {
+      "index": 53,
+      "word": "encontró",
+      "sceneId": "s06",
+      "startSec": 12.996,
+      "endSec": 13.377,
+      "startFrame": 390,
+      "endFrame": 401
+    },
+    {
+      "index": 54,
+      "word": "ese",
+      "sceneId": "s06",
+      "startSec": 13.388,
+      "endSec": 13.536,
+      "startFrame": 402,
+      "endFrame": 406
+    },
+    {
+      "index": 55,
+      "word": "código",
+      "sceneId": "s06",
+      "startSec": 13.589,
+      "endSec": 13.843,
+      "startFrame": 408,
+      "endFrame": 415
+    },
+    {
+      "index": 56,
+      "word": "en",
+      "sceneId": "s06",
+      "startSec": 13.843,
+      "endSec": 13.907,
+      "startFrame": 415,
+      "endFrame": 417
+    },
+    {
+      "index": 57,
+      "word": "su",
+      "sceneId": "s06",
+      "startSec": 13.907,
+      "endSec": 14.002,
+      "startFrame": 417,
+      "endFrame": 420
+    },
+    {
+      "index": 58,
+      "word": "base",
+      "sceneId": "s06",
+      "startSec": 14.023,
+      "endSec": 14.299,
+      "startFrame": 421,
+      "endFrame": 429
+    },
+    {
+      "index": 59,
+      "word": "y",
+      "sceneId": "s06",
+      "startSec": 14.299,
+      "endSec": 14.384,
+      "startFrame": 429,
+      "endFrame": 432
+    },
+    {
+      "index": 60,
+      "word": "entró",
+      "sceneId": "s06",
+      "startSec": 14.384,
+      "endSec": 14.617,
+      "startFrame": 432,
+      "endFrame": 439
+    },
+    {
+      "index": 61,
+      "word": "en",
+      "sceneId": "s06",
+      "startSec": 14.617,
+      "endSec": 14.712,
+      "startFrame": 439,
+      "endFrame": 441
+    },
+    {
+      "index": 62,
+      "word": "pánico.",
+      "sceneId": "s06",
+      "startSec": 14.733,
+      "endSec": 15.061,
+      "startFrame": 442,
+      "endFrame": 452
+    },
+    {
+      "index": 63,
+      "word": "Creyó",
+      "sceneId": "s07",
+      "startSec": 15.13,
+      "endSec": 15.349,
+      "startFrame": 454,
+      "endFrame": 460
+    },
+    {
+      "index": 64,
+      "word": "que",
+      "sceneId": "s07",
+      "startSec": 15.412,
+      "endSec": 15.497,
+      "startFrame": 462,
+      "endFrame": 465
+    },
+    {
+      "index": 65,
+      "word": "era",
+      "sceneId": "s07",
+      "startSec": 15.497,
+      "endSec": 15.666,
+      "startFrame": 465,
+      "endFrame": 470
+    },
+    {
+      "index": 66,
+      "word": "zona",
+      "sceneId": "s07",
+      "startSec": 15.677,
+      "endSec": 15.878,
+      "startFrame": 470,
+      "endFrame": 476
+    },
+    {
+      "index": 67,
+      "word": "diplomática",
+      "sceneId": "s07",
+      "startSec": 15.91,
+      "endSec": 16.44,
+      "startFrame": 477,
+      "endFrame": 493
+    },
+    {
+      "index": 68,
+      "word": "secreta",
+      "sceneId": "s07",
+      "startSec": 16.461,
+      "endSec": 16.842,
+      "startFrame": 494,
+      "endFrame": 505
+    },
+    {
+      "index": 69,
+      "word": "y",
+      "sceneId": "s07",
+      "startSec": 16.863,
+      "endSec": 16.953,
+      "startFrame": 506,
+      "endFrame": 509
+    },
+    {
+      "index": 70,
+      "word": "puso",
+      "sceneId": "s07",
+      "startSec": 16.99,
+      "endSec": 17.181,
+      "startFrame": 510,
+      "endFrame": 515
+    },
+    {
+      "index": 71,
+      "word": "vallas",
+      "sceneId": "s07",
+      "startSec": 17.213,
+      "endSec": 17.467,
+      "startFrame": 516,
+      "endFrame": 524
+    },
+    {
+      "index": 72,
+      "word": "oficiales.",
+      "sceneId": "s07",
+      "startSec": 17.467,
+      "endSec": 17.95,
+      "startFrame": 524,
+      "endFrame": 538
+    },
+    {
+      "index": 73,
+      "word": "Al",
+      "sceneId": "s08",
+      "startSec": 17.975,
+      "endSec": 18.065,
+      "startFrame": 539,
+      "endFrame": 542
+    },
+    {
+      "index": 74,
+      "word": "despertar,",
+      "sceneId": "s08",
+      "startSec": 18.056,
+      "endSec": 18.522,
+      "startFrame": 542,
+      "endFrame": 556
+    },
+    {
+      "index": 75,
+      "word": "Bruno",
+      "sceneId": "s08",
+      "startSec": 18.595,
+      "endSec": 18.799,
+      "startFrame": 558,
+      "endFrame": 564
+    },
+    {
+      "index": 76,
+      "word": "vio",
+      "sceneId": "s08",
+      "startSec": 18.83,
+      "endSec": 18.947,
+      "startFrame": 565,
+      "endFrame": 568
+    },
+    {
+      "index": 77,
+      "word": "dos",
+      "sceneId": "s08",
+      "startSec": 18.979,
+      "endSec": 19.116,
+      "startFrame": 569,
+      "endFrame": 573
+    },
+    {
+      "index": 78,
+      "word": "patrulleros",
+      "sceneId": "s08",
+      "startSec": 19.18,
+      "endSec": 19.614,
+      "startFrame": 575,
+      "endFrame": 588
+    },
+    {
+      "index": 79,
+      "word": "custodiando",
+      "sceneId": "s08",
+      "startSec": 19.667,
+      "endSec": 20.062,
+      "startFrame": 590,
+      "endFrame": 602
+    },
+    {
+      "index": 80,
+      "word": "su",
+      "sceneId": "s08",
+      "startSec": 20.073,
+      "endSec": 20.157,
+      "startFrame": 602,
+      "endFrame": 605
+    },
+    {
+      "index": 81,
+      "word": "pintura.",
+      "sceneId": "s08",
+      "startSec": 20.21,
+      "endSec": 20.571,
+      "startFrame": 606,
+      "endFrame": 617
+    },
+    {
+      "index": 82,
+      "word": "El",
+      "sceneId": "s09",
+      "startSec": 20.64,
+      "endSec": 20.73,
+      "startFrame": 619,
+      "endFrame": 622
+    },
+    {
+      "index": 83,
+      "word": "error",
+      "sceneId": "s09",
+      "startSec": 20.721,
+      "endSec": 20.965,
+      "startFrame": 622,
+      "endFrame": 629
+    },
+    {
+      "index": 84,
+      "word": "subió",
+      "sceneId": "s09",
+      "startSec": 20.986,
+      "endSec": 21.272,
+      "startFrame": 630,
+      "endFrame": 638
+    },
+    {
+      "index": 85,
+      "word": "al",
+      "sceneId": "s09",
+      "startSec": 21.272,
+      "endSec": 21.362,
+      "startFrame": 638,
+      "endFrame": 640
+    },
+    {
+      "index": 86,
+      "word": "ministerio",
+      "sceneId": "s09",
+      "startSec": 21.346,
+      "endSec": 21.802,
+      "startFrame": 640,
+      "endFrame": 654
+    },
+    {
+      "index": 87,
+      "word": "y",
+      "sceneId": "s09",
+      "startSec": 21.834,
+      "endSec": 21.924,
+      "startFrame": 655,
+      "endFrame": 657
+    },
+    {
+      "index": 88,
+      "word": "nadie",
+      "sceneId": "s09",
+      "startSec": 21.897,
+      "endSec": 22.109,
+      "startFrame": 657,
+      "endFrame": 663
+    },
+    {
+      "index": 89,
+      "word": "quiso",
+      "sceneId": "s09",
+      "startSec": 22.173,
+      "endSec": 22.374,
+      "startFrame": 665,
+      "endFrame": 671
+    },
+    {
+      "index": 90,
+      "word": "quedar",
+      "sceneId": "s09",
+      "startSec": 22.427,
+      "endSec": 22.628,
+      "startFrame": 673,
+      "endFrame": 679
+    },
+    {
+      "index": 91,
+      "word": "pegado.",
+      "sceneId": "s09",
+      "startSec": 22.702,
+      "endSec": 23.031,
+      "startFrame": 681,
+      "endFrame": 691
+    },
+    {
+      "index": 92,
+      "word": "Para",
+      "sceneId": "s10",
+      "startSec": 23.105,
+      "endSec": 23.196,
+      "startFrame": 693,
+      "endFrame": 696
+    },
+    {
+      "index": 93,
+      "word": "taparlo",
+      "sceneId": "s10",
+      "startSec": 23.249,
+      "endSec": 23.546,
+      "startFrame": 697,
+      "endFrame": 706
+    },
+    {
+      "index": 94,
+      "word": "firmaron",
+      "sceneId": "s10",
+      "startSec": 23.567,
+      "endSec": 23.938,
+      "startFrame": 707,
+      "endFrame": 718
+    },
+    {
+      "index": 95,
+      "word": "que",
+      "sceneId": "s10",
+      "startSec": 23.991,
+      "endSec": 24.076,
+      "startFrame": 720,
+      "endFrame": 722
+    },
+    {
+      "index": 96,
+      "word": "ese",
+      "sceneId": "s10",
+      "startSec": 24.097,
+      "endSec": 24.266,
+      "startFrame": 723,
+      "endFrame": 728
+    },
+    {
+      "index": 97,
+      "word": "recuadro",
+      "sceneId": "s10",
+      "startSec": 24.298,
+      "endSec": 24.732,
+      "startFrame": 729,
+      "endFrame": 742
+    },
+    {
+      "index": 98,
+      "word": "era",
+      "sceneId": "s10",
+      "startSec": 24.817,
+      "endSec": 24.976,
+      "startFrame": 745,
+      "endFrame": 749
+    },
+    {
+      "index": 99,
+      "word": "territorio",
+      "sceneId": "s10",
+      "startSec": 25.04,
+      "endSec": 25.442,
+      "startFrame": 751,
+      "endFrame": 763
+    },
+    {
+      "index": 100,
+      "word": "extranjero.",
+      "sceneId": "s10",
+      "startSec": 25.442,
+      "endSec": 25.961,
+      "startFrame": 763,
+      "endFrame": 779
+    },
+    {
+      "index": 101,
+      "word": "Esa",
+      "sceneId": "s11",
+      "startSec": 26.04,
+      "endSec": 26.185,
+      "startFrame": 781,
+      "endFrame": 786
+    },
+    {
+      "index": 102,
+      "word": "misma",
+      "sceneId": "s11",
+      "startSec": 26.217,
+      "endSec": 26.429,
+      "startFrame": 787,
+      "endFrame": 793
+    },
+    {
+      "index": 103,
+      "word": "tarde",
+      "sceneId": "s11",
+      "startSec": 26.492,
+      "endSec": 26.704,
+      "startFrame": 795,
+      "endFrame": 801
+    },
+    {
+      "index": 104,
+      "word": "frenaron",
+      "sceneId": "s11",
+      "startSec": 26.715,
+      "endSec": 27.064,
+      "startFrame": 801,
+      "endFrame": 812
+    },
+    {
+      "index": 105,
+      "word": "limusinas",
+      "sceneId": "s11",
+      "startSec": 27.064,
+      "endSec": 27.53,
+      "startFrame": 812,
+      "endFrame": 826
+    },
+    {
+      "index": 106,
+      "word": "negras",
+      "sceneId": "s11",
+      "startSec": 27.562,
+      "endSec": 27.922,
+      "startFrame": 827,
+      "endFrame": 838
+    },
+    {
+      "index": 107,
+      "word": "frente",
+      "sceneId": "s11",
+      "startSec": 27.943,
+      "endSec": 28.149,
+      "startFrame": 838,
+      "endFrame": 844
+    },
+    {
+      "index": 108,
+      "word": "a",
+      "sceneId": "s11",
+      "startSec": 28.149,
+      "endSec": 28.239,
+      "startFrame": 844,
+      "endFrame": 846
+    },
+    {
+      "index": 109,
+      "word": "su",
+      "sceneId": "s11",
+      "startSec": 28.202,
+      "endSec": 28.276,
+      "startFrame": 846,
+      "endFrame": 848
+    },
+    {
+      "index": 110,
+      "word": "puerta.",
+      "sceneId": "s11",
+      "startSec": 28.34,
+      "endSec": 28.636,
+      "startFrame": 850,
+      "endFrame": 859
+    },
+    {
+      "index": 111,
+      "word": "Los",
+      "sceneId": "s12",
+      "startSec": 28.725,
+      "endSec": 28.806,
+      "startFrame": 862,
+      "endFrame": 864
+    },
+    {
+      "index": 112,
+      "word": "noticieros",
+      "sceneId": "s12",
+      "startSec": 28.828,
+      "endSec": 29.251,
+      "startFrame": 865,
+      "endFrame": 878
+    },
+    {
+      "index": 113,
+      "word": "transmitían",
+      "sceneId": "s12",
+      "startSec": 29.283,
+      "endSec": 29.802,
+      "startFrame": 878,
+      "endFrame": 894
+    },
+    {
+      "index": 114,
+      "word": "en",
+      "sceneId": "s12",
+      "startSec": 29.823,
+      "endSec": 29.887,
+      "startFrame": 895,
+      "endFrame": 897
+    },
+    {
+      "index": 115,
+      "word": "vivo",
+      "sceneId": "s12",
+      "startSec": 29.94,
+      "endSec": 30.141,
+      "startFrame": 898,
+      "endFrame": 904
+    },
+    {
+      "index": 116,
+      "word": "desde",
+      "sceneId": "s12",
+      "startSec": 30.184,
+      "endSec": 30.385,
+      "startFrame": 906,
+      "endFrame": 912
+    },
+    {
+      "index": 117,
+      "word": "la",
+      "sceneId": "s12",
+      "startSec": 30.406,
+      "endSec": 30.469,
+      "startFrame": 912,
+      "endFrame": 914
+    },
+    {
+      "index": 118,
+      "word": "vereda",
+      "sceneId": "s12",
+      "startSec": 30.501,
+      "endSec": 30.745,
+      "startFrame": 915,
+      "endFrame": 922
+    },
+    {
+      "index": 119,
+      "word": "de",
+      "sceneId": "s12",
+      "startSec": 30.787,
+      "endSec": 30.851,
+      "startFrame": 924,
+      "endFrame": 926
+    },
+    {
+      "index": 120,
+      "word": "Bruno.",
+      "sceneId": "s12",
+      "startSec": 30.883,
+      "endSec": 31.158,
+      "startFrame": 926,
+      "endFrame": 935
+    },
+    {
+      "index": 121,
+      "word": "Bruno",
+      "sceneId": "s13",
+      "startSec": 31.23,
+      "endSec": 31.491,
+      "startFrame": 937,
+      "endFrame": 945
+    },
+    {
+      "index": 122,
+      "word": "abrió",
+      "sceneId": "s13",
+      "startSec": 31.491,
+      "endSec": 31.671,
+      "startFrame": 945,
+      "endFrame": 950
+    },
+    {
+      "index": 123,
+      "word": "la",
+      "sceneId": "s13",
+      "startSec": 31.692,
+      "endSec": 31.782,
+      "startFrame": 951,
+      "endFrame": 952
+    },
+    {
+      "index": 124,
+      "word": "heladera,",
+      "sceneId": "s13",
+      "startSec": 31.745,
+      "endSec": 32.169,
+      "startFrame": 952,
+      "endFrame": 965
+    },
+    {
+      "index": 125,
+      "word": "buscó",
+      "sceneId": "s13",
+      "startSec": 32.24,
+      "endSec": 32.45,
+      "startFrame": 967,
+      "endFrame": 973
+    },
+    {
+      "index": 126,
+      "word": "sus",
+      "sceneId": "s13",
+      "startSec": 32.46,
+      "endSec": 32.577,
+      "startFrame": 974,
+      "endFrame": 977
+    },
+    {
+      "index": 127,
+      "word": "llaves",
+      "sceneId": "s13",
+      "startSec": 32.587,
+      "endSec": 32.894,
+      "startFrame": 978,
+      "endFrame": 987
+    },
+    {
+      "index": 128,
+      "word": "y",
+      "sceneId": "s13",
+      "startSec": 32.947,
+      "endSec": 33.011,
+      "startFrame": 988,
+      "endFrame": 990
+    },
+    {
+      "index": 129,
+      "word": "salió",
+      "sceneId": "s13",
+      "startSec": 33.032,
+      "endSec": 33.265,
+      "startFrame": 991,
+      "endFrame": 998
+    },
+    {
+      "index": 130,
+      "word": "en",
+      "sceneId": "s13",
+      "startSec": 33.276,
+      "endSec": 33.361,
+      "startFrame": 998,
+      "endFrame": 1001
+    },
+    {
+      "index": 131,
+      "word": "pantuflas.",
+      "sceneId": "s13",
+      "startSec": 33.371,
+      "endSec": 33.85,
+      "startFrame": 1001,
+      "endFrame": 1015
+    },
+    {
+      "index": 132,
+      "word": "Tres",
+      "sceneId": "s14",
+      "startSec": 33.875,
+      "endSec": 33.966,
+      "startFrame": 1016,
+      "endFrame": 1019
+    },
+    {
+      "index": 133,
+      "word": "policías",
+      "sceneId": "s14",
+      "startSec": 34.019,
+      "endSec": 34.443,
+      "startFrame": 1021,
+      "endFrame": 1033
+    },
+    {
+      "index": 134,
+      "word": "le",
+      "sceneId": "s14",
+      "startSec": 34.475,
+      "endSec": 34.549,
+      "startFrame": 1034,
+      "endFrame": 1036
+    },
+    {
+      "index": 135,
+      "word": "exigieron",
+      "sceneId": "s14",
+      "startSec": 34.549,
+      "endSec": 35.005,
+      "startFrame": 1036,
+      "endFrame": 1050
+    },
+    {
+      "index": 136,
+      "word": "pasaporte",
+      "sceneId": "s14",
+      "startSec": 35.015,
+      "endSec": 35.46,
+      "startFrame": 1050,
+      "endFrame": 1064
+    },
+    {
+      "index": 137,
+      "word": "para",
+      "sceneId": "s14",
+      "startSec": 35.513,
+      "endSec": 35.629,
+      "startFrame": 1065,
+      "endFrame": 1069
+    },
+    {
+      "index": 138,
+      "word": "pisar",
+      "sceneId": "s14",
+      "startSec": 35.682,
+      "endSec": 35.894,
+      "startFrame": 1070,
+      "endFrame": 1077
+    },
+    {
+      "index": 139,
+      "word": "su",
+      "sceneId": "s14",
+      "startSec": 35.916,
+      "endSec": 36.011,
+      "startFrame": 1077,
+      "endFrame": 1080
+    },
+    {
+      "index": 140,
+      "word": "propia",
+      "sceneId": "s14",
+      "startSec": 36.074,
+      "endSec": 36.297,
+      "startFrame": 1082,
+      "endFrame": 1089
+    },
+    {
+      "index": 141,
+      "word": "vereda.",
+      "sceneId": "s14",
+      "startSec": 36.318,
+      "endSec": 36.625,
+      "startFrame": 1090,
+      "endFrame": 1099
+    },
+    {
+      "index": 142,
+      "word": "Incluso",
+      "sceneId": "s15",
+      "startSec": 36.68,
+      "endSec": 37.016,
+      "startFrame": 1100,
+      "endFrame": 1110
+    },
+    {
+      "index": 143,
+      "word": "instalaron",
+      "sceneId": "s15",
+      "startSec": 37.026,
+      "endSec": 37.471,
+      "startFrame": 1111,
+      "endFrame": 1124
+    },
+    {
+      "index": 144,
+      "word": "una",
+      "sceneId": "s15",
+      "startSec": 37.535,
+      "endSec": 37.715,
+      "startFrame": 1126,
+      "endFrame": 1131
+    },
+    {
+      "index": 145,
+      "word": "cúpula",
+      "sceneId": "s15",
+      "startSec": 37.778,
+      "endSec": 38.054,
+      "startFrame": 1133,
+      "endFrame": 1142
+    },
+    {
+      "index": 146,
+      "word": "blindada",
+      "sceneId": "s15",
+      "startSec": 38.086,
+      "endSec": 38.446,
+      "startFrame": 1143,
+      "endFrame": 1153
+    },
+    {
+      "index": 147,
+      "word": "sobre",
+      "sceneId": "s15",
+      "startSec": 38.456,
+      "endSec": 38.647,
+      "startFrame": 1154,
+      "endFrame": 1159
+    },
+    {
+      "index": 148,
+      "word": "la",
+      "sceneId": "s15",
+      "startSec": 38.668,
+      "endSec": 38.742,
+      "startFrame": 1160,
+      "endFrame": 1162
+    },
+    {
+      "index": 149,
+      "word": "pintura",
+      "sceneId": "s15",
+      "startSec": 38.795,
+      "endSec": 39.092,
+      "startFrame": 1164,
+      "endFrame": 1173
+    },
+    {
+      "index": 150,
+      "word": "barata.",
+      "sceneId": "s15",
+      "startSec": 39.124,
+      "endSec": 39.463,
+      "startFrame": 1174,
+      "endFrame": 1184
+    },
+    {
+      "index": 151,
+      "word": "Y",
+      "sceneId": "s16",
+      "startSec": 39.555,
+      "endSec": 39.645,
+      "startFrame": 1187,
+      "endFrame": 1188
+    },
+    {
+      "index": 152,
+      "word": "aprobaron",
+      "sceneId": "s16",
+      "startSec": 39.593,
+      "endSec": 39.975,
+      "startFrame": 1188,
+      "endFrame": 1199
+    },
+    {
+      "index": 153,
+      "word": "millones",
+      "sceneId": "s16",
+      "startSec": 39.996,
+      "endSec": 40.324,
+      "startFrame": 1200,
+      "endFrame": 1210
+    },
+    {
+      "index": 154,
+      "word": "del",
+      "sceneId": "s16",
+      "startSec": 40.335,
+      "endSec": 40.43,
+      "startFrame": 1210,
+      "endFrame": 1213
+    },
+    {
+      "index": 155,
+      "word": "presupuesto",
+      "sceneId": "s16",
+      "startSec": 40.483,
+      "endSec": 40.981,
+      "startFrame": 1214,
+      "endFrame": 1229
+    },
+    {
+      "index": 156,
+      "word": "para",
+      "sceneId": "s16",
+      "startSec": 41.034,
+      "endSec": 41.14,
+      "startFrame": 1231,
+      "endFrame": 1234
+    },
+    {
+      "index": 157,
+      "word": "lustrar",
+      "sceneId": "s16",
+      "startSec": 41.151,
+      "endSec": 41.437,
+      "startFrame": 1235,
+      "endFrame": 1243
+    },
+    {
+      "index": 158,
+      "word": "la",
+      "sceneId": "s16",
+      "startSec": 41.437,
+      "endSec": 41.532,
+      "startFrame": 1243,
+      "endFrame": 1246
+    },
+    {
+      "index": 159,
+      "word": "línea",
+      "sceneId": "s16",
+      "startSec": 41.564,
+      "endSec": 41.786,
+      "startFrame": 1247,
+      "endFrame": 1254
+    },
+    {
+      "index": 160,
+      "word": "blanca.",
+      "sceneId": "s16",
+      "startSec": 41.818,
+      "endSec": 42.136,
+      "startFrame": 1255,
+      "endFrame": 1264
+    },
+    {
+      "index": 161,
+      "word": "Esa",
+      "sceneId": "s17",
+      "startSec": 42.22,
+      "endSec": 42.353,
+      "startFrame": 1267,
+      "endFrame": 1271
+    },
+    {
+      "index": 162,
+      "word": "tarde",
+      "sceneId": "s17",
+      "startSec": 42.417,
+      "endSec": 42.607,
+      "startFrame": 1273,
+      "endFrame": 1278
+    },
+    {
+      "index": 163,
+      "word": "le",
+      "sceneId": "s17",
+      "startSec": 42.629,
+      "endSec": 42.719,
+      "startFrame": 1279,
+      "endFrame": 1282
+    },
+    {
+      "index": 164,
+      "word": "clavaron",
+      "sceneId": "s17",
+      "startSec": 42.735,
+      "endSec": 43.031,
+      "startFrame": 1282,
+      "endFrame": 1291
+    },
+    {
+      "index": 165,
+      "word": "una",
+      "sceneId": "s17",
+      "startSec": 43.074,
+      "endSec": 43.232,
+      "startFrame": 1292,
+      "endFrame": 1297
+    },
+    {
+      "index": 166,
+      "word": "multa",
+      "sceneId": "s17",
+      "startSec": 43.254,
+      "endSec": 43.518,
+      "startFrame": 1298,
+      "endFrame": 1306
+    },
+    {
+      "index": 167,
+      "word": "millonaria",
+      "sceneId": "s17",
+      "startSec": 43.54,
+      "endSec": 43.932,
+      "startFrame": 1306,
+      "endFrame": 1318
+    },
+    {
+      "index": 168,
+      "word": "bajo",
+      "sceneId": "s17",
+      "startSec": 43.953,
+      "endSec": 44.133,
+      "startFrame": 1319,
+      "endFrame": 1324
+    },
+    {
+      "index": 169,
+      "word": "la",
+      "sceneId": "s17",
+      "startSec": 44.165,
+      "endSec": 44.228,
+      "startFrame": 1325,
+      "endFrame": 1327
+    },
+    {
+      "index": 170,
+      "word": "puerta.",
+      "sceneId": "s17",
+      "startSec": 44.292,
+      "endSec": 44.588,
+      "startFrame": 1329,
+      "endFrame": 1338
+    },
+    {
+      "index": 171,
+      "word": "Lo",
+      "sceneId": "s18",
+      "startSec": 44.675,
+      "endSec": 44.765,
+      "startFrame": 1340,
+      "endFrame": 1342
+    },
+    {
+      "index": 172,
+      "word": "acusaban",
+      "sceneId": "s18",
+      "startSec": 44.725,
+      "endSec": 45.159,
+      "startFrame": 1342,
+      "endFrame": 1355
+    },
+    {
+      "index": 173,
+      "word": "de",
+      "sceneId": "s18",
+      "startSec": 45.201,
+      "endSec": 45.291,
+      "startFrame": 1356,
+      "endFrame": 1357
+    },
+    {
+      "index": 174,
+      "word": "estacionar",
+      "sceneId": "s18",
+      "startSec": 45.244,
+      "endSec": 45.636,
+      "startFrame": 1357,
+      "endFrame": 1369
+    },
+    {
+      "index": 175,
+      "word": "sin",
+      "sceneId": "s18",
+      "startSec": 45.657,
+      "endSec": 45.826,
+      "startFrame": 1370,
+      "endFrame": 1375
+    },
+    {
+      "index": 176,
+      "word": "visa",
+      "sceneId": "s18",
+      "startSec": 45.879,
+      "endSec": 46.081,
+      "startFrame": 1376,
+      "endFrame": 1382
+    },
+    {
+      "index": 177,
+      "word": "frente",
+      "sceneId": "s18",
+      "startSec": 46.102,
+      "endSec": 46.345,
+      "startFrame": 1383,
+      "endFrame": 1390
+    },
+    {
+      "index": 178,
+      "word": "a",
+      "sceneId": "s18",
+      "startSec": 46.345,
+      "endSec": 46.435,
+      "startFrame": 1390,
+      "endFrame": 1392
+    },
+    {
+      "index": 179,
+      "word": "su",
+      "sceneId": "s18",
+      "startSec": 46.398,
+      "endSec": 46.494,
+      "startFrame": 1392,
+      "endFrame": 1395
+    },
+    {
+      "index": 180,
+      "word": "propio",
+      "sceneId": "s18",
+      "startSec": 46.557,
+      "endSec": 46.79,
+      "startFrame": 1397,
+      "endFrame": 1404
+    },
+    {
+      "index": 181,
+      "word": "living.",
+      "sceneId": "s18",
+      "startSec": 46.811,
+      "endSec": 47.125,
+      "startFrame": 1404,
+      "endFrame": 1414
+    },
+    {
+      "index": 182,
+      "word": "Pero",
+      "sceneId": "s19",
+      "startSec": 47.15,
+      "endSec": 47.252,
+      "startFrame": 1414,
+      "endFrame": 1418
+    },
+    {
+      "index": 183,
+      "word": "esa",
+      "sceneId": "s19",
+      "startSec": 47.263,
+      "endSec": 47.421,
+      "startFrame": 1418,
+      "endFrame": 1423
+    },
+    {
+      "index": 184,
+      "word": "noche",
+      "sceneId": "s19",
+      "startSec": 47.453,
+      "endSec": 47.676,
+      "startFrame": 1424,
+      "endFrame": 1430
+    },
+    {
+      "index": 185,
+      "word": "una",
+      "sceneId": "s19",
+      "startSec": 47.697,
+      "endSec": 47.803,
+      "startFrame": 1431,
+      "endFrame": 1434
+    },
+    {
+      "index": 186,
+      "word": "tormenta",
+      "sceneId": "s19",
+      "startSec": 47.856,
+      "endSec": 48.205,
+      "startFrame": 1436,
+      "endFrame": 1446
+    },
+    {
+      "index": 187,
+      "word": "lavó",
+      "sceneId": "s19",
+      "startSec": 48.227,
+      "endSec": 48.417,
+      "startFrame": 1447,
+      "endFrame": 1453
+    },
+    {
+      "index": 188,
+      "word": "toda",
+      "sceneId": "s19",
+      "startSec": 48.491,
+      "endSec": 48.661,
+      "startFrame": 1455,
+      "endFrame": 1460
+    },
+    {
+      "index": 189,
+      "word": "la",
+      "sceneId": "s19",
+      "startSec": 48.682,
+      "endSec": 48.746,
+      "startFrame": 1460,
+      "endFrame": 1462
+    },
+    {
+      "index": 190,
+      "word": "pintura",
+      "sceneId": "s19",
+      "startSec": 48.799,
+      "endSec": 49.085,
+      "startFrame": 1464,
+      "endFrame": 1473
+    },
+    {
+      "index": 191,
+      "word": "del",
+      "sceneId": "s19",
+      "startSec": 49.116,
+      "endSec": 49.212,
+      "startFrame": 1473,
+      "endFrame": 1476
+    },
+    {
+      "index": 192,
+      "word": "piso.",
+      "sceneId": "s19",
+      "startSec": 49.275,
+      "endSec": 49.54,
+      "startFrame": 1478,
+      "endFrame": 1486
+    },
+    {
+      "index": 193,
+      "word": "La",
+      "sceneId": "s20",
+      "startSec": 49.605,
+      "endSec": 49.695,
+      "startFrame": 1488,
+      "endFrame": 1491
+    },
+    {
+      "index": 194,
+      "word": "policía",
+      "sceneId": "s20",
+      "startSec": 49.718,
+      "endSec": 50.1,
+      "startFrame": 1492,
+      "endFrame": 1503
+    },
+    {
+      "index": 195,
+      "word": "juró",
+      "sceneId": "s20",
+      "startSec": 50.11,
+      "endSec": 50.343,
+      "startFrame": 1503,
+      "endFrame": 1510
+    },
+    {
+      "index": 196,
+      "word": "que",
+      "sceneId": "s20",
+      "startSec": 50.407,
+      "endSec": 50.47,
+      "startFrame": 1512,
+      "endFrame": 1514
+    },
+    {
+      "index": 197,
+      "word": "un",
+      "sceneId": "s20",
+      "startSec": 50.502,
+      "endSec": 50.566,
+      "startFrame": 1515,
+      "endFrame": 1517
+    },
+    {
+      "index": 198,
+      "word": "ladrón",
+      "sceneId": "s20",
+      "startSec": 50.576,
+      "endSec": 50.83,
+      "startFrame": 1517,
+      "endFrame": 1525
+    },
+    {
+      "index": 199,
+      "word": "profesional",
+      "sceneId": "s20",
+      "startSec": 50.862,
+      "endSec": 51.328,
+      "startFrame": 1526,
+      "endFrame": 1540
+    },
+    {
+      "index": 200,
+      "word": "se",
+      "sceneId": "s20",
+      "startSec": 51.339,
+      "endSec": 51.477,
+      "startFrame": 1540,
+      "endFrame": 1544
+    },
+    {
+      "index": 201,
+      "word": "había",
+      "sceneId": "s20",
+      "startSec": 51.477,
+      "endSec": 51.71,
+      "startFrame": 1544,
+      "endFrame": 1551
+    },
+    {
+      "index": 202,
+      "word": "robado",
+      "sceneId": "s20",
+      "startSec": 51.731,
+      "endSec": 52.006,
+      "startFrame": 1552,
+      "endFrame": 1560
+    },
+    {
+      "index": 203,
+      "word": "la",
+      "sceneId": "s20",
+      "startSec": 52.038,
+      "endSec": 52.128,
+      "startFrame": 1561,
+      "endFrame": 1562
+    },
+    {
+      "index": 204,
+      "word": "embajada.",
+      "sceneId": "s20",
+      "startSec": 52.08,
+      "endSec": 52.546,
+      "startFrame": 1562,
+      "endFrame": 1576
+    },
+    {
+      "index": 205,
+      "word": "Para",
+      "sceneId": "s21",
+      "startSec": 52.61,
+      "endSec": 52.681,
+      "startFrame": 1578,
+      "endFrame": 1580
+    },
+    {
+      "index": 206,
+      "word": "ocultar",
+      "sceneId": "s21",
+      "startSec": 52.681,
+      "endSec": 53.041,
+      "startFrame": 1580,
+      "endFrame": 1591
+    },
+    {
+      "index": 207,
+      "word": "el",
+      "sceneId": "s21",
+      "startSec": 53.052,
+      "endSec": 53.126,
+      "startFrame": 1592,
+      "endFrame": 1594
+    },
+    {
+      "index": 208,
+      "word": "papelón",
+      "sceneId": "s21",
+      "startSec": 53.179,
+      "endSec": 53.465,
+      "startFrame": 1595,
+      "endFrame": 1604
+    },
+    {
+      "index": 209,
+      "word": "mundial",
+      "sceneId": "s21",
+      "startSec": 53.486,
+      "endSec": 53.814,
+      "startFrame": 1605,
+      "endFrame": 1614
+    },
+    {
+      "index": 210,
+      "word": "tomaron",
+      "sceneId": "s21",
+      "startSec": 53.867,
+      "endSec": 54.132,
+      "startFrame": 1616,
+      "endFrame": 1624
+    },
+    {
+      "index": 211,
+      "word": "una",
+      "sceneId": "s21",
+      "startSec": 54.174,
+      "endSec": 54.323,
+      "startFrame": 1625,
+      "endFrame": 1630
+    },
+    {
+      "index": 212,
+      "word": "medida",
+      "sceneId": "s21",
+      "startSec": 54.355,
+      "endSec": 54.641,
+      "startFrame": 1631,
+      "endFrame": 1639
+    },
+    {
+      "index": 213,
+      "word": "desesperada.",
+      "sceneId": "s21",
+      "startSec": 54.672,
+      "endSec": 55.223,
+      "startFrame": 1640,
+      "endFrame": 1657
+    },
+    {
+      "index": 214,
+      "word": "Nombraron",
+      "sceneId": "s22",
+      "startSec": 55.305,
+      "endSec": 55.641,
+      "startFrame": 1659,
+      "endFrame": 1669
+    },
+    {
+      "index": 215,
+      "word": "a",
+      "sceneId": "s22",
+      "startSec": 55.662,
+      "endSec": 55.752,
+      "startFrame": 1670,
+      "endFrame": 1672
+    },
+    {
+      "index": 216,
+      "word": "Bruno",
+      "sceneId": "s22",
+      "startSec": 55.736,
+      "endSec": 55.948,
+      "startFrame": 1672,
+      "endFrame": 1678
+    },
+    {
+      "index": 217,
+      "word": "embajador",
+      "sceneId": "s22",
+      "startSec": 55.948,
+      "endSec": 56.35,
+      "startFrame": 1678,
+      "endFrame": 1690
+    },
+    {
+      "index": 218,
+      "word": "con",
+      "sceneId": "s22",
+      "startSec": 56.414,
+      "endSec": 56.53,
+      "startFrame": 1692,
+      "endFrame": 1696
+    },
+    {
+      "index": 219,
+      "word": "sueldo",
+      "sceneId": "s22",
+      "startSec": 56.541,
+      "endSec": 56.838,
+      "startFrame": 1696,
+      "endFrame": 1705
+    },
+    {
+      "index": 220,
+      "word": "en",
+      "sceneId": "s22",
+      "startSec": 56.848,
+      "endSec": 56.938,
+      "startFrame": 1705,
+      "endFrame": 1708
+    },
+    {
+      "index": 221,
+      "word": "dólares",
+      "sceneId": "s22",
+      "startSec": 56.954,
+      "endSec": 57.261,
+      "startFrame": 1709,
+      "endFrame": 1718
+    },
+    {
+      "index": 222,
+      "word": "desde",
+      "sceneId": "s22",
+      "startSec": 57.315,
+      "endSec": 57.477,
+      "startFrame": 1719,
+      "endFrame": 1724
+    },
+    {
+      "index": 223,
+      "word": "su",
+      "sceneId": "s22",
+      "startSec": 57.487,
+      "endSec": 57.583,
+      "startFrame": 1725,
+      "endFrame": 1727
+    },
+    {
+      "index": 224,
+      "word": "sillón.",
+      "sceneId": "s22",
+      "startSec": 57.604,
+      "endSec": 57.943,
+      "startFrame": 1728,
+      "endFrame": 1738
+    }
+  ]
+}

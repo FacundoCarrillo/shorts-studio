@@ -1,0 +1,6 @@
+node_modules/
+temp_tts/
+temp_render/
+out/*.mp4
+.DS_Store
+Thumbs.db
