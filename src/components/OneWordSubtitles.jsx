@@ -129,8 +129,8 @@ export const OneWordSubtitles = () => {
       style={{
         position: 'absolute',
         left: 44,
-        right: 44,
-        bottom: inChoicePhase ? 465 : 295,
+        right: 168,
+        bottom: inChoicePhase ? 640 : 308,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',

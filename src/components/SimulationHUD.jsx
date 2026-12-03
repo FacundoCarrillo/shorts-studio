@@ -65,7 +65,7 @@ export const SimulationHUD = ({
         position: 'absolute',
         top: 64,
         left: 36,
-        right: 36,
+        right: 168,
         zIndex: 50,
         pointerEvents: 'none',
         display: 'flex',

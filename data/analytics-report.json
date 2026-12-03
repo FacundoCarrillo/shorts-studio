@@ -1,0 +1,254 @@
+{
+  "generatedAt": "2026-12-03T03:39:41.618Z",
+  "dryRun": true,
+  "channels": [
+    {
+      "channel": "bruno",
+      "channelName": "Bruno vs. Reglas de Supervivencia",
+      "tokenEnv": "YOUTUBE_REFRESH_TOKEN",
+      "apiStatus": "ok",
+      "youtubeChannelTitle": "BrunoClips",
+      "youtubeChannelId": "UCQQWOY1XK93_lxma5a8S8Fg",
+      "videosAnalyzed": 2,
+      "videos": [
+        {
+          "videoId": "DIByuCNG1BA",
+          "url": "https://youtube.com/shorts/DIByuCNG1BA",
+          "storySlug": "cien-mil-sin-celular",
+          "storyTitle": "Cien mil dólares por no desbloquear el celular",
+          "youtubeTitle": "¿Aguantarías 30 días sin celular por US$100K? #Shorts",
+          "publishedAt": "2026-12-02T18:10:53Z",
+          "hoursSincePublished": 9.48,
+          "views": 1168,
+          "likes": 16,
+          "comments": 1,
+          "viewsPerHour": 123.21,
+          "engagementRatio": 0.0163,
+          "engagementPct": 1.63,
+          "compositeScore": 192.38,
+          "traits": {
+            "wordCount": 36,
+            "first12Words": "Le ofrecieron US$ 100.000 por 30 días sin desbloquear el celular… y",
+            "hasNumber": true,
+            "hasQuestion": true,
+            "hasSecondPerson": true,
+            "hasUrgencyDanger": true,
+            "hasChoiceHook": false
+          }
+        },
+        {
+          "videoId": "HQBTuB6cyZA",
+          "url": "https://youtube.com/shorts/HQBTuB6cyZA",
+          "storySlug": "s01-ep01-el-turno-nocturno",
+          "storyTitle": "El Turno Nocturno — Episodio 1: Las 3 Reglas de las 2:03 AM",
+          "youtubeTitle": "¿Qué hace Bruno a las 2:03 AM? Votá A o B #Shorts",
+          "publishedAt": "2026-12-02T21:32:27Z",
+          "hoursSincePublished": 6.12,
+          "views": 20,
+          "likes": 2,
+          "comments": 3,
+          "viewsPerHour": 3.27,
+          "engagementRatio": 0.55,
+          "engagementPct": 55,
+          "compositeScore": 57.24,
+          "traits": {
+            "wordCount": 40,
+            "first12Words": "S01 Ep. 1 de El Turno Nocturno. Suena el teléfono rojo y",
+            "hasNumber": true,
+            "hasQuestion": true,
+            "hasSecondPerson": false,
+            "hasUrgencyDanger": true,
+            "hasChoiceHook": true
+          }
+        }
+      ],
+      "top2Winners": [
+        {
+          "videoId": "DIByuCNG1BA",
+          "url": "https://youtube.com/shorts/DIByuCNG1BA",
+          "storySlug": "cien-mil-sin-celular",
+          "storyTitle": "Cien mil dólares por no desbloquear el celular",
+          "youtubeTitle": "¿Aguantarías 30 días sin celular por US$100K? #Shorts",
+          "publishedAt": "2026-12-02T18:10:53Z",
+          "hoursSincePublished": 9.48,
+          "views": 1168,
+          "likes": 16,
+          "comments": 1,
+          "viewsPerHour": 123.21,
+          "engagementRatio": 0.0163,
+          "engagementPct": 1.63,
+          "compositeScore": 192.38,
+          "traits": {
+            "wordCount": 36,
+            "first12Words": "Le ofrecieron US$ 100.000 por 30 días sin desbloquear el celular… y",
+            "hasNumber": true,
+            "hasQuestion": true,
+            "hasSecondPerson": true,
+            "hasUrgencyDanger": true,
+            "hasChoiceHook": false
+          }
+        },
+        {
+          "videoId": "HQBTuB6cyZA",
+          "url": "https://youtube.com/shorts/HQBTuB6cyZA",
+          "storySlug": "s01-ep01-el-turno-nocturno",
+          "storyTitle": "El Turno Nocturno — Episodio 1: Las 3 Reglas de las 2:03 AM",
+          "youtubeTitle": "¿Qué hace Bruno a las 2:03 AM? Votá A o B #Shorts",
+          "publishedAt": "2026-12-02T21:32:27Z",
+          "hoursSincePublished": 6.12,
+          "views": 20,
+          "likes": 2,
+          "comments": 3,
+          "viewsPerHour": 3.27,
+          "engagementRatio": 0.55,
+          "engagementPct": 55,
+          "compositeScore": 57.24,
+          "traits": {
+            "wordCount": 40,
+            "first12Words": "S01 Ep. 1 de El Turno Nocturno. Suena el teléfono rojo y",
+            "hasNumber": true,
+            "hasQuestion": true,
+            "hasSecondPerson": false,
+            "hasUrgencyDanger": true,
+            "hasChoiceHook": true
+          }
+        }
+      ],
+      "bottom2Losers": [
+        {
+          "videoId": "HQBTuB6cyZA",
+          "url": "https://youtube.com/shorts/HQBTuB6cyZA",
+          "storySlug": "s01-ep01-el-turno-nocturno",
+          "storyTitle": "El Turno Nocturno — Episodio 1: Las 3 Reglas de las 2:03 AM",
+          "youtubeTitle": "¿Qué hace Bruno a las 2:03 AM? Votá A o B #Shorts",
+          "publishedAt": "2026-12-02T21:32:27Z",
+          "hoursSincePublished": 6.12,
+          "views": 20,
+          "likes": 2,
+          "comments": 3,
+          "viewsPerHour": 3.27,
+          "engagementRatio": 0.55,
+          "engagementPct": 55,
+          "compositeScore": 57.24,
+          "traits": {
+            "wordCount": 40,
+            "first12Words": "S01 Ep. 1 de El Turno Nocturno. Suena el teléfono rojo y",
+            "hasNumber": true,
+            "hasQuestion": true,
+            "hasSecondPerson": false,
+            "hasUrgencyDanger": true,
+            "hasChoiceHook": true
+          }
+        }
+      ],
+      "winningPattern": {
+        "avgWinnerEngagementPct": 28.32,
+        "avgWinnerViewsPerHour": 63.24,
+        "preferNumberHook": true,
+        "preferQuestionHook": true,
+        "preferSecondPerson": true,
+        "preferUrgency": true,
+        "takeaways": [
+          "Incluir número/hora/dato concreto en las primeras 12 palabras del gancho 0:00",
+          "Abrir o titular con pregunta directa que dispare curiosidad inmediata",
+          "Hablar en segunda persona (\"vos / tu / te\") para elevar comentarios",
+          "Mantener prohibición o peligro inmediato en el segundo 0:00 sin intro lenta"
+        ]
+      },
+      "note": null
+    },
+    {
+      "channel": "qps",
+      "channelName": "¿Qué Pasaría Si...? (Roblox 3D)",
+      "tokenEnv": "YOUTUBE_REFRESH_TOKEN_QPS",
+      "apiStatus": "ok",
+      "youtubeChannelTitle": "RobloxDiario",
+      "youtubeChannelId": "UCRh79wTlc5bVNeMO9C24XAQ",
+      "videosAnalyzed": 1,
+      "videos": [
+        {
+          "videoId": "IOJ_b3oFaPc",
+          "url": "https://youtube.com/shorts/IOJ_b3oFaPc",
+          "storySlug": "qps-01-sin-dormir-11-dias",
+          "storyTitle": "¿Qué pasaría en tu cuerpo si no dormís durante 11 días?",
+          "youtubeTitle": "¿Qué pasa si no dormís por 11 días? #Shorts",
+          "publishedAt": "2026-12-02T21:02:57Z",
+          "hoursSincePublished": 6.61,
+          "views": 1386,
+          "likes": 19,
+          "comments": 1,
+          "viewsPerHour": 209.68,
+          "engagementRatio": 0.0159,
+          "engagementPct": 1.59,
+          "compositeScore": 309.86,
+          "traits": {
+            "wordCount": 28,
+            "first12Words": "¿Qué pasaría en tu cuerpo si no dormís durante 11 días? ¿Cuántos",
+            "hasNumber": true,
+            "hasQuestion": true,
+            "hasSecondPerson": true,
+            "hasUrgencyDanger": true,
+            "hasChoiceHook": false
+          }
+        }
+      ],
+      "top2Winners": [
+        {
+          "videoId": "IOJ_b3oFaPc",
+          "url": "https://youtube.com/shorts/IOJ_b3oFaPc",
+          "storySlug": "qps-01-sin-dormir-11-dias",
+          "storyTitle": "¿Qué pasaría en tu cuerpo si no dormís durante 11 días?",
+          "youtubeTitle": "¿Qué pasa si no dormís por 11 días? #Shorts",
+          "publishedAt": "2026-12-02T21:02:57Z",
+          "hoursSincePublished": 6.61,
+          "views": 1386,
+          "likes": 19,
+          "comments": 1,
+          "viewsPerHour": 209.68,
+          "engagementRatio": 0.0159,
+          "engagementPct": 1.59,
+          "compositeScore": 309.86,
+          "traits": {
+            "wordCount": 28,
+            "first12Words": "¿Qué pasaría en tu cuerpo si no dormís durante 11 días? ¿Cuántos",
+            "hasNumber": true,
+            "hasQuestion": true,
+            "hasSecondPerson": true,
+            "hasUrgencyDanger": true,
+            "hasChoiceHook": false
+          }
+        }
+      ],
+      "bottom2Losers": [],
+      "winningPattern": {
+        "avgWinnerEngagementPct": 1.59,
+        "avgWinnerViewsPerHour": 209.68,
+        "preferNumberHook": true,
+        "preferQuestionHook": true,
+        "preferSecondPerson": true,
+        "preferUrgency": true,
+        "takeaways": [
+          "Incluir número/hora/dato concreto en las primeras 12 palabras del gancho 0:00",
+          "Abrir o titular con pregunta directa que dispare curiosidad inmediata",
+          "Hablar en segunda persona (\"vos / tu / te\") para elevar comentarios",
+          "Mantener prohibición o peligro inmediato en el segundo 0:00 sin intro lenta"
+        ]
+      },
+      "note": null
+    },
+    {
+      "channel": "sabiasque",
+      "channelName": "¿Sabías Que...? (Humor Absurdo 3D)",
+      "tokenEnv": "YOUTUBE_REFRESH_TOKEN_SABIASQUE",
+      "apiStatus": "missing_credentials",
+      "youtubeChannelTitle": null,
+      "youtubeChannelId": null,
+      "videosAnalyzed": 0,
+      "videos": [],
+      "top2Winners": [],
+      "bottom2Losers": [],
+      "winningPattern": null,
+      "note": "Falta YOUTUBE_REFRESH_TOKEN_SABIASQUE en .env / GitHub Secrets."
+    }
+  ]
+}

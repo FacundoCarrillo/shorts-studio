@@ -8,10 +8,12 @@ on:
     - cron: '0 19 * * *'
     # 18:30 hs Argentina (UTC-3) -> BrunoClips (channel=bruno)
     - cron: '30 21 * * *'
+    # Domingos 10:00 hs Argentina (13:00 UTC) -> Auto-optimización semanal por métricas reales
+    - cron: '0 13 * * 0'
   workflow_dispatch:
     inputs:
       channel:
-        description: 'Canal a ejecutar'
+        description: 'Canal a ejecutar (o optimize para optimización por métricas)'
         required: true
         default: 'qps'
         type: choice
@@ -19,8 +21,9 @@ on:
           - qps
           - sabiasque
           - bruno
+          - optimize
       mode:
-        description: 'Modo (dry-run = solo render/QA sin subir | live = publica en YouTube)'
+        description: 'Modo (dry-run = simulación sin publicar/modificar | live = ejecuta y guarda)'
         required: true
         default: 'dry-run'
         type: choice
@@ -37,6 +40,9 @@ concurrency:
 
 jobs:
   produce-and-publish:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule != '0 13 * * 0') ||
+      (github.event_name == 'workflow_dispatch' && inputs.channel != 'optimize')
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -135,4 +141,73 @@ jobs:
             git push origin HEAD:main
           else
             echo "No state changes to commit."
+          fi
+
+  optimize-weekly:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '0 13 * * 0') ||
+      (github.event_name == 'workflow_dispatch' && inputs.channel == 'optimize')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve optimizer mode
+        id: opt
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "mode=live" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run weekly metrics collector & script optimizer (${{ steps.opt.outputs.mode }})
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_REFRESH_TOKEN_QPS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_QPS }}
+          YOUTUBE_REFRESH_TOKEN_SABIASQUE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SABIASQUE }}
+        run: |
+          EXTRA=""
+          if [ "${{ steps.opt.outputs.mode }}" = "dry-run" ]; then
+            EXTRA="--dry-run"
+          fi
+          node scripts/optimize-from-metrics.mjs $EXTRA
+
+      - name: Upload optimization report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optimization-report-${{ github.run_number }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            data/analytics-report.json
+            logs/optimization-*.md
+
+      - name: Commit optimized roadmaps & analytics report (live only)
+        if: steps.opt.outputs.mode == 'live'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analytics-report.json data/season-roadmap.json data/qps-roadmap.json data/sabiasque-roadmap.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(optimize): weekly metrics analytics & upcoming script optimization [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No optimization changes to commit."
           fi

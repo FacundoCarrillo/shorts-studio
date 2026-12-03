@@ -260,6 +260,26 @@ function createStudTexture(baseColor = '#2563EB', repeatX = 2, repeatY = 2) {
 }
 
 /**
+ * Automatic anti-monotony per-episode skin palettes for Roblox protagonists.
+ * Ensures two consecutive episodes never share the exact same outfit/accessory.
+ */
+export const ROBLOX_HERO_SKINS = [
+  { torsoColor: '#2563EB', legColor: '#16A34A', accessory: 'cap' },        // Classic Blue + Red Cap
+  { torsoColor: '#0D9488', legColor: '#1E293B', accessory: 'headphones' }, // Cyber Teal + Headphones
+  { torsoColor: '#DC2626', legColor: '#0F172A', accessory: 'visor' },      // Crimson + Neon Visor
+  { torsoColor: '#7C3AED', legColor: '#1D4ED8', accessory: 'hair' },       // Royal Purple + Blocky Hair
+  { torsoColor: '#EA580C', legColor: '#1E3A8A', accessory: 'cap' },        // Bright Orange + Cap
+  { torsoColor: '#16A34A', legColor: '#334155', accessory: 'visor' },      // Emerald + Visor
+  { torsoColor: '#DB2777', legColor: '#1E293B', accessory: 'headphones' }, // Magenta + Headphones
+  { torsoColor: '#0284C7', legColor: '#065F46', accessory: 'hair' },       // Sky Blue + Hair
+];
+
+export function getRobloxHeroSkin(episodeNumber = 1) {
+  const idx = Math.max(0, Number(episodeNumber || 1) - 1) % ROBLOX_HERO_SKINS.length;
+  return ROBLOX_HERO_SKINS[idx];
+}
+
+/**
  * Classic blocky 3D Roblox R6 Avatar rendered with real Three.js geometries.
  * All animation is deterministic via Remotion's useCurrentFrame().
  */
@@ -276,8 +296,14 @@ export const RobloxAvatar3D = ({
   accessory = 'none',
   actorIndex = 0,
   turnToCamera = false,
+  episodeNumber = 1,
+  autoRotateSkin = false,
 }) => {
   const frame = useCurrentFrame();
+  const skinOverride = autoRotateSkin ? getRobloxHeroSkin(episodeNumber) : null;
+  const effectiveTorsoColor = skinOverride ? skinOverride.torsoColor : torsoColor;
+  const effectiveLegColor = skinOverride ? skinOverride.legColor : legColor;
+  const effectiveAccessory = skinOverride ? skinOverride.accessory : accessory;
   const effectiveArmColor = armColor || headColor;
   const phase = actorIndex * 1.7;
 
@@ -286,8 +312,8 @@ export const RobloxAvatar3D = ({
     [emotion, headColor]
   );
   const torsoStudTexture = useMemo(
-    () => createStudTexture(torsoColor, 2, 2),
-    [torsoColor]
+    () => createStudTexture(effectiveTorsoColor, 2, 2),
+    [effectiveTorsoColor]
   );
 
   // Deterministic frame-based R6 limb animation
@@ -378,7 +404,7 @@ export const RobloxAvatar3D = ({
       <group position={[-0.51, 2.0, 0]} rotation={[leftLegX, 0, 0]}>
         <mesh position={[0, -1.0, 0]} castShadow receiveShadow>
           <boxGeometry args={[0.94, 2.0, 0.96]} />
-          <meshStandardMaterial color={legColor} roughness={0.42} metalness={0.04} />
+          <meshStandardMaterial color={effectiveLegColor} roughness={0.42} metalness={0.04} />
         </mesh>
       </group>
 
@@ -386,7 +412,7 @@ export const RobloxAvatar3D = ({
       <group position={[0.51, 2.0, 0]} rotation={[rightLegX, 0, 0]}>
         <mesh position={[0, -1.0, 0]} castShadow receiveShadow>
           <boxGeometry args={[0.94, 2.0, 0.96]} />
-          <meshStandardMaterial color={legColor} roughness={0.42} metalness={0.04} />
+          <meshStandardMaterial color={effectiveLegColor} roughness={0.42} metalness={0.04} />
         </mesh>
       </group>
 
@@ -397,7 +423,7 @@ export const RobloxAvatar3D = ({
       </mesh>
 
       {/* Optional lab coat lapels for scientist NPC */}
-      {accessory === 'labcoat' && (
+      {effectiveAccessory === 'labcoat' && (
         <group position={[0, 3.0, 0.53]}>
           <mesh position={[-0.45, 0, 0]}>
             <boxGeometry args={[0.75, 1.94, 0.08]} />
@@ -442,7 +468,7 @@ export const RobloxAvatar3D = ({
         </mesh>
 
         {/* ACCESSORY: Blocky Baseball Cap */}
-        {accessory === 'cap' && (
+        {effectiveAccessory === 'cap' && (
           <group position={[0, 0.56, 0]}>
             <mesh position={[0, 0.14, 0]} castShadow>
               <boxGeometry args={[1.34, 0.44, 1.28]} />
@@ -456,7 +482,7 @@ export const RobloxAvatar3D = ({
         )}
 
         {/* ACCESSORY: Blocky Roblox Hair */}
-        {accessory === 'hair' && (
+        {effectiveAccessory === 'hair' && (
           <group>
             <mesh position={[0, 0.62, -0.04]} castShadow>
               <boxGeometry args={[1.38, 0.38, 1.32]} />
@@ -474,7 +500,7 @@ export const RobloxAvatar3D = ({
         )}
 
         {/* ACCESSORY: Sci-Fi Neon Visor */}
-        {accessory === 'visor' && (
+        {effectiveAccessory === 'visor' && (
           <mesh position={[0, 0.1, 0.63]}>
             <boxGeometry args={[1.18, 0.32, 0.12]} />
             <meshStandardMaterial color="#38BDF8" emissive="#0EA5E9" emissiveIntensity={0.9} roughness={0.15} metalness={0.6} />
@@ -482,7 +508,7 @@ export const RobloxAvatar3D = ({
         )}
 
         {/* ACCESSORY: Blocky Demon/Bully Horns */}
-        {accessory === 'horns' && (
+        {effectiveAccessory === 'horns' && (
           <group>
             <mesh position={[-0.46, 0.78, 0.05]} rotation={[0, 0, 0.32]} castShadow>
               <boxGeometry args={[0.24, 0.58, 0.24]} />
@@ -496,7 +522,7 @@ export const RobloxAvatar3D = ({
         )}
 
         {/* ACCESSORY: Blocky Gaming Headphones */}
-        {accessory === 'headphones' && (
+        {effectiveAccessory === 'headphones' && (
           <group>
             <mesh position={[0, 0.7, 0]}>
               <boxGeometry args={[1.44, 0.16, 0.26]} />

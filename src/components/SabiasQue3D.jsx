@@ -15,6 +15,24 @@ import timeline from '../data/timeline.json';
 const FONT = "'Montserrat', 'Segoe UI Black', 'Arial Black', Impact, sans-serif";
 const MONO = "'Consolas', 'Courier New', monospace";
 
+/**
+ * Automatic anti-monotony per-episode studio palettes (sky, pastel floor, lighting, dummy skin & badge accent).
+ */
+const SABIASQUE_PALETTES = [
+  { sky: '#E0F2FE', floor: '#DCFCE7', keyLight: '#FFFBEB', rimLight: '#93C5FD', dummy: '#60A5FA', accent: '#FACC15' },
+  { sky: '#FEF3C7', floor: '#FCE7F3', keyLight: '#FFFFFF', rimLight: '#F9A8D4', dummy: '#F472B6', accent: '#38BDF8' },
+  { sky: '#EDE9FE', floor: '#DBEAFE', keyLight: '#FFFBEB', rimLight: '#C4B5FD', dummy: '#8B5CF6', accent: '#FACC15' },
+  { sky: '#ECFDF5', floor: '#FEF9C3', keyLight: '#FFFFFF', rimLight: '#6EE7B7', dummy: '#10B981', accent: '#FB923C' },
+  { sky: '#FFE4E6', floor: '#E0E7FF', keyLight: '#FFFBEB', rimLight: '#FDA4AF', dummy: '#F43F5E', accent: '#FACC15' },
+  { sky: '#CFFAFE', floor: '#F3E8FF', keyLight: '#FFFFFF', rimLight: '#67E8F9', dummy: '#06B6D4', accent: '#FACC15' },
+  { sky: '#FFEDD5', floor: '#DCFCE7', keyLight: '#FFFBEB', rimLight: '#FDBA74', dummy: '#EA580C', accent: '#38BDF8' },
+  { sky: '#F1F5F9', floor: '#E0F2FE', keyLight: '#FFFFFF', rimLight: '#94A3B8', dummy: '#2563EB', accent: '#4ADE80' },
+];
+
+function getStudioPalette(episodeNumber = 1) {
+  return SABIASQUE_PALETTES[Math.max(0, Number(episodeNumber || 1) - 1) % SABIASQUE_PALETTES.length];
+}
+
 const EMPHASIS_WORDS = new Set([
   'SABÍAS', 'SABIAS', 'MUERAS', 'PROBABLE', 'TONELADAS', 'METROS', 'CABALLOS',
   'FUERZA', 'RUEDAS', 'MOTORES', 'VELOCIDAD', 'KILÓMETROS', 'KILOMETROS',
@@ -257,22 +275,22 @@ const MinimalistDummy3D = ({
 /**
  * Clean minimalist pastel stage environment matching the episode's everyday action.
  */
-const MinimalistStage3D = ({ stagePreset = 'train-track', dummyPose = 'standing', frame = 0, impactFrame = 420 }) => {
+const MinimalistStage3D = ({ stagePreset = 'train-track', dummyPose = 'standing', frame = 0, impactFrame = 420, palette = SABIASQUE_PALETTES[0] }) => {
   const showCafeProps = stagePreset === 'cafe-table' || dummyPose === 'sitting-coffee';
   const hit = frame >= impactFrame;
   const shockT = Math.min(1, Math.max(0, (frame - impactFrame) / 14));
 
   return (
     <group>
-      {/* Bright pastel studio sky & clean depth fog */}
-      <color attach="background" args={['#E0F2FE']} />
-      <fog attach="fog" args={['#E0F2FE', 38, 125]} />
+      {/* Bright pastel studio sky & clean depth fog (rotates per episode) */}
+      <color attach="background" args={[palette.sky]} />
+      <fog attach="fog" args={[palette.sky, 38, 125]} />
 
       {/* Clean studio 3-point lighting */}
       <hemisphereLight args={['#FFFFFF', '#CBD5E1', 1.15]} />
       <ambientLight intensity={0.55} />
-      <directionalLight position={[14, 26, 18]} intensity={1.75} color="#FFFBEB" castShadow />
-      <directionalLight position={[-14, 14, -10]} intensity={0.6} color="#93C5FD" />
+      <directionalLight position={[14, 26, 18]} intensity={1.75} color={palette.keyLight} castShadow />
+      <directionalLight position={[-14, 14, -10]} intensity={0.65} color={palette.rimLight} />
 
       {/* Pastel Matte Studio Floor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
@@ -285,7 +303,7 @@ const MinimalistStage3D = ({ stagePreset = 'train-track', dummyPose = 'standing'
                 ? '#67E8F9'
                 : stagePreset === 'factory-floor'
                   ? '#E2E8F0'
-                  : '#DCFCE7'
+                  : palette.floor
           }
           roughness={0.85}
         />
@@ -886,8 +904,8 @@ const SabiasQueSubtitles = () => {
       style={{
         position: 'absolute',
         top: 158,
-        left: 42,
-        right: 42,
+        left: 38,
+        right: 168,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
@@ -934,7 +952,7 @@ const SabiasQueSubtitles = () => {
 /**
  * Floating technical spec badges synchronized to ElevenLabs wordTimestamps.
  */
-const FloatingTechBadges = ({ badges = [], impactFrame = 420 }) => {
+const FloatingTechBadges = ({ badges = [], impactFrame = 420, accentColor = '#FACC15' }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -948,11 +966,11 @@ const FloatingTechBadges = ({ badges = [], impactFrame = 420 }) => {
       style={{
         position: 'absolute',
         top: 390,
-        left: 38,
-        right: 38,
+        left: 36,
+        right: 168,
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
-        gap: 16,
+        gap: 14,
         pointerEvents: 'none',
         zIndex: 65,
       }}
@@ -977,9 +995,9 @@ const FloatingTechBadges = ({ badges = [], impactFrame = 420 }) => {
               alignItems: isRight ? 'flex-end' : 'flex-start',
               justifySelf: isRight ? 'end' : 'start',
               background: 'rgba(15, 23, 42, 0.92)',
-              border: `4px solid ${idx % 2 === 0 ? '#FACC15' : '#FFFFFF'}`,
+              border: `4px solid ${idx % 2 === 0 ? accentColor : '#FFFFFF'}`,
               borderRadius: 20,
-              padding: '10px 20px',
+              padding: '10px 18px',
               boxShadow: '0 8px 0 rgba(15,23,42,0.45), 0 14px 26px rgba(0,0,0,0.3)',
               transform: `scale(${scale}) rotate(${rot}deg)`,
               transformOrigin: isRight ? 'right center' : 'left center',
@@ -989,8 +1007,8 @@ const FloatingTechBadges = ({ badges = [], impactFrame = 420 }) => {
               style={{
                 fontFamily: FONT,
                 fontWeight: 800,
-                fontSize: 19,
-                letterSpacing: 1.3,
+                fontSize: 18,
+                letterSpacing: 1.2,
                 color: '#94A3B8',
               }}
             >
@@ -1000,8 +1018,8 @@ const FloatingTechBadges = ({ badges = [], impactFrame = 420 }) => {
               style={{
                 fontFamily: MONO,
                 fontWeight: 900,
-                fontSize: 31,
-                color: idx % 2 === 0 ? '#FACC15' : '#FFFFFF',
+                fontSize: 28,
+                color: idx % 2 === 0 ? accentColor : '#FFFFFF',
                 lineHeight: 1.1,
                 marginTop: 2,
               }}
@@ -1024,6 +1042,8 @@ export const SabiasQue3D = () => {
   const { width, height } = useVideoConfig();
 
   const meta = timeline.sabiasque || {};
+  const epNum = timeline.episodeNumber || meta.episodeId || 1;
+  const palette = getStudioPalette(epNum);
   const scenes = timeline.scenes || [];
   const punchScene = scenes.find((s) => s.beat === 'remate') || scenes[scenes.length - 1];
   // Impact hits right as the punchline ("lo más probable es que te mueras") begins!
@@ -1034,7 +1054,7 @@ export const SabiasQue3D = () => {
       : 0;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#E0F2FE', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: palette.sky, overflow: 'hidden' }}>
       <Audio src={staticFile('audio/master-mix.wav')} />
 
       {/* Minimalist 3D Pastel World + Dummy + Giant Machine */}
@@ -1055,11 +1075,12 @@ export const SabiasQue3D = () => {
           dummyPose={meta.dummyPose || 'standing'}
           frame={frame}
           impactFrame={impactFrame}
+          palette={palette}
         />
 
         <MinimalistDummy3D
           pose={meta.dummyPose || 'standing'}
-          color={meta.dummyColor || '#60A5FA'}
+          color={palette.dummy || meta.dummyColor || '#60A5FA'}
           frame={frame}
           impactFrame={impactFrame}
         />
@@ -1085,13 +1106,13 @@ export const SabiasQue3D = () => {
         />
       )}
 
-      {/* Clean Top Pill Header */}
+      {/* Clean Top Pill Header (respects >= 160px YouTube Shorts right safe zone) */}
       <div
         style={{
           position: 'absolute',
           top: 66,
-          left: 0,
-          right: 0,
+          left: 38,
+          right: 168,
           display: 'flex',
           justifyContent: 'center',
           pointerEvents: 'none',
@@ -1101,14 +1122,14 @@ export const SabiasQue3D = () => {
         <div
           style={{
             background: '#0F172A',
-            border: '4px solid #FACC15',
+            border: `4px solid ${palette.accent}`,
             borderRadius: 999,
             padding: '10px 30px',
             fontFamily: FONT,
             fontWeight: 900,
             fontSize: 30,
             letterSpacing: 1.5,
-            color: '#FACC15',
+            color: palette.accent,
             boxShadow: '0 8px 0 rgba(15, 23, 42, 0.35)',
           }}
         >
@@ -1120,7 +1141,7 @@ export const SabiasQue3D = () => {
       <SabiasQueSubtitles />
 
       {/* Synchronized Floating Technical Spec Badges */}
-      <FloatingTechBadges badges={meta.techBadges || []} impactFrame={impactFrame} />
+      <FloatingTechBadges badges={meta.techBadges || []} impactFrame={impactFrame} accentColor={palette.accent} />
     </AbsoluteFill>
   );
 };

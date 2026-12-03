@@ -55,7 +55,7 @@ const SurvivalHud = ({ hud = {}, localFrame = 0, hidden = false }) => {
   const enter = spring({ fps, frame: localFrame, config: { damping: 14, stiffness: 200 } });
 
   return (
-    <div style={{ position: 'absolute', top: 76, left: 40, right: 40, zIndex: 45, pointerEvents: 'none' }}>
+    <div style={{ position: 'absolute', top: 76, left: 40, right: 168, zIndex: 45, pointerEvents: 'none' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         {/* Episode Badge */}
         {timeline.seasonId && (

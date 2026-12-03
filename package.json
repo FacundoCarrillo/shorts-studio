@@ -18,6 +18,8 @@
     "daily-auto": "node scripts/daily-auto.mjs",
     "daily-auto:qps": "node scripts/daily-auto.mjs --channel=qps",
     "daily-auto:sabiasque": "node scripts/daily-auto.mjs --channel=sabiasque",
+    "optimize": "node scripts/optimize-from-metrics.mjs",
+    "optimize:dry": "node scripts/optimize-from-metrics.mjs --dry-run",
     "install-scheduler": "node scripts/install-windows-task.mjs",
     "install-scheduler:qps": "node scripts/install-windows-task.mjs --channel=qps"
   },

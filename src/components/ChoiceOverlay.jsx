@@ -88,7 +88,7 @@ export const ChoiceOverlay = () => {
           position: 'absolute',
           top: 78,
           left: 40,
-          right: 40,
+          right: 168,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -169,10 +169,10 @@ export const ChoiceOverlay = () => {
         style={{
           position: 'absolute',
           left: 40,
-          right: 40,
-          bottom: 118,
+          right: 168,
+          bottom: 312,
           display: 'flex',
-          gap: 24,
+          gap: 18,
           alignItems: 'stretch',
         }}
       >
@@ -282,8 +282,8 @@ export const ChoiceOverlay = () => {
         style={{
           position: 'absolute',
           left: 40,
-          right: 40,
-          bottom: 36,
+          right: 168,
+          bottom: 244,
           display: 'flex',
           justifyContent: 'center',
         }}

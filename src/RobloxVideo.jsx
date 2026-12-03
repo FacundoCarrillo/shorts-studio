@@ -131,7 +131,8 @@ const RobloxChatBubble = ({ bubble, localFrame = 0 }) => {
   });
 
   const align = bubble.align || 'center';
-  const leftStyle = align === 'left' ? '33%' : align === 'right' ? '67%' : '50%';
+  // Respect >= 160px YouTube Shorts right safe zone
+  const leftStyle = align === 'left' ? '30%' : align === 'right' ? '56%' : '44%';
   const topPx = bubble.topPx || 355;
   const floatY = Math.sin(localFrame * 0.18) * 6;
   const isDanger = Boolean(bubble.danger);
@@ -249,7 +250,7 @@ const RobloxTopBannerHUD = ({
         position: 'absolute',
         top: 56,
         left: 34,
-        right: 34,
+        right: 168,
         zIndex: 55,
         pointerEvents: 'none',
         display: 'flex',
@@ -444,6 +445,7 @@ const RobloxSceneBlock = ({ scene, prevProgress, worldRule, milestones }) => {
           env={scene.env || 'roblox-city'}
           mood={scene.mood || 'curious'}
           localFrame={localFrame}
+          episodeNumber={timeline.episodeNumber || 1}
         />
 
         {actors.map((actor, idx) => (
@@ -461,6 +463,8 @@ const RobloxSceneBlock = ({ scene, prevProgress, worldRule, milestones }) => {
             legColor={actor.legColor || '#16A34A'}
             accessory={actor.accessory || 'none'}
             turnToCamera={actor.turnToCamera !== false}
+            episodeNumber={timeline.episodeNumber || 1}
+            autoRotateSkin={idx === 0 && (actor.role === 'roblox_hero' || !actor.role)}
           />
         ))}
       </ThreeCanvas>

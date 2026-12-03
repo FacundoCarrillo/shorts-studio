@@ -148,6 +148,15 @@ const BlockyBuilding = ({ position = [0, 0, 0], width = 5, height = 14, depth = 
   );
 };
 
+const ROBLOX_LIGHTING_THEMES = [
+  { keyColor: '#FFFBEB', rimColor: '#7DD3FC', citySky: '#38BDF8', sunPos: [12, 22, 16] }, // Bright Noon
+  { keyColor: '#FFEDD5', rimColor: '#F472B6', citySky: '#FB923C', sunPos: [-14, 18, 14] }, // Golden Sunset
+  { keyColor: '#E0F2FE', rimColor: '#A78BFA', citySky: '#6366F1', sunPos: [10, 20, -12] }, // Cyber Twilight
+  { keyColor: '#FEF9C3', rimColor: '#34D399', citySky: '#0EA5E9', sunPos: [16, 24, 10] }, // Crisp Morning
+  { keyColor: '#FCE7F3', rimColor: '#38BDF8', citySky: '#2563EB', sunPos: [-12, 22, 16] }, // Vivid Arcade
+  { keyColor: '#ECFCCB', rimColor: '#FACC15', citySky: '#0284C7', sunPos: [14, 19, 14] }, // Tropical Daylight
+];
+
 /**
  * 3D Blocky Roblox Worlds:
  * - 'roblox-city': gray stud baseplate, colorful blocky buildings, cubic trees, clouds (or crimson danger sky)
@@ -155,9 +164,10 @@ const BlockyBuilding = ({ position = [0, 0, 0], width = 5, height = 14, depth = 
  * - 'roblox-lab': glowing containment tubes, giant red floor button, metallic blast doors
  * - 'roblox-house': cubic room with bed, desk, glowing PC monitor, sky/night window
  */
-export const RobloxWorld3D = ({ env = 'roblox-city', mood = 'curious', localFrame = 0 }) => {
+export const RobloxWorld3D = ({ env = 'roblox-city', mood = 'curious', localFrame = 0, episodeNumber = 1 }) => {
   const isDanger = mood === 'twist';
   const isTension = mood === 'tension';
+  const lightTheme = ROBLOX_LIGHTING_THEMES[Math.max(0, Number(episodeNumber || 1) - 1) % ROBLOX_LIGHTING_THEMES.length];
 
   const grayStudTex = useMemo(() => createBaseplateTexture('#64748B', 26), []);
   const tanStudTex = useMemo(() => createBaseplateTexture('#D6C5A3', 20), []);
@@ -176,7 +186,7 @@ export const RobloxWorld3D = ({ env = 'roblox-city', mood = 'curious', localFram
             ? '#7F1D1D'
             : isTension
               ? '#1E3A8A'
-              : '#38BDF8';
+              : lightTheme.citySky;
 
   const pulse = 0.75 + 0.35 * Math.sin(localFrame * 0.25);
 
@@ -186,21 +196,21 @@ export const RobloxWorld3D = ({ env = 'roblox-city', mood = 'curious', localFram
       <color attach="background" args={[skyColor]} />
       <fog attach="fog" args={[skyColor, 26, 68]} />
 
-      {/* Crisp toy-like Roblox lighting rig */}
+      {/* Crisp toy-like Roblox lighting rig (rotates color temperature per episode) */}
       <hemisphereLight
         args={[isDanger ? '#FCA5A5' : '#E0F2FE', isDanger ? '#450A0A' : '#334155', isDanger ? 0.95 : 1.15]}
       />
       <ambientLight intensity={isDanger ? 0.45 : 0.65} />
       <directionalLight
-        position={[12, 22, 16]}
+        position={lightTheme.sunPos}
         intensity={isDanger ? 1.55 : 1.85}
-        color={isDanger ? '#FECACA' : '#FFFBEB'}
+        color={isDanger ? '#FECACA' : lightTheme.keyColor}
         castShadow
       />
       <directionalLight
         position={[-10, 12, -8]}
-        intensity={0.65}
-        color={isDanger ? '#EF4444' : '#7DD3FC'}
+        intensity={0.68}
+        color={isDanger ? '#EF4444' : lightTheme.rimColor}
       />
 
       {/* ==================== 1. ROBLOX CITY ==================== */}
