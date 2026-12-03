@@ -27,6 +27,11 @@ const CHANNEL_VOICE_PROFILES = {
     similarity_boost: 0.80,
     style: 0.40,
     speed: 1.12,
+    googleEnvVar: 'GOOGLE_TTS_VOICE_BRUNO',
+    googleVoice: 'es-US-Neural2-B',
+    googleLang: 'es-US',
+    googleRate: 1.10,
+    googlePitch: -2.5,
   },
   qps: {
     envVar: 'ELEVENLABS_VOICE_ID_QPS',
@@ -35,6 +40,11 @@ const CHANNEL_VOICE_PROFILES = {
     similarity_boost: 0.80,
     style: 0.65,
     speed: 1.15,
+    googleEnvVar: 'GOOGLE_TTS_VOICE_QPS',
+    googleVoice: 'es-US-Neural2-C',
+    googleLang: 'es-US',
+    googleRate: 1.16,
+    googlePitch: 1.0,
   },
   sabiasque: {
     envVar: 'ELEVENLABS_VOICE_ID_SABIASQUE',
@@ -43,6 +53,11 @@ const CHANNEL_VOICE_PROFILES = {
     similarity_boost: 0.82,
     style: 0.20,
     speed: 1.12,
+    googleEnvVar: 'GOOGLE_TTS_VOICE_SABIASQUE',
+    googleVoice: 'es-ES-Neural2-B',
+    googleLang: 'es-ES',
+    googleRate: 1.12,
+    googlePitch: -1.0,
   },
 };
 
@@ -154,6 +169,103 @@ async function synthesizeElevenLabs(text, voiceId, apiKey, mp3Path, subPath, voi
   fs.writeFileSync(mp3Path, Buffer.from(data.audio_base64, 'base64'));
   const wordSubs = alignmentToWordSubs(data.alignment || data.normalized_alignment);
   fs.writeFileSync(subPath, JSON.stringify(wordSubs, null, 2));
+}
+
+function escapeSsml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function buildProportionalSubs(text, durationSec) {
+  const tokens = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return [];
+  const totalWeight = tokens.reduce((a, w) => a + Math.max(2, w.length), 0);
+  let cursor = 0.04;
+  const usable = Math.max(0.2, durationSec - 0.08);
+  return tokens.map((word) => {
+    const share = (Math.max(2, word.length) / totalWeight) * usable;
+    const start = Math.round(cursor * 1000);
+    cursor += share;
+    const end = Math.round(cursor * 1000);
+    return { part: word, start, end: Math.max(start + 70, end) };
+  });
+}
+
+async function synthesizeGoogleCloudTts(text, voiceProfile, googleVoiceName, apiKey, mp3Path, subPath) {
+  const tokens = String(text || '').trim().split(/\s+/).filter(Boolean);
+  const langCode = (googleVoiceName || voiceProfile.googleVoice || 'es-US-Neural2-B').split('-').slice(0, 2).join('-');
+  const ssml = `<speak>${tokens.map((w, i) => `<mark name="w${i}"/>${escapeSsml(w)}`).join(' ')}<mark name="wEnd"/></speak>`;
+
+  const callApi = async (useSsml) => {
+    const body = {
+      input: useSsml ? { ssml } : { text },
+      voice: { languageCode: langCode, name: googleVoiceName },
+      audioConfig: {
+        audioEncoding: 'MP3',
+        speakingRate: voiceProfile.googleRate || 1.12,
+        ...(useSsml ? { pitch: voiceProfile.googlePitch ?? 0 } : {}),
+        effectsProfileId: ['headphone-class-device'],
+      },
+      ...(useSsml ? { enableTimePointing: ['SSML_MARK'] } : {}),
+    };
+    const res = await fetch(
+      `https://texttospeech.googleapis.com/v1beta1/text:synthesize?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      }
+    );
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`GoogleTTS HTTP ${res.status}: ${errText.slice(0, 240)}`);
+    }
+    return res.json();
+  };
+
+  let data;
+  let usedSsml = true;
+  try {
+    data = await callApi(true);
+  } catch (err) {
+    // Voices like Chirp3-HD don't support SSML/pitch; transparently retry with plain text
+    if (/HTTP 400/.test(err.message) && /ssml|pitch|timepoint|unsupported/i.test(err.message)) {
+      usedSsml = false;
+      data = await callApi(false);
+    } else {
+      throw err;
+    }
+  }
+
+  if (!data.audioContent) {
+    throw new Error('GoogleTTS response missing audioContent');
+  }
+
+  fs.writeFileSync(mp3Path, Buffer.from(data.audioContent, 'base64'));
+
+  if (usedSsml && Array.isArray(data.timepoints) && data.timepoints.length > 0) {
+    const tpMap = new Map();
+    for (const tp of data.timepoints) {
+      tpMap.set(tp.markName, Number(tp.timeSeconds || 0));
+    }
+    const endSec = tpMap.get('wEnd') ?? ((tpMap.get(`w${tokens.length - 1}`) ?? 0) + 0.35);
+    const wordSubs = tokens.map((w, i) => {
+      const st = tpMap.get(`w${i}`) ?? 0;
+      const en = i + 1 < tokens.length ? (tpMap.get(`w${i + 1}`) ?? st + 0.22) : endSec;
+      const startMs = Math.round(st * 1000);
+      const endMs = Math.max(startMs + 70, Math.round(en * 1000));
+      return { part: w, start: startMs, end: endMs };
+    });
+    fs.writeFileSync(subPath, JSON.stringify(wordSubs, null, 2));
+  } else {
+    // Estimate word timing proportionally (recalibrated once WAV is decoded)
+    const approxDur = Math.max(1.2, tokens.length / 2.9);
+    fs.writeFileSync(subPath, JSON.stringify(buildProportionalSubs(text, approxDur), null, 2));
+  }
 }
 
 async function synthesizeEdgeTts(text, storyVoice, mp3Path) {
@@ -403,6 +515,9 @@ async function main() {
     throw new Error('Story validation failed. Fix src/story/current-story.mjs before generating voiceover.');
   }
 
+  const ttsProviderPref = (process.env.TTS_PROVIDER || 'auto').trim().toLowerCase();
+  const googleTtsKey = (process.env.GOOGLE_TTS_API_KEY || '').trim();
+  const googleVoiceName = (process.env[voiceProfile.googleEnvVar] || voiceProfile.googleVoice || 'es-US-Neural2-B').trim();
   const elevenLabsKey = (process.env.ELEVENLABS_API_KEY || '').trim();
   let elevenVoiceId = (
     process.env[voiceProfile.envVar] ||
@@ -410,20 +525,36 @@ async function main() {
     process.env.ELEVENLABS_VOICE_ID ||
     DEFAULT_ELEVENLABS_VOICE_ID
   ).trim();
-  let useElevenLabs = Boolean(elevenLabsKey);
   const edgeVoiceName = (STORY.voice && STORY.voice.name) || 'es-AR-TomasNeural';
 
-  if (useElevenLabs && !elevenLabsKey.startsWith('sk_')) {
+  let elevenValid = Boolean(elevenLabsKey);
+  if (elevenValid && !elevenLabsKey.startsWith('sk_')) {
     console.warn(
-      `[!] ELEVENLABS_API_KEY no empieza con "sk_" (parece ser un Key ID en vez del secreto). Usando respaldo automático node-edge-tts (${edgeVoiceName}).`
+      `[!] ELEVENLABS_API_KEY no empieza con "sk_" (parece ser un Key ID en vez del secreto).`
     );
-    useElevenLabs = false;
+    elevenValid = false;
+  }
+
+  // Active engine selection:
+  // - TTS_PROVIDER=google -> Google Cloud TTS directly (1M free Neural2 chars/month)
+  // - TTS_PROVIDER=auto (default) -> Google Cloud TTS if GOOGLE_TTS_API_KEY set and no ElevenLabs (or ElevenLabs first with automatic Google Cloud TTS fallback!)
+  let activeEngine = 'edge-tts';
+  if (ttsProviderPref === 'google' && googleTtsKey) {
+    activeEngine = 'google-tts';
+  } else if (ttsProviderPref === 'edge') {
+    activeEngine = 'edge-tts';
+  } else if (elevenValid) {
+    activeEngine = 'elevenlabs';
+  } else if (googleTtsKey) {
+    activeEngine = 'google-tts';
   }
 
   console.log(
-    useElevenLabs
-      ? `TTS Engine: ElevenLabs (eleven_multilingual_v2 /with-timestamps | single voice: ${elevenVoiceId})`
-      : `TTS Engine: node-edge-tts fallback (${edgeVoiceName}; cargá una ELEVENLABS_API_KEY válida "sk_..." y ELEVENLABS_VOICE_ID en .env para activar ElevenLabs)`
+    activeEngine === 'google-tts'
+      ? `TTS Engine: Google Cloud TTS (${googleVoiceName} | rate:${voiceProfile.googleRate} | pitch:${voiceProfile.googlePitch}st | SSML timestamps)`
+      : activeEngine === 'elevenlabs'
+        ? `TTS Engine: ElevenLabs (eleven_multilingual_v2 /with-timestamps | voice: ${elevenVoiceId}${googleTtsKey ? ` | respaldo: Google Cloud TTS ${googleVoiceName}` : ''})`
+        : `TTS Engine: node-edge-tts fallback (${edgeVoiceName}; cargá GOOGLE_TTS_API_KEY o ELEVENLABS_API_KEY en .env)`
   );
 
   const pcmChunks = [];
@@ -442,9 +573,15 @@ async function main() {
     const metaPath = `${mp3Path}.txt`;
 
     const profileSig = `st${Math.round(voiceProfile.stability * 100)}-sy${Math.round(voiceProfile.style * 100)}-s${Math.round(elevenSpeed * 100)}`;
-    const cacheKey = useElevenLabs
-      ? `el-${channel}-${profileSig}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`
-      : `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
+    const googleSig = `${googleVoiceName}-r${Math.round((voiceProfile.googleRate || 1.12) * 100)}-p${voiceProfile.googlePitch ?? 0}`;
+    const cacheKeyFor = (eng, vId = elevenVoiceId) =>
+      eng === 'google-tts'
+        ? `gtts-${channel}-${googleSig}|${STORY.slug}|${scene.text}`
+        : eng === 'elevenlabs'
+          ? `el-${channel}-${profileSig}|eleven_multilingual_v2|${vId}|${STORY.slug}|${scene.text}`
+          : `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
+
+    const cacheKey = cacheKeyFor(activeEngine);
 
     const isCached =
       fs.existsSync(mp3Path) &&
@@ -454,37 +591,54 @@ async function main() {
       fs.readFileSync(metaPath, 'utf8') === cacheKey;
 
     if (!isCached) {
-      console.log(`Synthesizing [${scene.id}] (${i + 1}/${STORY.scenes.length}): "${scene.text}"`);
+      console.log(`Synthesizing [${scene.id}] (${i + 1}/${STORY.scenes.length}) [${activeEngine}]: "${scene.text}"`);
       for (let attempt = 1; attempt <= 6; attempt++) {
         try {
-          if (useElevenLabs) {
+          if (activeEngine === 'google-tts') {
+            await synthesizeGoogleCloudTts(scene.text, voiceProfile, googleVoiceName, googleTtsKey, mp3Path, subPath);
+          } else if (activeEngine === 'elevenlabs') {
             await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, voiceProfile);
           } else {
             await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
           }
-          fs.writeFileSync(metaPath, cacheKey);
-          await new Promise((r) => setTimeout(r, useElevenLabs ? 220 : 750));
+          fs.writeFileSync(metaPath, cacheKeyFor(activeEngine));
+          await new Promise((r) => setTimeout(r, activeEngine === 'edge-tts' ? 750 : 180));
           break;
         } catch (err) {
-          const isLibraryPaidOnly = useElevenLabs && /HTTP 402/.test(err.message) && /paid_plan_required|library voices/i.test(err.message);
-          if (isLibraryPaidOnly && elevenVoiceId !== DEFAULT_ELEVENLABS_VOICE_ID) {
+          const isLibraryPaidOnly = activeEngine === 'elevenlabs' && /HTTP 402/.test(err.message) && /paid_plan_required|library voices/i.test(err.message);
+          if (isLibraryPaidOnly && elevenVoiceId !== (voiceProfile.defaultVoiceId || DEFAULT_ELEVENLABS_VOICE_ID)) {
             console.warn(
-              `  [!] La voz "${elevenVoiceId}" es de la biblioteca comunitaria (requiere plan pago de ElevenLabs). Cambiando automáticamente a voz premade gratuita de ElevenLabs: Adam (${DEFAULT_ELEVENLABS_VOICE_ID})...`
+              `  [!] La voz "${elevenVoiceId}" requiere plan pago en ElevenLabs. Cambiando a voz premade gratuita (${voiceProfile.defaultVoiceId || DEFAULT_ELEVENLABS_VOICE_ID})...`
             );
             elevenVoiceId = voiceProfile.defaultVoiceId || DEFAULT_ELEVENLABS_VOICE_ID;
             await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, voiceProfile);
-            const fallbackElKey = `el-${channel}-${profileSig}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`;
-            fs.writeFileSync(metaPath, fallbackElKey);
-            await new Promise((r) => setTimeout(r, 220));
+            fs.writeFileSync(metaPath, cacheKeyFor('elevenlabs', elevenVoiceId));
+            await new Promise((r) => setTimeout(r, 180));
             break;
           }
-          const isAuthError = useElevenLabs && /HTTP (400|401|403)/.test(err.message);
-          if (isAuthError) {
-            console.warn(`  [!] ElevenLabs rechazó la credencial (${err.message}). Cambiando automáticamente a node-edge-tts (${edgeVoiceName})...`);
-            useElevenLabs = false;
+          const isElevenQuotaOrAuth =
+            activeEngine === 'elevenlabs' &&
+            (/HTTP (400|401|402|403)/.test(err.message) || /quota_exceeded|detected_unusual_activity/i.test(err.message));
+          if (isElevenQuotaOrAuth) {
+            if (googleTtsKey) {
+              console.warn(`  [!] ElevenLabs no disponible (${err.message}). Cambiando automáticamente a Google Cloud TTS (${googleVoiceName})...`);
+              activeEngine = 'google-tts';
+              await synthesizeGoogleCloudTts(scene.text, voiceProfile, googleVoiceName, googleTtsKey, mp3Path, subPath);
+              fs.writeFileSync(metaPath, cacheKeyFor('google-tts'));
+              break;
+            }
+            console.warn(`  [!] ElevenLabs no disponible (${err.message}). Cambiando automáticamente a node-edge-tts (${edgeVoiceName})...`);
+            activeEngine = 'edge-tts';
             await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
-            const fallbackKey = `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
-            fs.writeFileSync(metaPath, fallbackKey);
+            fs.writeFileSync(metaPath, cacheKeyFor('edge-tts'));
+            break;
+          }
+          const isGoogleAuthError = activeEngine === 'google-tts' && /HTTP (400|401|403)/.test(err.message);
+          if (isGoogleAuthError) {
+            console.warn(`  [!] Google Cloud TTS rechazó la clave (${err.message}). Cambiando a node-edge-tts (${edgeVoiceName})...`);
+            activeEngine = 'edge-tts';
+            await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
+            fs.writeFileSync(metaPath, cacheKeyFor('edge-tts'));
             break;
           }
           if (attempt === 6) throw err;
@@ -494,7 +648,7 @@ async function main() {
         }
       }
     } else {
-      console.log(`Cached [${scene.id}] (${i + 1}/${STORY.scenes.length})`);
+      console.log(`Cached [${scene.id}] (${i + 1}/${STORY.scenes.length}) [${activeEngine}]`);
     }
 
     execFileSync(FFMPEG, [
@@ -633,7 +787,7 @@ async function main() {
           durationInFrames: choiceDurationFrames,
         }
       : null,
-    ttsEngine: useElevenLabs ? 'elevenlabs' : 'edge-tts',
+    ttsEngine: activeEngine,
     fps: FPS,
     totalDurationSec,
     totalFrames,
