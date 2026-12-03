@@ -1,0 +1,547 @@
+{
+  "channel": "sabiasque",
+  "channelTitle": "¿Sabías Que...?",
+  "totalEpisodes": 30,
+  "episodes": [
+    {
+      "id": 1,
+      "slug": "sq-01-mensaje-big-boy",
+      "everydayAction": "¿Sabías que si te olvidás de responder un mensaje",
+      "technicalIntrusion": "y te pasa por encima una locomotora Union Pacific Big Boy de 548 toneladas, 7.000 caballos de fuerza, 40 metros de largo y 16 ruedas motrices en Wyoming,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si no respondés un mensaje? #Shorts",
+      "giantType": "locomotive",
+      "stagePreset": "train-track",
+      "dummyPose": "standing-phone",
+      "dummyColor": "#60A5FA",
+      "techBadges": [
+        { "label": "PESO", "value": "548 TONELADAS", "trigger": "548" },
+        { "label": "POTENCIA", "value": "7.000 CV", "trigger": "7.000" },
+        { "label": "LARGO", "value": "40 METROS", "trigger": "40" },
+        { "label": "TRACCIÓN", "value": "16 RUEDAS", "trigger": "16" }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "sq-02-cafe-airbus-a380",
+      "everydayAction": "¿Sabías que si tomás café sin azúcar a la mañana",
+      "technicalIntrusion": "y te aterriza encima un Airbus A380 de 575 toneladas, 80 metros de envergadura, 4 motores Rolls-Royce y 250 kilómetros por hora,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si tomás café sin azúcar? #Shorts",
+      "giantType": "airplane",
+      "stagePreset": "cafe-table",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#F472B6",
+      "techBadges": [
+        { "label": "PESO MÁX", "value": "575 TONELADAS", "trigger": "575" },
+        { "label": "ALAS", "value": "80 METROS", "trigger": "80" },
+        { "label": "MOTORES", "value": "4 ROLLS-ROYCE", "trigger": "4" },
+        { "label": "VELOCIDAD", "value": "250 KM/H", "trigger": "250" }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "sq-03-baldosa-bagger-293",
+      "everydayAction": "¿Sabías que si pisás una baldosa floja en la vereda",
+      "technicalIntrusion": "y te embiste una excavadora minera Bagger 293 de 14.200 toneladas, 96 metros de alto, 225 metros de largo y una rueda de 18 cangilones,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si pisás una baldosa floja? #Shorts",
+      "giantType": "excavator",
+      "stagePreset": "street-sidewalk",
+      "dummyPose": "standing",
+      "dummyColor": "#34D399",
+      "techBadges": [
+        { "label": "PESO", "value": "14.200 TONELADAS", "trigger": "14.200" },
+        { "label": "ALTURA", "value": "96 METROS", "trigger": "96" },
+        { "label": "LARGO", "value": "225 METROS", "trigger": "225" },
+        { "label": "RUEDA", "value": "18 CANGILONES", "trigger": "18" }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "sq-04-alarma-saturno-v",
+      "everydayAction": "¿Sabías que si posponés la alarma cinco minutos más",
+      "technicalIntrusion": "y te cae arriba un cohete Saturno V de 2.970 toneladas, 110 metros de altura, 5 motores F-1 y 34 millones de newtons de empuje,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si posponés la alarma 5 min? #Shorts",
+      "giantType": "rocket",
+      "stagePreset": "launch-pad",
+      "dummyPose": "standing",
+      "dummyColor": "#A78BFA",
+      "techBadges": [
+        { "label": "MASA", "value": "2.970 TONELADAS", "trigger": "2.970" },
+        { "label": "ALTURA", "value": "110 METROS", "trigger": "110" },
+        { "label": "MOTORES", "value": "5 MOTORES F-1", "trigger": "5" },
+        { "label": "EMPUJE", "value": "34 MILLONES N", "trigger": "34" }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "sq-05-agua-fria-belaz-75710",
+      "everydayAction": "¿Sabías que si tomás agua fría después de correr",
+      "technicalIntrusion": "y te pisa un camión minero BelAZ 75710 de 810 toneladas cargado, 4.600 caballos de fuerza, 8 metros de alto y neumáticos de 4 metros,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si tomás agua fría al correr? #Shorts",
+      "giantType": "dump-truck",
+      "stagePreset": "quarry",
+      "dummyPose": "standing",
+      "dummyColor": "#FB923C",
+      "techBadges": [
+        { "label": "CARGADO", "value": "810 TONELADAS", "trigger": "810" },
+        { "label": "POTENCIA", "value": "4.600 CV", "trigger": "4.600" },
+        { "label": "ALTURA", "value": "8 METROS", "trigger": "8" },
+        { "label": "RUEDAS", "value": "4 METROS", "trigger": "4" }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "sq-06-cargador-prensa-50000",
+      "everydayAction": "¿Sabías que si dejás el cargador enchufado sin el celular",
+      "technicalIntrusion": "y te aplasta una prensa hidráulica industrial de 50.000 toneladas de fuerza, 26 metros de alto, 8 cilindros de acero y 350 bares de presión,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si dejás el cargador puesto? #Shorts",
+      "giantType": "press",
+      "stagePreset": "factory-floor",
+      "dummyPose": "standing-phone",
+      "dummyColor": "#38BDF8",
+      "techBadges": [
+        { "label": "FUERZA", "value": "50.000 TONELADAS", "trigger": "50.000" },
+        { "label": "ALTURA", "value": "26 METROS", "trigger": "26" },
+        { "label": "SISTEMA", "value": "8 CILINDROS", "trigger": "8" },
+        { "label": "PRESIÓN", "value": "350 BARES", "trigger": "350" }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "sq-07-sal-shinkansen",
+      "everydayAction": "¿Sabías que si le ponés sal a la comida antes de probarla",
+      "technicalIntrusion": "y te choca un tren bala Shinkansen N700S de 715 toneladas, 400 metros de largo, 16 vagones y 300 kilómetros por hora en Japón,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si ponés sal antes de probar? #Shorts",
+      "giantType": "train-bullet",
+      "stagePreset": "train-track",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#F87171",
+      "techBadges": [
+        { "label": "PESO", "value": "715 TONELADAS", "trigger": "715" },
+        { "label": "LARGO", "value": "400 METROS", "trigger": "400" },
+        { "label": "FORMACIÓN", "value": "16 VAGONES", "trigger": "16" },
+        { "label": "VELOCIDAD", "value": "300 KM/H", "trigger": "300" }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "sq-08-tostada-m1-abrams",
+      "everydayAction": "¿Sabías que si se te quema apenas una tostada",
+      "technicalIntrusion": "y te pasa por encima un tanque M1A2 Abrams de 66 toneladas, turbina de 1.500 caballos, blindaje compuesto y cañón de 120 milímetros,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si se te quema una tostada? #Shorts",
+      "giantType": "tank",
+      "stagePreset": "street-sidewalk",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#4ADE80",
+      "techBadges": [
+        { "label": "PESO", "value": "66 TONELADAS", "trigger": "66" },
+        { "label": "TURBINA", "value": "1.500 CV", "trigger": "1.500" },
+        { "label": "ARMADURA", "value": "BLINDAJE PRO", "trigger": "blindaje" },
+        { "label": "CAÑÓN", "value": "120 MM", "trigger": "120" }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "sq-09-paraguas-icon-seas",
+      "everydayAction": "¿Sabías que si salís sin paraguas cuando está nublado",
+      "technicalIntrusion": "y te atropella el crucero Icon of the Seas de 250.800 toneladas, 365 metros de eslora, 20 cubiertas y 6 motores diésel,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si salís sin paraguas? #Shorts",
+      "giantType": "ship",
+      "stagePreset": "dock",
+      "dummyPose": "standing",
+      "dummyColor": "#2DD4BF",
+      "techBadges": [
+        { "label": "TONELAJE", "value": "250.800 GT", "trigger": "250.800" },
+        { "label": "ESLORA", "value": "365 METROS", "trigger": "365" },
+        { "label": "PISOS", "value": "20 CUBIERTAS", "trigger": "20" },
+        { "label": "PROPULSIÓN", "value": "6 MOTORES", "trigger": "6" }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "sq-10-bostezo-antonov-225",
+      "everydayAction": "¿Sabías que si bostezás bien grande sin taparte la boca",
+      "technicalIntrusion": "y te embiste un avión de carga Antonov An-225 de 640 toneladas, 88 metros de envergadura, 6 motores turbofan y 32 ruedas de aterrizaje en plena pista,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si bostezás sin taparte? #Shorts",
+      "giantType": "airplane",
+      "stagePreset": "runway",
+      "dummyPose": "standing",
+      "dummyColor": "#818CF8",
+      "techBadges": [
+        { "label": "PESO MÁX", "value": "640 TONELADAS", "trigger": "640" },
+        { "label": "ALAS", "value": "88 METROS", "trigger": "88" },
+        { "label": "MOTORES", "value": "6 TURBOFAN", "trigger": "6" },
+        { "label": "TREN", "value": "32 RUEDAS", "trigger": "32" }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "sq-11-hielo-cat-797f",
+      "everydayAction": "¿Sabías que si masticás un cubito de hielo",
+      "technicalIntrusion": "y te arrolla un Caterpillar 797F de 623 toneladas brutas, motor V20 de 4.000 caballos, 15 metros de largo y tanque de 7.500 litros,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si masticás un cubito de hielo? #Shorts",
+      "giantType": "dump-truck",
+      "stagePreset": "quarry",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#FBBF24",
+      "techBadges": [
+        { "label": "PESO BRUTO", "value": "623 TONELADAS", "trigger": "623" },
+        { "label": "MOTOR V20", "value": "4.000 CV", "trigger": "4.000" },
+        { "label": "LARGO", "value": "15 METROS", "trigger": "15" },
+        { "label": "TANQUE", "value": "7.500 LITROS", "trigger": "7.500" }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "sq-12-medias-mil-mi26",
+      "everydayAction": "¿Sabías que si dormís con medias puestas en verano",
+      "technicalIntrusion": "y te cae encima un helicóptero Mil Mi-26 de 56 toneladas, rotor principal de 32 metros, 8 palas y 22.800 caballos de potencia,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si dormís con medias puestas? #Shorts",
+      "giantType": "helicopter",
+      "stagePreset": "runway",
+      "dummyPose": "standing",
+      "dummyColor": "#C084FC",
+      "techBadges": [
+        { "label": "PESO", "value": "56 TONELADAS", "trigger": "56" },
+        { "label": "ROTOR", "value": "32 METROS", "trigger": "32" },
+        { "label": "HÉLICE", "value": "8 PALAS", "trigger": "8" },
+        { "label": "POTENCIA", "value": "22.800 CV", "trigger": "22.800" }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "sq-13-pestanear-starship",
+      "everydayAction": "¿Sabías que si mirás el celular con el brillo al máximo",
+      "technicalIntrusion": "y aterriza justo arriba tuyo un cohete Starship de 5.000 toneladas, 121 metros de alto, 33 motores Raptor y acero inoxidable de 4 milímetros,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si usás el brillo al máximo? #Shorts",
+      "giantType": "rocket",
+      "stagePreset": "launch-pad",
+      "dummyPose": "standing-phone",
+      "dummyColor": "#60A5FA",
+      "techBadges": [
+        { "label": "MASA", "value": "5.000 TONELADAS", "trigger": "5.000" },
+        { "label": "ALTURA", "value": "121 METROS", "trigger": "121" },
+        { "label": "MOTORES", "value": "33 RAPTOR", "trigger": "33" },
+        { "label": "CASCO", "value": "ACERO 4 MM", "trigger": "4" }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "sq-14-cordones-grua-liebherr",
+      "everydayAction": "¿Sabías que si caminás con un cordón desatado",
+      "technicalIntrusion": "y se te cae el contrapeso de una grúa Liebherr LR 13000 de 3.000 toneladas de capacidad, 248 metros de altura, 1.500 toneladas de lastre y 2 motores V8,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si caminás con cordón suelto? #Shorts",
+      "giantType": "crane",
+      "stagePreset": "street-sidewalk",
+      "dummyPose": "standing",
+      "dummyColor": "#FB7185",
+      "techBadges": [
+        { "label": "CAPACIDAD", "value": "3.000 TONELADAS", "trigger": "3.000" },
+        { "label": "ALTURA", "value": "248 METROS", "trigger": "248" },
+        { "label": "LASTRE", "value": "1.500 TONELADAS", "trigger": "1.500" },
+        { "label": "MOTORES", "value": "2 MOTORES V8", "trigger": "2" }
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "sq-15-mate-lavado-ge-ac4400",
+      "everydayAction": "¿Sabías que si cebás un mate con el agua demasiado caliente",
+      "technicalIntrusion": "y te embiste una locomotora General Electric AC4400CW de 190 toneladas, 4.400 caballos de fuerza, motor V16 y 22 metros de largo,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si quemás la yerba del mate? #Shorts",
+      "giantType": "locomotive",
+      "stagePreset": "train-track",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#34D399",
+      "techBadges": [
+        { "label": "PESO", "value": "190 TONELADAS", "trigger": "190" },
+        { "label": "POTENCIA", "value": "4.400 CV", "trigger": "4.400" },
+        { "label": "MOTOR", "value": "DIÉSEL V16", "trigger": "V16" },
+        { "label": "LARGO", "value": "22 METROS", "trigger": "22" }
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "sq-16-wifi-uss-gerald-ford",
+      "everydayAction": "¿Sabías que si reiniciás el router sin esperar diez segundos",
+      "technicalIntrusion": "y te pasa encima el portaaviones USS Gerald R. Ford de 100.000 toneladas, 337 metros de eslora, 2 reactores nucleares y 4 hélices de bronce,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si reiniciás mal el router? #Shorts",
+      "giantType": "ship",
+      "stagePreset": "dock",
+      "dummyPose": "standing-phone",
+      "dummyColor": "#38BDF8",
+      "techBadges": [
+        { "label": "DESPLAZAM.", "value": "100.000 TON", "trigger": "100.000" },
+        { "label": "ESLORA", "value": "337 METROS", "trigger": "337" },
+        { "label": "ENERGÍA", "value": "2 REACTORES", "trigger": "2" },
+        { "label": "PROPULSIÓN", "value": "4 HÉLICES", "trigger": "4" }
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "sq-17-silla-boeing-747",
+      "everydayAction": "¿Sabías que si te hamacás en dos patas con la silla",
+      "technicalIntrusion": "y te atropella un Boeing 747-8 de 447 toneladas, 76 metros de largo, 68 metros de envergadura y 18 neumáticos reforzados,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si te hamacás en la silla? #Shorts",
+      "giantType": "airplane",
+      "stagePreset": "cafe-table",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#F472B6",
+      "techBadges": [
+        { "label": "PESO MÁX", "value": "447 TONELADAS", "trigger": "447" },
+        { "label": "LARGO", "value": "76 METROS", "trigger": "76" },
+        { "label": "ALAS", "value": "68 METROS", "trigger": "68" },
+        { "label": "TREN", "value": "18 RUEDAS", "trigger": "18" }
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "sq-18-chicle-komatsu-pc8000",
+      "everydayAction": "¿Sabías que si te tragás un chicle sin querer",
+      "technicalIntrusion": "y te aplasta una excavadora Komatsu PC8000 de 773 toneladas, 4.020 caballos de fuerza, pala de 42 metros cúbicos y 16 cilindros dobles,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si te tragás un chicle? #Shorts",
+      "giantType": "excavator",
+      "stagePreset": "quarry",
+      "dummyPose": "standing",
+      "dummyColor": "#FACC15",
+      "techBadges": [
+        { "label": "PESO", "value": "773 TONELADAS", "trigger": "773" },
+        { "label": "POTENCIA", "value": "4.020 CV", "trigger": "4.020" },
+        { "label": "PALA", "value": "42 M³", "trigger": "42" },
+        { "label": "MOTORES", "value": "2×16 CILINDROS", "trigger": "16" }
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "sq-19-microondas-falcon-heavy",
+      "everydayAction": "¿Sabías que si abrís el microondas justo en el segundo uno",
+      "technicalIntrusion": "y te impacta un cohete Falcon Heavy de 1.420 toneladas, 70 metros de altura, 27 motores Merlin y 22 millones de newtons de empuje,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si frenás el microondas en 1? #Shorts",
+      "giantType": "rocket",
+      "stagePreset": "launch-pad",
+      "dummyPose": "standing",
+      "dummyColor": "#A78BFA",
+      "techBadges": [
+        { "label": "MASA", "value": "1.420 TONELADAS", "trigger": "1.420" },
+        { "label": "ALTURA", "value": "70 METROS", "trigger": "70" },
+        { "label": "MOTORES", "value": "27 MERLIN", "trigger": "27" },
+        { "label": "EMPUJE", "value": "22 MILLONES N", "trigger": "22" }
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "sq-20-heladera-ever-ace",
+      "everydayAction": "¿Sabías que si abrís la heladera solo para mirar qué hay",
+      "technicalIntrusion": "y te pasa por arriba el buque carguero Ever Ace de 235.000 toneladas, 400 metros de largo, 24.000 contenedores y motor de 95.000 caballos,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si abrís la heladera a mirar? #Shorts",
+      "giantType": "ship",
+      "stagePreset": "dock",
+      "dummyPose": "standing",
+      "dummyColor": "#2DD4BF",
+      "techBadges": [
+        { "label": "PESO", "value": "235.000 TON", "trigger": "235.000" },
+        { "label": "LARGO", "value": "400 METROS", "trigger": "400" },
+        { "label": "CARGA", "value": "24.000 TEU", "trigger": "24.000" },
+        { "label": "MOTOR", "value": "95.000 CV", "trigger": "95.000" }
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "sq-21-llaves-leopard-2a7",
+      "everydayAction": "¿Sabías que si te olvidás las llaves adentro de casa",
+      "technicalIntrusion": "y te pisa un tanque Leopard 2A7 de 67 toneladas, motor V12 de 1.500 caballos, 70 kilómetros por hora y orugas de acero de 63 centímetros,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si dejás las llaves adentro? #Shorts",
+      "giantType": "tank",
+      "stagePreset": "street-sidewalk",
+      "dummyPose": "standing",
+      "dummyColor": "#4ADE80",
+      "techBadges": [
+        { "label": "PESO", "value": "67 TONELADAS", "trigger": "67" },
+        { "label": "MOTOR V12", "value": "1.500 CV", "trigger": "1.500" },
+        { "label": "VELOCIDAD", "value": "70 KM/H", "trigger": "70" },
+        { "label": "ORUGAS", "value": "63 CM ACERO", "trigger": "63" }
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "sq-22-dientes-prensa-forja",
+      "everydayAction": "¿Sabías que si te lavás los dientes con agua tibia",
+      "technicalIntrusion": "y te cae un martinete de forja industrial de 80.000 toneladas de presión, 42 metros de alto, yunque de acero de 600 toneladas y 12 pistones,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si usás agua tibia al cepillar? #Shorts",
+      "giantType": "press",
+      "stagePreset": "factory-floor",
+      "dummyPose": "standing",
+      "dummyColor": "#60A5FA",
+      "techBadges": [
+        { "label": "PRESIÓN", "value": "80.000 TON", "trigger": "80.000" },
+        { "label": "ALTURA", "value": "42 METROS", "trigger": "42" },
+        { "label": "YUNQUE", "value": "600 TONELADAS", "trigger": "600" },
+        { "label": "SISTEMA", "value": "12 PISTONES", "trigger": "12" }
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "sq-23-lapicera-tgv-pos",
+      "everydayAction": "¿Sabías que si mordés la tapita de la lapicera pensando",
+      "technicalIntrusion": "y te arrolla un tren francés TGV de 383 toneladas, 200 metros de largo, 12.400 caballos eléctricos y récord de 574 kilómetros por hora,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si mordés la lapicera? #Shorts",
+      "giantType": "train-bullet",
+      "stagePreset": "train-track",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#818CF8",
+      "techBadges": [
+        { "label": "PESO", "value": "383 TONELADAS", "trigger": "383" },
+        { "label": "LARGO", "value": "200 METROS", "trigger": "200" },
+        { "label": "POTENCIA", "value": "12.400 CV", "trigger": "12.400" },
+        { "label": "RÉCORD", "value": "574 KM/H", "trigger": "574" }
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "sq-24-esquina-liebherr-t284",
+      "everydayAction": "¿Sabías que si cruzás mirando el reloj en la esquina",
+      "technicalIntrusion": "y te embiste un camión minero Liebherr T 284 de 600 toneladas, 4.000 caballos de fuerza, 7 metros de alto y tolva de 363 toneladas,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si cruzás mirando la hora? #Shorts",
+      "giantType": "dump-truck",
+      "stagePreset": "street-sidewalk",
+      "dummyPose": "standing-phone",
+      "dummyColor": "#FB923C",
+      "techBadges": [
+        { "label": "PESO TOTAL", "value": "600 TONELADAS", "trigger": "600" },
+        { "label": "POTENCIA", "value": "4.000 CV", "trigger": "4.000" },
+        { "label": "ALTURA", "value": "7 METROS", "trigger": "7" },
+        { "label": "TOLVA", "value": "363 TONELADAS", "trigger": "363" }
+      ]
+    },
+    {
+      "id": 25,
+      "slug": "sq-25-estornudo-chinook",
+      "everydayAction": "¿Sabías que si aguantás un estornudo en el colectivo",
+      "technicalIntrusion": "y te aterriza encima un helicóptero Chinook CH-47 de 22 toneladas, 2 rotores en tándem de 18 metros, 9.500 caballos y 315 kilómetros por hora,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si aguantás un estornudo? #Shorts",
+      "giantType": "helicopter",
+      "stagePreset": "runway",
+      "dummyPose": "standing",
+      "dummyColor": "#34D399",
+      "techBadges": [
+        { "label": "PESO", "value": "22 TONELADAS", "trigger": "22" },
+        { "label": "ROTORES", "value": "2×18 METROS", "trigger": "18" },
+        { "label": "POTENCIA", "value": "9.500 CV", "trigger": "9.500" },
+        { "label": "VELOCIDAD", "value": "315 KM/H", "trigger": "315" }
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "sq-26-semilla-bola-demolicion",
+      "everydayAction": "¿Sabías que si te tragás una semilla de sandía",
+      "technicalIntrusion": "y te golpea una bola de demolición de acero forjado de 6 toneladas, colgada de una grúa de 65 metros a 45 kilómetros por hora,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si tragás semilla de sandía? #Shorts",
+      "giantType": "crane",
+      "stagePreset": "street-sidewalk",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#F87171",
+      "techBadges": [
+        { "label": "BOLA ACERO", "value": "6 TONELADAS", "trigger": "6" },
+        { "label": "GRÚA", "value": "65 METROS", "trigger": "65" },
+        { "label": "IMPACTO", "value": "45 KM/H", "trigger": "45" },
+        { "label": "MATERIAL", "value": "ACERO FORJADO", "trigger": "acero" }
+      ]
+    },
+    {
+      "id": 27,
+      "slug": "sq-27-dedos-c5-galaxy",
+      "everydayAction": "¿Sabías que si te hacés sonar los dedos antes de estudiar",
+      "technicalIntrusion": "y te pasa encima un Lockheed C-5 Galaxy de 381 toneladas, 75 metros de largo, 68 metros de envergadura y 28 ruedas en el tren,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si te sonás los dedos? #Shorts",
+      "giantType": "airplane",
+      "stagePreset": "runway",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#60A5FA",
+      "techBadges": [
+        { "label": "PESO MÁX", "value": "381 TONELADAS", "trigger": "381" },
+        { "label": "LARGO", "value": "75 METROS", "trigger": "75" },
+        { "label": "ALAS", "value": "68 METROS", "trigger": "68" },
+        { "label": "TREN", "value": "28 RUEDAS", "trigger": "28" }
+      ]
+    },
+    {
+      "id": 28,
+      "slug": "sq-28-siesta-bagger-288",
+      "everydayAction": "¿Sabías que si dormís una siesta de más de media hora",
+      "technicalIntrusion": "y te pasa por encima una Bagger 288 de 13.500 toneladas, 220 metros de largo, 12 orugas gigantes y 22.000 caballos eléctricos,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si dormís mucha siesta? #Shorts",
+      "giantType": "excavator",
+      "stagePreset": "quarry",
+      "dummyPose": "standing",
+      "dummyColor": "#FBBF24",
+      "techBadges": [
+        { "label": "PESO", "value": "13.500 TONELADAS", "trigger": "13.500" },
+        { "label": "LARGO", "value": "220 METROS", "trigger": "220" },
+        { "label": "TRACCIÓN", "value": "12 ORUGAS", "trigger": "12" },
+        { "label": "POTENCIA", "value": "22.000 CV", "trigger": "22.000" }
+      ]
+    },
+    {
+      "id": 29,
+      "slug": "sq-29-audio-transbordador",
+      "everydayAction": "¿Sabías que si escuchás un audio de WhatsApp en velocidad dos",
+      "technicalIntrusion": "y te cae arriba un Transbordador Espacial de 2.030 toneladas, 56 metros de alto, 3 motores RS-25 y 30 millones de newtons de empuje,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si escuchás audios en 2x? #Shorts",
+      "giantType": "rocket",
+      "stagePreset": "launch-pad",
+      "dummyPose": "standing-phone",
+      "dummyColor": "#C084FC",
+      "techBadges": [
+        { "label": "MASA", "value": "2.030 TONELADAS", "trigger": "2.030" },
+        { "label": "ALTURA", "value": "56 METROS", "trigger": "56" },
+        { "label": "MOTORES", "value": "3 RS-25", "trigger": "3" },
+        { "label": "EMPUJE", "value": "30 MILLONES N", "trigger": "30" }
+      ]
+    },
+    {
+      "id": 30,
+      "slug": "sq-30-cinturon-sd70ace",
+      "everydayAction": "¿Sabías que si te sentás con la billetera en el bolsillo trasero",
+      "technicalIntrusion": "y te choca una locomotora EMD SD70ACe de 195 toneladas, 4.300 caballos de fuerza, motor de 16 cilindros y 23 metros de acero puro,",
+      "punchline": "lo más probable es que te mueras. Seguime para más datos.",
+      "youtubeTitle": "¿Sabías que si guardás la billetera atrás? #Shorts",
+      "giantType": "locomotive",
+      "stagePreset": "train-track",
+      "dummyPose": "sitting-coffee",
+      "dummyColor": "#38BDF8",
+      "techBadges": [
+        { "label": "PESO", "value": "195 TONELADAS", "trigger": "195" },
+        { "label": "POTENCIA", "value": "4.300 CV", "trigger": "4.300" },
+        { "label": "MOTOR", "value": "16 CILINDROS", "trigger": "16" },
+        { "label": "ACERO", "value": "23 METROS", "trigger": "23" }
+      ]
+    }
+  ]
+}

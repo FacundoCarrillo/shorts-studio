@@ -9,6 +9,7 @@ import { compileSeason } from './compile-season.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUBLISH_META_PATH = path.join(ROOT, 'src', 'data', 'publish-meta.json');
 const QPS_STATE_PATH = path.join(ROOT, 'data', 'qps-state.json');
+const SQ_STATE_PATH = path.join(ROOT, 'data', 'sabiasque-state.json');
 
 const args = process.argv.slice(2);
 const DRY_RUN = args.includes('--dry-run');
@@ -16,12 +17,16 @@ const FORCE = args.includes('--force');
 
 function resolveChannel(meta) {
   const flag = args.find((a) => a.startsWith('--channel='));
-  if (flag) return flag.slice('--channel='.length).trim().toLowerCase() === 'qps' ? 'qps' : 'bruno';
-  return meta && meta.channel === 'qps' ? 'qps' : 'bruno';
+  const raw = flag ? flag.slice('--channel='.length).trim().toLowerCase() : (meta && meta.channel) || 'bruno';
+  if (raw === 'qps') return 'qps';
+  if (raw === 'sabiasque') return 'sabiasque';
+  return 'bruno';
 }
 
 function getHistoryPath(channel) {
-  return path.join(ROOT, 'data', channel === 'qps' ? 'published-history-qps.json' : 'published-history.json');
+  if (channel === 'sabiasque') return path.join(ROOT, 'data', 'published-history-sabiasque.json');
+  if (channel === 'qps') return path.join(ROOT, 'data', 'published-history-qps.json');
+  return path.join(ROOT, 'data', 'published-history.json');
 }
 
 function parseTargetPlatforms() {
@@ -68,7 +73,12 @@ function isAlreadyPublished(history, storySlug, videoSha256, platform) {
 function getYoutubeCredentials(channel = 'bruno') {
   const clientId = (process.env.YOUTUBE_CLIENT_ID || '').trim();
   const clientSecret = (process.env.YOUTUBE_CLIENT_SECRET || '').trim();
-  const tokenEnvName = channel === 'qps' ? 'YOUTUBE_REFRESH_TOKEN_QPS' : 'YOUTUBE_REFRESH_TOKEN';
+  const tokenEnvName =
+    channel === 'sabiasque'
+      ? 'YOUTUBE_REFRESH_TOKEN_SABIASQUE'
+      : channel === 'qps'
+        ? 'YOUTUBE_REFRESH_TOKEN_QPS'
+        : 'YOUTUBE_REFRESH_TOKEN';
   const refreshToken = (process.env[tokenEnvName] || '').trim();
   return {
     ready: Boolean(clientId && clientSecret && refreshToken),
@@ -359,7 +369,15 @@ async function main() {
   const meta = JSON.parse(fs.readFileSync(PUBLISH_META_PATH, 'utf8'));
   const channel = resolveChannel(meta);
   const historyPath = getHistoryPath(channel);
-  const videoPath = path.resolve(ROOT, meta.videoPath || (channel === 'qps' ? `out/qps/${meta.storySlug}.mp4` : `out/${meta.storySlug}.mp4`));
+  const videoPath = path.resolve(
+    ROOT,
+    meta.videoPath ||
+      (channel === 'sabiasque'
+        ? `out/sabiasque/${meta.storySlug}.mp4`
+        : channel === 'qps'
+          ? `out/qps/${meta.storySlug}.mp4`
+          : `out/${meta.storySlug}.mp4`)
+  );
   if (!fs.existsSync(videoPath)) {
     throw new Error(`No existe el video renderizado: ${videoPath}`);
   }
@@ -511,7 +529,24 @@ async function main() {
     saveHistory(historyPath, history);
     console.log(`\nRegistro actualizado en ${historyPath} (${publishedNow.join(', ')}).`);
 
-    if (channel === 'qps') {
+    if (channel === 'sabiasque') {
+      const sqState = fs.existsSync(SQ_STATE_PATH)
+        ? JSON.parse(fs.readFileSync(SQ_STATE_PATH, 'utf8'))
+        : { channel: 'sabiasque', channelTitle: '¿Sabías Que...?', currentEpisodeIndex: 0, totalCompleted: 0, history: [] };
+      sqState.currentEpisodeIndex = (sqState.currentEpisodeIndex || 0) + 1;
+      sqState.totalCompleted = (sqState.totalCompleted || 0) + 1;
+      sqState.lastPublishedVideoId = (results.youtube && results.youtube.videoId) || sqState.lastPublishedVideoId;
+      sqState.history = Array.isArray(sqState.history) ? sqState.history : [];
+      sqState.history.push({
+        episodeNumber: meta.episodeNumber,
+        storySlug: meta.storySlug,
+        videoId: results.youtube && results.youtube.videoId,
+        publishedAt: new Date().toISOString(),
+      });
+      sqState.updatedAt = new Date().toISOString();
+      fs.writeFileSync(SQ_STATE_PATH, JSON.stringify(sqState, null, 2));
+      console.log(`Estado SABIASQUE actualizado -> próximo episodio #${sqState.currentEpisodeIndex + 1}`);
+    } else if (channel === 'qps') {
       // Advance QPS episode pointer independently without touching Bruno's campaign-state!
       const qpsState = fs.existsSync(QPS_STATE_PATH)
         ? JSON.parse(fs.readFileSync(QPS_STATE_PATH, 'utf8'))

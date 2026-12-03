@@ -96,7 +96,26 @@ function measurePcmDb(wavBuf) {
   };
 }
 
+function resolveChannel() {
+  if (fs.existsSync(PUBLISH_META_PATH)) {
+    try {
+      const meta = JSON.parse(fs.readFileSync(PUBLISH_META_PATH, 'utf8'));
+      if (meta.channel) return meta.channel;
+    } catch {}
+  }
+  if (fs.existsSync(TIMELINE_PATH)) {
+    try {
+      const tl = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf8'));
+      if (tl.channel) return tl.channel;
+    } catch {}
+  }
+  return 'bruno';
+}
+
 function main() {
+  const channel = resolveChannel();
+  const minDur = channel === 'sabiasque' ? 15.0 : QA_RULES.minDurationSec;
+  const maxDur = channel === 'sabiasque' ? 25.0 : QA_RULES.maxDurationSec;
   const videoPath = resolveVideoPath();
   const failures = [];
   const checks = [];
@@ -134,16 +153,16 @@ function main() {
       if (proc.error) {
         failures.push(`Error ejecutando ffmpeg.exe: ${proc.error.message}`);
       } else {
-        // Duration check (40s - 59s)
+        // Duration check
         const durationSec = parseDurationSec(stderr);
         if (durationSec === null) {
           failures.push('No se pudo leer la duración del MP4 desde ffmpeg.');
-        } else if (durationSec < QA_RULES.minDurationSec || durationSec > QA_RULES.maxDurationSec) {
+        } else if (durationSec < minDur || durationSec > maxDur) {
           failures.push(
-            `Duración fuera de rango: ${durationSec.toFixed(2)}s (requerido: ${QA_RULES.minDurationSec}s–${QA_RULES.maxDurationSec}s).`
+            `Duración fuera de rango: ${durationSec.toFixed(2)}s (requerido: ${minDur}s–${maxDur}s).`
           );
         } else {
-          checks.push(`Duración válida: ${durationSec.toFixed(2)}s (rango ${QA_RULES.minDurationSec}–${QA_RULES.maxDurationSec}s)`);
+          checks.push(`Duración válida: ${durationSec.toFixed(2)}s (rango ${minDur}–${maxDur}s)`);
         }
 
         // Resolution check (1080x1920)

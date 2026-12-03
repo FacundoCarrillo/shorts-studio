@@ -567,6 +567,137 @@ function generateTwistMusic(durationSec = 48) {
   writeStereoWav(path.join(MUSIC_DIR, 'twist.wav'), L, R);
 }
 
+// 4. roblox-upbeat.wav — Playful 124 BPM gaming/Roblox marimba + bouncy bass + crisp groove (15.48s loop)
+function generateRobloxUpbeatMusic() {
+  const bpm = 124;
+  const beatSec = 60 / bpm;
+  const totalBeats = 32;
+  const dur = totalBeats * beatSec;
+  const n = Math.floor(SAMPLE_RATE * dur);
+  const L = new Float32Array(n);
+  const R = new Float32Array(n);
+
+  // Bright C major / A minor playful arcade chord roots & marimba melody
+  const bassNotes = [48, 48, 55, 55, 57, 57, 53, 55]; // C3, G3, A3, F3-G3
+  const melody = [
+    72, 76, 79, 76, 84, 79, 76, 74,
+    72, 74, 76, 79, 81, 79, 76, 74,
+    72, 76, 79, 84, 83, 79, 76, 72,
+    74, 77, 81, 79, 76, 74, 72, 74,
+  ];
+  const chords = [
+    [60, 64, 67],
+    [55, 59, 62],
+    [57, 60, 64],
+    [53, 57, 60],
+  ];
+
+  for (let i = 0; i < n; i++) {
+    const t = i / SAMPLE_RATE;
+    const stepPos = t / (beatSec / 2); // 8th notes
+    const stepIdx = Math.floor(stepPos);
+    const stepT = (stepPos - stepIdx) * (beatSec / 2);
+
+    const barIdx = Math.floor(t / (beatSec * 4));
+    const chord = chords[barIdx % chords.length];
+
+    // Bouncy square-sine gaming bass on 8th notes
+    const bMidi = bassNotes[Math.floor(stepIdx / 4) % bassNotes.length];
+    const bHz = midiToHz(bMidi);
+    const bEnv = Math.exp(-stepT * 9.5) * (stepIdx % 2 === 0 ? 0.34 : 0.16);
+    const bass = (Math.sin(2 * Math.PI * bHz * t) + 0.25 * Math.sin(4 * Math.PI * bHz * t)) * bEnv;
+
+    // Bright wooden marimba pluck melody
+    const mMidi = melody[stepIdx % melody.length];
+    const mHz = midiToHz(mMidi);
+    const mEnv = (1 - Math.exp(-stepT * 280)) * Math.exp(-stepT * 13) * 0.26;
+    const marimba = (Math.sin(2 * Math.PI * mHz * stepT) + 0.3 * Math.sin(2 * Math.PI * mHz * 4 * stepT) * Math.exp(-stepT * 35)) * mEnv;
+
+    // Warm staccato synth chords on off-beats
+    const beatPos = t / beatSec;
+    const beatIdx = Math.floor(beatPos);
+    const beatT = (beatPos - beatIdx) * beatSec;
+    const cEnv = Math.exp(-beatT * 7.5) * (beatIdx % 2 === 1 ? 0.14 : 0.06);
+    let padL = 0;
+    let padR = 0;
+    for (let k = 0; k < chord.length; k++) {
+      const f = midiToHz(chord[k]);
+      padL += Math.sin(2 * Math.PI * f * t) * cEnv * (k === 0 ? 0.9 : 0.7);
+      padR += Math.sin(2 * Math.PI * f * 1.002 * t) * cEnv * (k === 2 ? 0.9 : 0.7);
+    }
+
+    // Crisp gaming kick + snappy hat
+    const kick = beatIdx % 2 === 0
+      ? Math.sin(2 * Math.PI * (55 + 110 * Math.exp(-beatT * 48)) * beatT) * Math.exp(-beatT * 22) * 0.30
+      : 0;
+    const hat = rand() * Math.exp(-stepT * 85) * (stepIdx % 2 === 1 ? 0.08 : 0.03);
+
+    L[i] = Math.tanh((bass + marimba * 1.08 + padL + kick + hat) * 1.05) * 0.84;
+    R[i] = Math.tanh((bass + marimba * 0.92 + padR + kick + hat) * 1.05) * 0.84;
+  }
+  writeStereoWav(path.join(MUSIC_DIR, 'roblox-upbeat.wav'), L, R);
+}
+
+// 5. sabiasque-chill.wav — Cheerful ironic Wii/elevator/bossa electric piano loop (18.1s)
+function generateSabiasQueChillMusic() {
+  const bpm = 106;
+  const beatSec = 60 / bpm;
+  const totalBeats = 32;
+  const dur = totalBeats * beatSec;
+  const n = Math.floor(SAMPLE_RATE * dur);
+  const L = new Float32Array(n);
+  const R = new Float32Array(n);
+
+  // Classic sunny bossa/Wii major-7th progression: Fmaj7 -> G7 -> Em7 -> Am7
+  const chords = [
+    [53, 57, 60, 64],
+    [55, 59, 62, 65],
+    [52, 55, 59, 62],
+    [57, 60, 64, 67],
+  ];
+  const melody = [72, 76, 79, 77, 74, 71, 74, 76, 71, 74, 76, 72, 69, 72, 76, 74];
+
+  for (let i = 0; i < n; i++) {
+    const t = i / SAMPLE_RATE;
+    const beatPos = t / beatSec;
+    const beatIdx = Math.floor(beatPos);
+    const beatT = (beatPos - beatIdx) * beatSec;
+    const barIdx = Math.floor(beatIdx / 4);
+    const chord = chords[barIdx % chords.length];
+
+    // Bossa bass pulse (beat 1 & syncopated 2.5)
+    const rootHz = midiToHz(chord[0] - 12);
+    const bHit = (beatIdx % 4 === 0 || beatIdx % 4 === 2) ? Math.exp(-beatT * 6.5) * 0.30 : 0.06 * Math.exp(-beatT * 10);
+    const bass = Math.sin(2 * Math.PI * rootHz * t) * bHit;
+
+    // Electric Rhodes-style bell chords
+    const syncBeat = (beatIdx % 4 === 0 || beatIdx % 4 === 1 || beatIdx % 4 === 3);
+    const epEnv = syncBeat ? (1 - Math.exp(-beatT * 220)) * Math.exp(-beatT * 5.2) * 0.14 : 0.04;
+    let epL = 0;
+    let epR = 0;
+    for (let k = 0; k < chord.length; k++) {
+      const f = midiToHz(chord[k]);
+      const tone = Math.sin(2 * Math.PI * f * t) + 0.18 * Math.sin(2 * Math.PI * f * 2 * t) * Math.exp(-beatT * 12);
+      epL += tone * epEnv * (k % 2 === 0 ? 1.05 : 0.75);
+      epR += tone * epEnv * (k % 2 === 1 ? 1.05 : 0.75);
+    }
+
+    // Playful glockenspiel/flute top line on half-beats
+    const mStep = Math.floor(beatPos * 2);
+    const mT = (beatPos * 2 - mStep) * (beatSec / 2);
+    const mHz = midiToHz(melody[mStep % melody.length]);
+    const mEnv = (mStep % 3 !== 2) ? (1 - Math.exp(-mT * 260)) * Math.exp(-mT * 10) * 0.15 : 0;
+    const lead = Math.sin(2 * Math.PI * mHz * mT) * mEnv;
+
+    // Soft bossa shaker
+    const shaker = rand() * Math.exp(-mT * 55) * 0.045;
+
+    L[i] = Math.tanh((bass + epL + lead * 0.9 + shaker) * 1.05) * 0.84;
+    R[i] = Math.tanh((bass + epR + lead * 1.1 + shaker) * 1.05) * 0.84;
+  }
+  writeStereoWav(path.join(MUSIC_DIR, 'sabiasque-chill.wav'), L, R);
+}
+
 const SFX_TASKS = [
   ['money', generateMoney],
   ['tick', generateTick],
@@ -583,6 +714,8 @@ const MUSIC_TASKS = [
   ['curious', generateCuriousMusic],
   ['tension', generateTensionMusic],
   ['twist', generateTwistMusic],
+  ['roblox-upbeat', generateRobloxUpbeatMusic],
+  ['sabiasque-chill', generateSabiasQueChillMusic],
 ];
 
 console.log('Checking diegetic SFX (public/sfx/) & 3-mood music (public/music/)...');

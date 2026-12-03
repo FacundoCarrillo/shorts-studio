@@ -17,7 +17,34 @@ const FFMPEG = fs.existsSync(REMOTION_FFMPEG) ? REMOTION_FFMPEG : 'ffmpeg';
 const SAMPLE_RATE = 44100;
 const BYTES_PER_FRAME = 4; // 16-bit stereo
 const FPS = 30;
-const DEFAULT_ELEVENLABS_VOICE_ID = 'pNInz6obpgDQGcFmaJgB'; // Adam (fallback if voice ID omitted)
+const DEFAULT_ELEVENLABS_VOICE_ID = 'pNInz6obpgDQGcFmaJgB'; // Adam (fallback)
+
+const CHANNEL_VOICE_PROFILES = {
+  bruno: {
+    envVar: 'ELEVENLABS_VOICE_ID_BRUNO',
+    defaultVoiceId: 'pNInz6obpgDQGcFmaJgB', // Adam (alt: Brian nPczCjzI2devNBz1zQrb)
+    stability: 0.45,
+    similarity_boost: 0.80,
+    style: 0.40,
+    speed: 1.12,
+  },
+  qps: {
+    envVar: 'ELEVENLABS_VOICE_ID_QPS',
+    defaultVoiceId: 'TX3LPaxmHKxFdv7VOQHJ', // Liam (alt: Charlie IKne3meq5aSn9XLyUdCD)
+    stability: 0.32,
+    similarity_boost: 0.80,
+    style: 0.65,
+    speed: 1.15,
+  },
+  sabiasque: {
+    envVar: 'ELEVENLABS_VOICE_ID_SABIASQUE',
+    defaultVoiceId: 'onwK4e9ZLuTAKqWW03F9', // Daniel (alt: George JBFqnCBsd6RMkjVDRZzb)
+    stability: 0.65,
+    similarity_boost: 0.82,
+    style: 0.20,
+    speed: 1.12,
+  },
+};
 
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
 fs.mkdirSync(TEMP_DIR, { recursive: true });
@@ -92,7 +119,7 @@ function alignmentToWordSubs(alignment) {
   return words;
 }
 
-async function synthesizeElevenLabs(text, voiceId, apiKey, mp3Path, subPath, speed = 1.02) {
+async function synthesizeElevenLabs(text, voiceId, apiKey, mp3Path, subPath, voiceProfile = CHANNEL_VOICE_PROFILES.bruno) {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps`;
   const res = await fetch(url, {
     method: 'POST',
@@ -105,11 +132,11 @@ async function synthesizeElevenLabs(text, voiceId, apiKey, mp3Path, subPath, spe
       text,
       model_id: 'eleven_multilingual_v2',
       voice_settings: {
-        stability: 0.44,
-        similarity_boost: 0.80,
-        style: 0.36,
+        stability: voiceProfile.stability,
+        similarity_boost: voiceProfile.similarity_boost ?? 0.80,
+        style: voiceProfile.style,
         use_speaker_boost: true,
-        speed,
+        speed: voiceProfile.speed,
       },
     }),
   });
@@ -321,8 +348,13 @@ function buildPublishMeta(story, totalDurationSec) {
     if (normalizedTags.length === 5) break;
   }
 
-  const channel = story.channel || (story.simulation ? 'qps' : 'bruno');
-  const videoPath = channel === 'qps' ? `out/qps/${story.slug}.mp4` : `out/${story.slug}.mp4`;
+  const channel = story.channel || (story.sabiasque ? 'sabiasque' : story.simulation ? 'qps' : 'bruno');
+  const videoPath =
+    channel === 'sabiasque'
+      ? `out/sabiasque/${story.slug}.mp4`
+      : channel === 'qps'
+        ? `out/qps/${story.slug}.mp4`
+        : `out/${story.slug}.mp4`;
 
   return {
     channel,
@@ -348,14 +380,18 @@ async function main() {
   const channelFlag = process.argv.find((a) => a.startsWith('--channel='));
   const channel = channelFlag
     ? channelFlag.slice('--channel='.length).trim().toLowerCase()
-    : (STORY.channel || (STORY.simulation ? 'qps' : 'bruno'));
+    : (STORY.channel || (STORY.sabiasque ? 'sabiasque' : STORY.simulation ? 'qps' : 'bruno'));
   const isQps = channel === 'qps';
-  const elevenSpeed = isQps ? 1.14 : 1.02;
+  const isSabiasQue = channel === 'sabiasque';
+  const voiceProfile = CHANNEL_VOICE_PROFILES[channel] || CHANNEL_VOICE_PROFILES.bruno;
+  const elevenSpeed = voiceProfile.speed;
 
   const cliChoice = parseChoiceArg();
-  const campaign = !isQps && cliChoice ? applyChoiceToCampaign(cliChoice, STORY) : loadCampaignState();
-  if (isQps) {
-    console.log(`Channel: ¿Qué Pasaría Si...? (qps) | Ep.${STORY.episodeNumber || 1} | ElevenLabs speed: ${elevenSpeed}`);
+  const campaign = !isQps && !isSabiasQue && cliChoice ? applyChoiceToCampaign(cliChoice, STORY) : loadCampaignState();
+  if (isSabiasQue) {
+    console.log(`Channel: ¿Sabías Que...? (sabiasque) | Ep.${STORY.episodeNumber || 1} | ElevenLabs speed: ${elevenSpeed} (stability:${voiceProfile.stability}, style:${voiceProfile.style})`);
+  } else if (isQps) {
+    console.log(`Channel: ¿Qué Pasaría Si...? (qps) | Ep.${STORY.episodeNumber || 1} | ElevenLabs speed: ${elevenSpeed} (stability:${voiceProfile.stability}, style:${voiceProfile.style})`);
   } else {
     console.log(`Campaign: ${campaign.seriesTitle} | ${campaign.seasonId} "${campaign.seasonTitle}" | Ep.${campaign.episodeNumber} | prevChoice: ${campaign.previousChoice ?? 'none'}`);
   }
@@ -369,8 +405,9 @@ async function main() {
 
   const elevenLabsKey = (process.env.ELEVENLABS_API_KEY || '').trim();
   let elevenVoiceId = (
+    process.env[voiceProfile.envVar] ||
+    voiceProfile.defaultVoiceId ||
     process.env.ELEVENLABS_VOICE_ID ||
-    process.env.ELEVENLABS_VOICE_NARRATOR ||
     DEFAULT_ELEVENLABS_VOICE_ID
   ).trim();
   let useElevenLabs = Boolean(elevenLabsKey);
@@ -404,8 +441,9 @@ async function main() {
     const wavPath = path.join(TEMP_DIR, `${STORY.slug}_${scene.id}.wav`);
     const metaPath = `${mp3Path}.txt`;
 
+    const profileSig = `st${Math.round(voiceProfile.stability * 100)}-sy${Math.round(voiceProfile.style * 100)}-s${Math.round(elevenSpeed * 100)}`;
     const cacheKey = useElevenLabs
-      ? `el-single-s${Math.round(elevenSpeed * 100)}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`
+      ? `el-${channel}-${profileSig}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`
       : `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
 
     const isCached =
@@ -420,7 +458,7 @@ async function main() {
       for (let attempt = 1; attempt <= 6; attempt++) {
         try {
           if (useElevenLabs) {
-            await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, elevenSpeed);
+            await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, voiceProfile);
           } else {
             await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
           }
@@ -433,10 +471,10 @@ async function main() {
             console.warn(
               `  [!] La voz "${elevenVoiceId}" es de la biblioteca comunitaria (requiere plan pago de ElevenLabs). Cambiando automáticamente a voz premade gratuita de ElevenLabs: Adam (${DEFAULT_ELEVENLABS_VOICE_ID})...`
             );
-            elevenVoiceId = DEFAULT_ELEVENLABS_VOICE_ID;
-            await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, elevenSpeed);
-            const adamKey = `el-single-s${Math.round(elevenSpeed * 100)}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`;
-            fs.writeFileSync(metaPath, adamKey);
+            elevenVoiceId = voiceProfile.defaultVoiceId || DEFAULT_ELEVENLABS_VOICE_ID;
+            await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, voiceProfile);
+            const fallbackElKey = `el-${channel}-${profileSig}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`;
+            fs.writeFileSync(metaPath, fallbackElKey);
             await new Promise((r) => setTimeout(r, 220));
             break;
           }
@@ -482,12 +520,15 @@ async function main() {
     if (isLast) {
       const currentTotalSec = (currentSamples + samples) / SAMPLE_RATE;
       if (STORY.choice) {
-        tailGapSec = Math.max(1.0, Math.min(2.2, 38.5 - currentTotalSec));
+        tailGapSec = Math.max(1.0, Math.min(3.2, 38.5 - currentTotalSec));
+      } else if (isSabiasQue) {
+        // Snappy comedic impact hold targeting 18-22s total
+        tailGapSec = Math.max(0.55, Math.min(2.6, 19.6 - currentTotalSec));
       } else if (isQps) {
         // Tight seamless loop for QPS targeting 38.5–43.5s
-        tailGapSec = Math.max(0.25, Math.min(1.6, 39.2 - currentTotalSec));
+        tailGapSec = Math.max(0.25, Math.min(2.2, 39.2 - currentTotalSec));
       } else {
-        tailGapSec = Math.max(0.5, Math.min(2.0, 38.5 - currentTotalSec));
+        tailGapSec = Math.max(0.5, Math.min(3.0, 38.5 - currentTotalSec));
       }
     }
     const tailGapSamples = Math.floor(tailGapSec * SAMPLE_RATE);
@@ -568,20 +609,21 @@ async function main() {
 
   const timeline = {
     channel,
-    visualTheme: STORY.visualTheme || (isQps ? 'roblox' : '2.5d-bruno'),
+    visualTheme: STORY.visualTheme || (isSabiasQue ? 'sabiasque-3d' : isQps ? 'roblox' : '2.5d-bruno'),
     worldRule: STORY.worldRule || null,
-    outputSubdir: isQps ? 'qps' : '',
+    outputSubdir: isSabiasQue ? 'sabiasque' : isQps ? 'qps' : '',
     storySlug: STORY.slug,
     storyTitle: STORY.title,
-    series: STORY.series || (isQps ? '¿Qué Pasaría Si...?' : campaign.seriesTitle),
-    seasonId: isQps ? null : (STORY.seasonId || campaign.seasonId),
-    seasonTitle: isQps ? null : (STORY.seasonTitle || campaign.seasonTitle),
-    episodeNumber: STORY.episodeNumber || (isQps ? 1 : campaign.episodeNumber),
-    previousChoice: isQps ? null : (campaign.previousChoice ?? null),
+    series: STORY.series || (isSabiasQue ? '¿Sabías Que...?' : isQps ? '¿Qué Pasaría Si...?' : campaign.seriesTitle),
+    seasonId: isQps || isSabiasQue ? null : (STORY.seasonId || campaign.seasonId),
+    seasonTitle: isQps || isSabiasQue ? null : (STORY.seasonTitle || campaign.seasonTitle),
+    episodeNumber: STORY.episodeNumber || (isQps || isSabiasQue ? 1 : campaign.episodeNumber),
+    previousChoice: isQps || isSabiasQue ? null : (campaign.previousChoice ?? null),
     niche: STORY.niche || null,
     protagonist: STORY.protagonist || 'bruno',
     deal: STORY.deal || null,
     simulation: STORY.simulation || null,
+    sabiasque: STORY.sabiasque || null,
     choice: STORY.choice
       ? {
           ...STORY.choice,

@@ -27,11 +27,13 @@ export function validateStory(story) {
   const warnings = [];
   const scenes = story.scenes || [];
 
+  const isSabiasQue = story.channel === 'sabiasque' || story.visualTheme === 'sabiasque-3d';
   const isQps = story.channel === 'qps' || Boolean(story.simulation);
-  const minScenes = isQps ? 10 : RULES.minScenes;
-  const maxScenes = RULES.maxScenes;
-  const minW = isQps ? 95 : RULES.minWords;
-  const maxW = isQps ? 138 : RULES.maxWords;
+  const minScenes = isSabiasQue ? 4 : isQps ? 10 : RULES.minScenes;
+  const maxScenes = isSabiasQue ? 8 : RULES.maxScenes;
+  const minW = isSabiasQue ? 42 : isQps ? 95 : RULES.minWords;
+  const maxW = isSabiasQue ? 74 : isQps ? 138 : RULES.maxWords;
+  const minLocs = isSabiasQue ? 1 : RULES.minLocations;
 
   if (scenes.length < minScenes || scenes.length > maxScenes) {
     errors.push(`Debe tener entre ${minScenes} y ${maxScenes} micro-escenas (tiene ${scenes.length}).`);
@@ -39,7 +41,7 @@ export function validateStory(story) {
 
   const totalWords = scenes.reduce((acc, s) => acc + countWords(s.text), 0);
   if (totalWords < minW || totalWords > maxW) {
-    errors.push(`El guion debe tener ${minW}-${maxW} palabras para durar 38-45s (tiene ${totalWords}).`);
+    errors.push(`El guion debe tener ${minW}-${maxW} palabras para durar ${isSabiasQue ? '18-22s' : '38-45s'} (tiene ${totalWords}).`);
   }
 
   // Mandatory 0:00 hook rule: no slow intros like "Un día Bruno..."
@@ -51,8 +53,15 @@ export function validateStory(story) {
   }
 
   const locations = new Set(scenes.map((s) => s.env).filter(Boolean));
-  if (locations.size < RULES.minLocations) {
-    errors.push(`Cada video debe usar al menos ${RULES.minLocations} locaciones distintas (usa ${locations.size}: ${[...locations].join(', ')}).`);
+  if (locations.size < minLocs) {
+    errors.push(`Cada video debe usar al menos ${minLocs} locaciones distintas (usa ${locations.size}: ${[...locations].join(', ')}).`);
+  }
+
+  if (isSabiasQue) {
+    const badges = story.sabiasque && story.sabiasque.techBadges;
+    if (!Array.isArray(badges) || badges.length < 4) {
+      errors.push(`El formato sabiasque requiere al menos 4 techBadges (tiene ${Array.isArray(badges) ? badges.length : 0}).`);
+    }
   }
 
   const hasWide = scenes.some((s) => RULES.wideCameras.includes(s.camera));
@@ -73,12 +82,12 @@ export function validateStory(story) {
   });
 
   const isRoblox = story.visualTheme === 'roblox' || isQps;
-  const protagonistRole = isRoblox ? 'roblox_hero' : RULES.protagonist;
+  const protagonistRole = isSabiasQue ? 'dummy' : isRoblox ? 'roblox_hero' : RULES.protagonist;
   const brunoScenes = scenes.filter((s) =>
-    (s.actors || []).some((a) => a.role === protagonistRole || (isRoblox && a.role))
+    (s.actors || []).some((a) => a.role === protagonistRole || ((isRoblox || isSabiasQue) && a.role))
   ).length;
   if (brunoScenes < Math.ceil(scenes.length * 0.6)) {
-    errors.push(`${isRoblox ? 'El avatar Roblox' : 'Bruno'} debe aparecer en al menos el 60% de las escenas (aparece en ${brunoScenes}/${scenes.length}).`);
+    errors.push(`${isSabiasQue ? 'El muñeco 3D' : isRoblox ? 'El avatar Roblox' : 'Bruno'} debe aparecer en al menos el 60% de las escenas (aparece en ${brunoScenes}/${scenes.length}).`);
   }
 
   if (story.choice) {
@@ -119,16 +128,20 @@ export function validateStory(story) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { STORY } = await import('../src/story/current-story.mjs');
   const r = validateStory(STORY);
+  const isSabiasQue = STORY.visualTheme === 'sabiasque-3d' || STORY.channel === 'sabiasque';
   const isRoblox = STORY.visualTheme === 'roblox' || STORY.channel === 'qps';
+  const themeLabel = isSabiasQue ? 'sabiasque-3d' : isRoblox ? 'roblox-3d' : '2.5d-bruno';
   console.log(
-    `Guion: "${STORY.title}" | tema: ${isRoblox ? 'roblox-3d' : '2.5d-bruno'} | escenas: ${r.stats.scenes} | palabras: ${r.stats.totalWords} | Protagonista: ${r.stats.brunoScenes}/${r.stats.scenes} | locaciones (${r.stats.locations.length}): ${r.stats.locations.join(', ')}`
+    `Guion: "${STORY.title}" | tema: ${themeLabel} | escenas: ${r.stats.scenes} | palabras: ${r.stats.totalWords} | Protagonista: ${r.stats.brunoScenes}/${r.stats.scenes} | locaciones (${r.stats.locations.length}): ${r.stats.locations.join(', ')}`
   );
   r.warnings.forEach((w) => console.warn(`  [!] ${w}`));
   r.errors.forEach((e) => console.error(`  [X] ${e}`));
   if (!r.ok) process.exit(1);
   console.log(
-    isRoblox
-      ? '  [OK] Guion válido para "¿Qué Pasaría Si...?" (Roblox 3D + 38-45s + gancho 0:00).'
-      : '  [OK] Guion válido para "Bruno vs. Reglas de Supervivencia" (38-45s + gancho 0:00).'
+    isSabiasQue
+      ? '  [OK] Guion válido para "¿Sabías Que...?" (Minimalista 3D + 18-22s + humor absurdo).'
+      : isRoblox
+        ? '  [OK] Guion válido para "¿Qué Pasaría Si...?" (Roblox 3D + 38-45s + gancho 0:00).'
+        : '  [OK] Guion válido para "Bruno vs. Reglas de Supervivencia" (38-45s + gancho 0:00).'
   );
 }

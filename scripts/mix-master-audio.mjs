@@ -119,12 +119,36 @@ function mixAt(mixL, mixR, sfx, timeSec, gainL = 1.0, gainR = gainL) {
 const timeline = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf8'));
 const voice = readWavFloat(path.join(AUDIO_DIR, 'voiceover.wav'));
 
-// Load 3-act mood music tracks (public/music/{curious,tension,twist}.wav|mp3)
-const musicTracks = {
-  curious: loadAsset(MUSIC_DIR, 'curious'),
-  tension: loadAsset(MUSIC_DIR, 'tension'),
-  twist: loadAsset(MUSIC_DIR, 'twist'),
-};
+const channel = timeline.channel || (timeline.sabiasque ? 'sabiasque' : timeline.simulation ? 'qps' : 'bruno');
+const isQps = channel === 'qps';
+const isSabiasQue = channel === 'sabiasque';
+
+// Load channel-appropriate music beds (preserves any custom user .wav/.mp3 dropped in public/music/)
+const musicTracks = isSabiasQue
+  ? {
+      curious: loadAsset(MUSIC_DIR, 'sabiasque-chill', path.join(MUSIC_DIR, 'curious.wav')),
+      tension: loadAsset(MUSIC_DIR, 'sabiasque-chill', path.join(MUSIC_DIR, 'curious.wav')),
+      twist: loadAsset(MUSIC_DIR, 'sabiasque-chill', path.join(MUSIC_DIR, 'curious.wav')),
+    }
+  : isQps
+    ? {
+        curious: loadAsset(MUSIC_DIR, 'roblox-upbeat', path.join(MUSIC_DIR, 'curious.wav')),
+        tension: loadAsset(MUSIC_DIR, 'roblox-upbeat', path.join(MUSIC_DIR, 'tension.wav')),
+        twist: loadAsset(MUSIC_DIR, 'twist'),
+      }
+    : {
+        curious: loadAsset(MUSIC_DIR, 'curious'),
+        tension: loadAsset(MUSIC_DIR, 'tension'),
+        twist: loadAsset(MUSIC_DIR, 'twist'),
+      };
+
+// Hard deadpan music cut right at the punchline impact for sabiasque!
+const sabiasQuePunchScene = isSabiasQue
+  ? (timeline.scenes || []).find((s) => s.beat === 'remate')
+  : null;
+const musicHardCutSample = sabiasQuePunchScene
+  ? Math.floor((sabiasQuePunchScene.startSec || 0) * SAMPLE_RATE)
+  : null;
 
 // Load diegetic SFX library (public/sfx/*.wav|mp3)
 const sfxAudio = {
@@ -215,8 +239,12 @@ const MOOD_XFER = 0.00014; // ~0.45s smooth musical crossfade between acts
 for (let i = 0; i < totalSamples; i++) {
   // Sidechain ducking: music dips cleanly when voice is active, breathes up in gaps
   const duck = 1.0 - Math.min(0.74, voiceEnv[i] * 2.1);
-  let masterMusicGain = 0.23 * duck;
-  if (i > fadeOutStart) {
+  let masterMusicGain = (isQps || isSabiasQue ? 0.27 : 0.23) * duck;
+  if (musicHardCutSample !== null && i >= musicHardCutSample) {
+    // Crisp 40ms comedic hard cut to dead silence right on impact!
+    const cutFade = Math.max(0, 1 - (i - musicHardCutSample) / Math.floor(0.04 * SAMPLE_RATE));
+    masterMusicGain *= cutFade;
+  } else if (i > fadeOutStart) {
     masterMusicGain *= Math.max(0, (totalSamples - i) / Math.max(1, totalSamples - fadeOutStart));
   }
 

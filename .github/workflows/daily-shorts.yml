@@ -1,9 +1,11 @@
-name: Daily Shorts Auto-Publisher (RobloxDiario + BrunoClips)
+name: Daily Shorts Auto-Publisher (RobloxDiario + SabiasQue + BrunoClips)
 
 on:
   schedule:
     # 13:00 hs Argentina (UTC-3) -> RobloxDiario (channel=qps)
     - cron: '0 16 * * *'
+    # 16:00 hs Argentina (UTC-3) -> SabiasQue (channel=sabiasque)
+    - cron: '0 19 * * *'
     # 18:30 hs Argentina (UTC-3) -> BrunoClips (channel=bruno)
     - cron: '30 21 * * *'
   workflow_dispatch:
@@ -15,6 +17,7 @@ on:
         type: choice
         options:
           - qps
+          - sabiasque
           - bruno
       mode:
         description: 'Modo (dry-run = solo render/QA sin subir | live = publica en YouTube)'
@@ -48,6 +51,8 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "${{ github.event.schedule }}" = "0 16 * * *" ]; then
               echo "channel=qps" >> "$GITHUB_OUTPUT"
+            elif [ "${{ github.event.schedule }}" = "0 19 * * *" ]; then
+              echo "channel=sabiasque" >> "$GITHUB_OUTPUT"
             else
               echo "channel=bruno" >> "$GITHUB_OUTPUT"
             fi
@@ -83,10 +88,14 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_VOICE_ID_BRUNO: ${{ secrets.ELEVENLABS_VOICE_ID_BRUNO }}
+          ELEVENLABS_VOICE_ID_QPS: ${{ secrets.ELEVENLABS_VOICE_ID_QPS }}
+          ELEVENLABS_VOICE_ID_SABIASQUE: ${{ secrets.ELEVENLABS_VOICE_ID_SABIASQUE }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_REFRESH_TOKEN_QPS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_QPS }}
+          YOUTUBE_REFRESH_TOKEN_SABIASQUE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SABIASQUE }}
           YOUTUBE_PRIVACY_STATUS: ${{ secrets.YOUTUBE_PRIVACY_STATUS || 'public' }}
           PUBLISH_PLATFORMS: ${{ secrets.PUBLISH_PLATFORMS || 'youtube' }}
           REMOTION_GL: swangle
@@ -108,6 +117,7 @@ jobs:
           path: |
             out/*.mp4
             out/qps/*.mp4
+            out/sabiasque/*.mp4
             logs/*.log
 
       - name: Commit updated channel state & publish history (live only)
@@ -115,7 +125,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/campaign-state.json data/published-history.json data/qps-state.json data/published-history-qps.json || true
+          git add data/campaign-state.json data/published-history.json data/qps-state.json data/published-history-qps.json data/sabiasque-state.json data/published-history-sabiasque.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(auto): update ${{ steps.cfg.outputs.channel }} state after publish [skip ci]"
             git pull --rebase origin main

@@ -10,11 +10,20 @@ const args = process.argv.slice(2);
 const isDryRun = args.includes('--dry-run');
 const choiceArg = args.find((a) => a.startsWith('--choice='));
 const epArg = args.find((a) => a.startsWith('--ep='));
+const glArg = args.find((a) => a.startsWith('--gl='));
 const channelFlag = args.find((a) => a.startsWith('--channel='));
-const channel = channelFlag && channelFlag.slice('--channel='.length).trim().toLowerCase() === 'qps' ? 'qps' : 'bruno';
+const rawCh = channelFlag ? channelFlag.slice('--channel='.length).trim().toLowerCase() : 'bruno';
+const channel = rawCh === 'qps' ? 'qps' : rawCh === 'sabiasque' ? 'sabiasque' : 'bruno';
 
 const today = new Date().toISOString().slice(0, 10);
-const logFile = path.join(LOGS_DIR, channel === 'qps' ? `daily-qps-${today}.log` : `daily-${today}.log`);
+const logFile = path.join(
+  LOGS_DIR,
+  channel === 'sabiasque'
+    ? `daily-sabiasque-${today}.log`
+    : channel === 'qps'
+      ? `daily-qps-${today}.log`
+      : `daily-${today}.log`
+);
 const logStream = fs.createWriteStream(logFile, { flags: 'a' });
 
 function writeLog(msg) {
@@ -64,13 +73,16 @@ async function main() {
   if (channel === 'bruno') {
     steps.push(['1/8 Leer votos y métricas del episodio anterior', ['scripts/fetch-winning-choice.mjs', ...(isDryRun ? ['--check-only'] : [])]]);
   }
+  const renderArgs = ['--max-semi-space-size=4', 'scripts/render-video.mjs'];
+  if (glArg) renderArgs.push(glArg);
+
   steps.push(
     [`Escribir guion del episodio (${channel})`, writeArgs],
-    ['Validar reglas de retención (38-45s + gancho 0:00)', ['scripts/validate-story.mjs']],
+    ['Validar reglas de retención', ['scripts/validate-story.mjs']],
     [`Generar voiceover (ElevenLabs) + timeline + publish-meta (${channel})`, voiceArgs],
     ['Verificar/generar SFX diegéticos y música 3 actos', ['scripts/generate-sfx-music.mjs']],
     ['Mezclar master-mix.wav', ['scripts/mix-master-audio.mjs']],
-    ['Renderizar video 2.5D (1080x1920 @ 30fps)', ['--max-semi-space-size=4', 'scripts/render-video.mjs']],
+    ['Renderizar video (1080x1920 @ 30fps)', renderArgs],
     ['Ejecutar QA automático (FFmpeg + metadatos)', ['scripts/qa-check.mjs']],
     [`Publicar en redes [${channel.toUpperCase()}] (${isDryRun ? 'DRY-RUN' : 'LIVE'})`, publishArgs]
   );

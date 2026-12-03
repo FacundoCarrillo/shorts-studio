@@ -11,15 +11,20 @@ const browserExecutable =
 const TIMELINE_PATH = path.join(ROOT, 'src', 'data', 'timeline.json');
 const timeline = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf8'));
 const slug = timeline.storySlug || 'short-video';
-const subdir = timeline.outputSubdir || (timeline.channel === 'qps' ? 'qps' : '');
+const isSabiasQue = timeline.visualTheme === 'sabiasque-3d' || timeline.channel === 'sabiasque';
+const isRoblox = timeline.visualTheme === 'roblox' || timeline.channel === 'qps';
+const is3D = isRoblox || isSabiasQue;
+const subdir = timeline.outputSubdir || (isSabiasQue ? 'sabiasque' : isRoblox ? 'qps' : '');
 const OUT_DIR = subdir ? path.join(ROOT, 'out', subdir) : path.join(ROOT, 'out');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const OUT_MP4 = path.join(OUT_DIR, `${slug}.mp4`);
 
-const isRoblox = timeline.visualTheme === 'roblox' || timeline.channel === 'qps';
+const glCliFlag = process.argv.find((a) => a.startsWith('--gl='));
+const glCli = glCliFlag ? glCliFlag.slice('--gl='.length).trim() : '';
 const glBackend =
+  glCli ||
   process.env.REMOTION_GL ||
-  (isRoblox ? (process.platform === 'linux' ? 'swangle' : 'angle') : undefined);
+  (is3D ? (process.platform === 'linux' ? 'swangle' : 'angle') : undefined);
 const chromiumOptions = glBackend
   ? {
       gl: glBackend,
@@ -31,8 +36,9 @@ const chromiumOptions = glBackend
 const concurrency = Number(process.env.REMOTION_CONCURRENCY || 2);
 
 async function main() {
+  const modeLabel = isSabiasQue ? 'Sabías Que 3D WebGL' : isRoblox ? 'Roblox 3D WebGL' : 'Bruno 2.5D';
   console.log(
-    `1/3 Empaquetando proyecto Remotion (${isRoblox ? 'Roblox 3D WebGL' : 'Bruno 2.5D'}${glBackend ? ` | gl=${glBackend}` : ''} | ${process.platform})...`
+    `1/3 Empaquetando proyecto Remotion (${modeLabel}${glBackend ? ` | gl=${glBackend}` : ''} | ${process.platform})...`
   );
   const bundleLocation = await bundle({
     entryPoint: path.join(ROOT, 'src', 'index.jsx'),

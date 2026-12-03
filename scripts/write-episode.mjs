@@ -8,12 +8,16 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const ROADMAP_PATH = path.join(ROOT, 'data', 'season-roadmap.json');
 const QPS_ROADMAP_PATH = path.join(ROOT, 'data', 'qps-roadmap.json');
 const QPS_STATE_PATH = path.join(ROOT, 'data', 'qps-state.json');
+const SQ_ROADMAP_PATH = path.join(ROOT, 'data', 'sabiasque-roadmap.json');
+const SQ_STATE_PATH = path.join(ROOT, 'data', 'sabiasque-state.json');
 const OUT_STORY_PATH = path.join(ROOT, 'src', 'story', 'current-story.mjs');
 
 function parseChannelArg(argv) {
   const flag = argv.find((a) => a.startsWith('--channel='));
   const val = flag ? flag.slice('--channel='.length).trim().toLowerCase() : 'bruno';
-  return val === 'qps' ? 'qps' : 'bruno';
+  if (val === 'qps') return 'qps';
+  if (val === 'sabiasque') return 'sabiasque';
+  return 'bruno';
 }
 
 function loadQpsState() {
@@ -21,6 +25,77 @@ function loadQpsState() {
     return { channel: 'qps', channelTitle: '¿Qué Pasaría Si...?', currentEpisodeIndex: 0, totalCompleted: 0, history: [] };
   }
   return JSON.parse(fs.readFileSync(QPS_STATE_PATH, 'utf8'));
+}
+
+function loadSabiasQueState() {
+  if (!fs.existsSync(SQ_STATE_PATH)) {
+    return { channel: 'sabiasque', channelTitle: '¿Sabías Que...?', currentEpisodeIndex: 0, totalCompleted: 0, history: [] };
+  }
+  return JSON.parse(fs.readFileSync(SQ_STATE_PATH, 'utf8'));
+}
+
+function buildSabiasQueStory(ep) {
+  // Split technical intrusion neatly into 2 rhythmic chunks so badges pop smoothly
+  const parts = String(ep.technicalIntrusion || '').split(/,\s*/);
+  const mid = Math.max(1, Math.ceil(parts.length / 2));
+  const techPart1 = parts.slice(0, mid).join(', ') + ',';
+  const techPart2 = parts.slice(mid).join(', ');
+
+  const scenes = [
+    {
+      id: 's01', beat: 'accion', mood: 'curious', sfx: 'tick',
+      camera: 'closeup', env: ep.stagePreset || 'train-track',
+      text: ep.everydayAction,
+      actors: [{ role: 'dummy', pose: ep.dummyPose || 'standing', color: ep.dummyColor || '#60A5FA' }],
+    },
+    {
+      id: 's02', beat: 'tecnico', mood: 'curious', sfx: 'whoosh',
+      camera: 'wide', env: ep.stagePreset || 'train-track',
+      text: techPart1,
+      actors: [{ role: 'dummy', pose: ep.dummyPose || 'standing', color: ep.dummyColor || '#60A5FA' }],
+    },
+    {
+      id: 's03', beat: 'tecnico', mood: 'tension', sfx: 'alarm',
+      camera: 'wide', env: ep.stagePreset || 'train-track',
+      text: techPart2,
+      actors: [{ role: 'dummy', pose: ep.dummyPose || 'standing', color: ep.dummyColor || '#60A5FA' }],
+    },
+    {
+      id: 's04', beat: 'remate', mood: 'twist', sfx: 'boom',
+      camera: 'camera-shake', env: ep.stagePreset || 'train-track',
+      text: ep.punchline,
+      actors: [{ role: 'dummy', pose: ep.dummyPose || 'standing', color: ep.dummyColor || '#60A5FA' }],
+    },
+  ];
+
+  const fullText = `${ep.everydayAction} ${ep.technicalIntrusion} ${ep.punchline}`;
+  return {
+    channel: 'sabiasque',
+    visualTheme: 'sabiasque-3d',
+    slug: ep.slug,
+    title: ep.youtubeTitle.replace(/\s*#Shorts\b/gi, '').trim(),
+    series: '¿Sabías Que...?',
+    episodeNumber: ep.id,
+    niche: '¿Sabías Que...?',
+    protagonist: 'dummy',
+    voice: { name: 'es-ES-AlvaroNeural', rate: '+12%', pitch: '-2Hz' },
+    choice: null,
+    sabiasque: {
+      episodeId: ep.id,
+      giantType: ep.giantType,
+      stagePreset: ep.stagePreset,
+      dummyPose: ep.dummyPose,
+      dummyColor: ep.dummyColor,
+      techBadges: ep.techBadges || [],
+    },
+    publish: {
+      youtubeTitle: ep.youtubeTitle.slice(0, 60),
+      socialCaption: `${fullText} Comentá qué máquina gigante querés ver mañana.`,
+      autoComment: '👇 ¿Querés más datos científicos súper útiles? Comentá qué objeto gigante querés mañana.',
+      hashtags: ['#Shorts', '#SabiasQue', '#Humor', '#DatosCuriosos', '#Animacion3D'],
+    },
+    scenes,
+  };
 }
 
 function buildQpsStory(ep) {
@@ -615,6 +690,29 @@ function buildEpisodeStory(season, ep, previousChoice) {
 
 export function writeCurrentEpisode(argv = process.argv.slice(2)) {
   const channel = parseChannelArg(argv);
+
+  if (channel === 'sabiasque') {
+    const sqRoadmap = JSON.parse(fs.readFileSync(SQ_ROADMAP_PATH, 'utf8'));
+    const sqState = loadSabiasQueState();
+    const epFlag = argv.find((a) => a.startsWith('--ep='));
+    const targetIdx = epFlag
+      ? Math.max(0, (Number(epFlag.slice('--ep='.length)) - 1) % sqRoadmap.episodes.length)
+      : (sqState.currentEpisodeIndex || 0) % sqRoadmap.episodes.length;
+    const ep = sqRoadmap.episodes[targetIdx];
+    const story = buildSabiasQueStory(ep);
+    const header = [
+      `// Generado automáticamente por scripts/write-episode.mjs --channel=sabiasque`,
+      `// Canal: ¿Sabías Que...? | Episodio ${ep.id}/${sqRoadmap.episodes.length} (${ep.giantType})`,
+      ``,
+      `export const STORY = ${JSON.stringify(story, null, 2)};`,
+      ``,
+    ].join('\n');
+    fs.writeFileSync(OUT_STORY_PATH, header, 'utf8');
+    const words = story.scenes.reduce((a, s) => a + s.text.trim().split(/\s+/).length, 0);
+    console.log(`[WRITE-EPISODE:SABIASQUE] Escrito Ep.${ep.id}/30 ("${story.title}") -> src/story/current-story.mjs`);
+    console.log(`  Escenas: ${story.scenes.length} | Palabras: ${words} | Objeto 3D: ${ep.giantType} | Badges: ${(ep.techBadges || []).length}`);
+    return story;
+  }
 
   if (channel === 'qps') {
     const qpsRoadmap = JSON.parse(fs.readFileSync(QPS_ROADMAP_PATH, 'utf8'));

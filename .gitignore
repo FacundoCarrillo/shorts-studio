@@ -5,6 +5,9 @@ out/*.mp4
 out/*.png
 out/qps/*.mp4
 out/qps/*.png
+out/sabiasque/*.mp4
+out/sabiasque/*.png
+out/voice-samples/
 out/compilados/*.mp4
 logs/
 .env

@@ -1,1596 +1,605 @@
 {
-  "channel": "bruno",
-  "visualTheme": "2.5d-bruno",
+  "channel": "sabiasque",
+  "visualTheme": "sabiasque-3d",
   "worldRule": null,
-  "outputSubdir": "",
-  "storySlug": "s01-ep01-el-turno-nocturno",
-  "storyTitle": "El Turno Nocturno — Episodio 1: Las 3 Reglas de las 2:03 AM",
-  "series": "Bruno vs. Reglas de Supervivencia",
-  "seasonId": "S01",
-  "seasonTitle": "El Turno Nocturno",
+  "outputSubdir": "sabiasque",
+  "storySlug": "sq-01-mensaje-big-boy",
+  "storyTitle": "¿Sabías que si no respondés un mensaje?",
+  "series": "¿Sabías Que...?",
+  "seasonId": null,
+  "seasonTitle": null,
   "episodeNumber": 1,
   "previousChoice": null,
-  "niche": "Bruno vs. Reglas de Supervivencia",
-  "protagonist": "bruno",
+  "niche": "¿Sabías Que...?",
+  "protagonist": "dummy",
   "deal": null,
   "simulation": null,
-  "choice": {
-    "durationSec": 3.2,
-    "question": "¿QUÉ HACE BRUNO?",
-    "optionA": "Atender el teléfono en silencio",
-    "optionB": "Apagar todo y esconderse",
-    "riskyOption": "A",
-    "cta": "COMENTÁ A O B · MAÑANA 19:00 ANIMAMOS LA GANADORA",
-    "startSec": 33.7,
-    "startFrame": 1011,
-    "durationInFrames": 96
+  "sabiasque": {
+    "episodeId": 1,
+    "giantType": "locomotive",
+    "stagePreset": "train-track",
+    "dummyPose": "standing-phone",
+    "dummyColor": "#60A5FA",
+    "techBadges": [
+      {
+        "label": "PESO",
+        "value": "548 TONELADAS",
+        "trigger": "548"
+      },
+      {
+        "label": "POTENCIA",
+        "value": "7.000 CV",
+        "trigger": "7.000"
+      },
+      {
+        "label": "LARGO",
+        "value": "40 METROS",
+        "trigger": "40"
+      },
+      {
+        "label": "TRACCIÓN",
+        "value": "16 RUEDAS",
+        "trigger": "16"
+      }
+    ]
   },
+  "choice": null,
   "ttsEngine": "elevenlabs",
   "fps": 30,
-  "totalDurationSec": 36.88,
-  "totalFrames": 1107,
-  "sceneCount": 16,
-  "wordCount": 109,
+  "totalDurationSec": 18.27,
+  "totalFrames": 549,
+  "sceneCount": 4,
+  "wordCount": 48,
   "scenes": [
     {
       "index": 0,
       "id": "s01",
-      "beat": "gancho",
-      "mood": "tension",
-      "camera": "closeup",
-      "env": "office",
-      "prop": "red_phone_ring",
-      "props": [],
-      "hud": {
-        "clock": "02:03",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "phone"
-      ],
-      "text": "Si suena el teléfono rojo, jamás hables.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 430,
-          "y": 1230,
-          "scale": 1.02,
-          "emotion": "shocked",
-          "action": "idle"
-        }
-      ],
-      "startSec": 0.04,
-      "endSec": 2.21,
-      "durationSec": 2.17,
-      "startFrame": 0,
-      "endFrame": 66
-    },
-    {
-      "index": 1,
-      "id": "s02",
-      "beat": "gancho",
+      "beat": "accion",
       "mood": "curious",
-      "camera": "wide",
-      "env": "car-interior",
+      "camera": "closeup",
+      "env": "train-track",
       "prop": null,
       "props": [],
-      "hud": {
-        "clock": "23:54"
-      },
+      "hud": {},
       "chatBubble": null,
       "worldRule": null,
       "sfx": [
         "tick"
       ],
-      "text": "Bruno llegó de noche a cuidar un edificio.",
+      "text": "¿Sabías que si te olvidás de responder un mensaje",
       "actors": [
         {
-          "role": "bruno",
-          "x": 365,
-          "y": 1295,
-          "scale": 1.05,
-          "emotion": "neutral",
-          "action": "idle"
+          "role": "dummy",
+          "pose": "standing-phone",
+          "color": "#60A5FA"
         }
       ],
-      "startSec": 2.21,
-      "endSec": 4.53,
-      "durationSec": 2.32,
-      "startFrame": 66,
-      "endFrame": 136
+      "startSec": 0.04,
+      "endSec": 2.56,
+      "durationSec": 2.52,
+      "startFrame": 0,
+      "endFrame": 77
     },
     {
-      "index": 2,
-      "id": "s03",
-      "beat": "reglas",
+      "index": 1,
+      "id": "s02",
+      "beat": "tecnico",
       "mood": "curious",
-      "camera": "pan-right",
-      "env": "street-night",
+      "camera": "wide",
+      "env": "train-track",
       "prop": null,
       "props": [],
-      "hud": {
-        "clock": "23:58"
-      },
+      "hud": {},
       "chatBubble": null,
       "worldRule": null,
       "sfx": [
         "whoosh"
       ],
-      "text": "Pagaban fortuna, pero el encargado temblaba.",
+      "text": "y te pasa por encima una locomotora Union Pacific Big Boy de 548 toneladas, 7.000 caballos de fuerza,",
       "actors": [
         {
-          "role": "bruno",
-          "x": 380,
-          "y": 1245,
-          "scale": 0.98,
-          "emotion": "confused",
-          "action": "walking"
-        },
-        {
-          "role": "manager",
-          "x": 760,
-          "y": 1245,
-          "scale": 0.98,
-          "emotion": "paranoid",
-          "action": "holding_rules",
-          "flip": true
+          "role": "dummy",
+          "pose": "standing-phone",
+          "color": "#60A5FA"
         }
       ],
-      "startSec": 4.53,
-      "endSec": 7.04,
-      "durationSec": 2.51,
-      "startFrame": 136,
-      "endFrame": 211
+      "startSec": 2.56,
+      "endSec": 9.53,
+      "durationSec": 6.97,
+      "startFrame": 77,
+      "endFrame": 286
+    },
+    {
+      "index": 2,
+      "id": "s03",
+      "beat": "tecnico",
+      "mood": "tension",
+      "camera": "wide",
+      "env": "train-track",
+      "prop": null,
+      "props": [],
+      "hud": {},
+      "chatBubble": null,
+      "worldRule": null,
+      "sfx": [
+        "alarm"
+      ],
+      "text": "40 metros de largo y 16 ruedas motrices en Wyoming, ",
+      "actors": [
+        {
+          "role": "dummy",
+          "pose": "standing-phone",
+          "color": "#60A5FA"
+        }
+      ],
+      "startSec": 9.53,
+      "endSec": 12.91,
+      "durationSec": 3.38,
+      "startFrame": 286,
+      "endFrame": 387
     },
     {
       "index": 3,
       "id": "s04",
-      "beat": "reglas",
-      "mood": "curious",
-      "camera": "wide",
-      "env": "apartment-hallway",
-      "prop": null,
-      "props": [],
-      "hud": {
-        "clock": "00:02"
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "tick"
-      ],
-      "text": "En el pasillo le entregó tres reglas.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 360,
-          "y": 1240,
-          "scale": 0.98,
-          "emotion": "confused",
-          "action": "holding_rules"
-        },
-        {
-          "role": "manager",
-          "x": 740,
-          "y": 1240,
-          "scale": 0.98,
-          "emotion": "shocked",
-          "action": "pointing",
-          "flip": true
-        }
-      ],
-      "startSec": 7.04,
-      "endSec": 9.21,
-      "durationSec": 2.17,
-      "startFrame": 211,
-      "endFrame": 276
-    },
-    {
-      "index": 4,
-      "id": "s05",
-      "beat": "reglas",
-      "mood": "tension",
-      "camera": "closeup",
-      "env": "office",
-      "prop": "clock_0015",
-      "props": [],
-      "hud": {
-        "clock": "00:15",
-        "ruleNumber": 1,
-        "ruleText": "No mires monitores tras las 2:00"
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "tick"
-      ],
-      "text": "Uno: no mires monitores tras las dos.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 400,
-          "y": 1230,
-          "scale": 1,
-          "emotion": "neutral",
-          "action": "holding_rules"
-        }
-      ],
-      "startSec": 9.21,
-      "endSec": 11.58,
-      "durationSec": 2.37,
-      "startFrame": 276,
-      "endFrame": 347
-    },
-    {
-      "index": 5,
-      "id": "s06",
-      "beat": "reglas",
-      "mood": "tension",
-      "camera": "wide",
-      "env": "office",
-      "prop": "clock_0015",
-      "props": [],
-      "hud": {
-        "clock": "00:16",
-        "ruleNumber": 2,
-        "ruleText": "Teléfono rojo: atendé en silencio"
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "gasp"
-      ],
-      "text": "Dos: el teléfono rojo se atiende mudo.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 410,
-          "y": 1230,
-          "scale": 1,
-          "emotion": "confused",
-          "action": "pointing"
-        }
-      ],
-      "startSec": 11.58,
-      "endSec": 14.13,
-      "durationSec": 2.55,
-      "startFrame": 347,
-      "endFrame": 424
-    },
-    {
-      "index": 6,
-      "id": "s07",
-      "beat": "reglas",
-      "mood": "tension",
-      "camera": "low-angle",
-      "env": "office",
-      "prop": "clock_0015",
-      "props": [],
-      "hud": {
-        "clock": "00:17",
-        "ruleNumber": 3,
-        "ruleText": "Jamás abras la puerta"
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "knock"
-      ],
-      "text": "Tres: pase lo que pase, no abras.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 370,
-          "y": 1230,
-          "scale": 1,
-          "emotion": "shocked",
-          "action": "blocking"
-        }
-      ],
-      "startSec": 14.13,
-      "endSec": 16.38,
-      "durationSec": 2.25,
-      "startFrame": 424,
-      "endFrame": 491
-    },
-    {
-      "index": 7,
-      "id": "s08",
-      "beat": "escalada",
-      "mood": "curious",
-      "camera": "closeup",
-      "env": "office",
-      "prop": "clock_0100",
-      "props": [],
-      "hud": {
-        "clock": "01:00"
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "tick"
-      ],
-      "text": "A la una, Bruno se rió tomando café.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 410,
-          "y": 1230,
-          "scale": 1,
-          "emotion": "smirk",
-          "action": "coffee"
-        }
-      ],
-      "startSec": 16.38,
-      "endSec": 18.51,
-      "durationSec": 2.13,
-      "startFrame": 491,
-      "endFrame": 555
-    },
-    {
-      "index": 8,
-      "id": "s09",
-      "beat": "escalada",
-      "mood": "tension",
-      "camera": "wide",
-      "env": "office",
-      "prop": "lights_flicker",
-      "props": [],
-      "hud": {
-        "clock": "02:00",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "heartbeat"
-      ],
-      "text": "A las dos, las luces fallaron.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 370,
-          "y": 1230,
-          "scale": 0.98,
-          "emotion": "confused",
-          "action": "idle"
-        }
-      ],
-      "startSec": 18.51,
-      "endSec": 20.32,
-      "durationSec": 1.81,
-      "startFrame": 555,
-      "endFrame": 610
-    },
-    {
-      "index": 9,
-      "id": "s10",
-      "beat": "escalada",
-      "mood": "tension",
-      "camera": "pan-left",
-      "env": "apartment-hallway",
-      "prop": "shadow_corridor",
-      "props": [],
-      "hud": {
-        "clock": "02:01",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "knock"
-      ],
-      "text": "En el pasillo oscuro se oyeron pasos.",
-      "actors": [
-        {
-          "role": "shadow",
-          "x": 540,
-          "y": 1180,
-          "scale": 0.78,
-          "emotion": "neutral",
-          "action": "walking"
-        }
-      ],
-      "startSec": 20.32,
-      "endSec": 22.58,
-      "durationSec": 2.26,
-      "startFrame": 610,
-      "endFrame": 677
-    },
-    {
-      "index": 10,
-      "id": "s11",
-      "beat": "escalada",
-      "mood": "tension",
-      "camera": "closeup",
-      "env": "office",
-      "prop": "cctv_figure",
-      "props": [],
-      "hud": {
-        "clock": "02:02",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "gasp"
-      ],
-      "text": "En cámara había una sombra afuera.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 390,
-          "y": 1230,
-          "scale": 1.02,
-          "emotion": "shocked",
-          "action": "panicking"
-        }
-      ],
-      "startSec": 22.58,
-      "endSec": 24.91,
-      "durationSec": 2.33,
-      "startFrame": 677,
-      "endFrame": 747
-    },
-    {
-      "index": 11,
-      "id": "s12",
-      "beat": "climax",
+      "beat": "remate",
       "mood": "twist",
       "camera": "camera-shake",
-      "env": "office",
-      "prop": "red_phone_ring",
+      "env": "train-track",
+      "prop": null,
       "props": [],
-      "hud": {
-        "clock": "02:03",
-        "clockAlert": true
-      },
+      "hud": {},
       "chatBubble": null,
       "worldRule": null,
       "sfx": [
-        "phone"
+        "boom"
       ],
-      "text": "Dos y tres: sonó el teléfono rojo.",
+      "text": "lo más probable es que te mueras. Seguime para más datos.",
       "actors": [
         {
-          "role": "bruno",
-          "x": 390,
-          "y": 1230,
-          "scale": 1,
-          "emotion": "paranoid",
-          "action": "pointing"
+          "role": "dummy",
+          "pose": "standing-phone",
+          "color": "#60A5FA"
         }
       ],
-      "startSec": 24.91,
-      "endSec": 26.96,
-      "durationSec": 2.05,
-      "startFrame": 747,
-      "endFrame": 809
-    },
-    {
-      "index": 12,
-      "id": "s13",
-      "beat": "climax",
-      "mood": "twist",
-      "camera": "wide",
-      "env": "office",
-      "prop": "red_phone_and_knock",
-      "props": [],
-      "hud": {
-        "clock": "02:03",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "knock"
-      ],
-      "text": "Y golpearon su puerta con furia.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 430,
-          "y": 1230,
-          "scale": 0.98,
-          "emotion": "shocked",
-          "action": "panicking"
-        }
-      ],
-      "startSec": 26.96,
-      "endSec": 28.56,
-      "durationSec": 1.6,
-      "startFrame": 809,
-      "endFrame": 857
-    },
-    {
-      "index": 13,
-      "id": "s14",
-      "beat": "climax",
-      "mood": "twist",
-      "camera": "closeup",
-      "env": "office",
-      "prop": "red_phone_and_knock",
-      "props": [],
-      "hud": {
-        "clock": "02:03",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "heartbeat"
-      ],
-      "text": "Si atiende, lo oyen; si no, pierde.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 440,
-          "y": 1230,
-          "scale": 1.02,
-          "emotion": "paranoid",
-          "action": "hiding"
-        }
-      ],
-      "startSec": 28.56,
-      "endSec": 30.74,
-      "durationSec": 2.18,
-      "startFrame": 857,
-      "endFrame": 922
-    },
-    {
-      "index": 14,
-      "id": "s15",
-      "beat": "decision",
-      "mood": "twist",
-      "camera": "closeup",
-      "env": "office",
-      "prop": "red_phone_and_knock",
-      "props": [],
-      "hud": {
-        "clock": "02:03",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "phone"
-      ],
-      "text": "¿Atender mudo o apagar todo y esconderse?",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 450,
-          "y": 1230,
-          "scale": 1.02,
-          "emotion": "shocked",
-          "action": "panicking"
-        }
-      ],
-      "startSec": 30.74,
-      "endSec": 33.27,
-      "durationSec": 2.53,
-      "startFrame": 922,
-      "endFrame": 998
-    },
-    {
-      "index": 15,
-      "id": "s16",
-      "beat": "decision",
-      "mood": "twist",
-      "camera": "closeup",
-      "env": "office",
-      "prop": "red_phone_and_knock",
-      "props": [],
-      "hud": {
-        "clock": "02:03",
-        "clockAlert": true
-      },
-      "chatBubble": null,
-      "worldRule": null,
-      "sfx": [
-        "tick"
-      ],
-      "text": "¿A o B? Te leo abajo.",
-      "actors": [
-        {
-          "role": "bruno",
-          "x": 450,
-          "y": 1230,
-          "scale": 1.02,
-          "emotion": "shocked",
-          "action": "panicking"
-        }
-      ],
-      "startSec": 33.27,
-      "endSec": 36.88,
-      "durationSec": 3.61,
-      "startFrame": 998,
-      "endFrame": 1107
+      "startSec": 12.91,
+      "endSec": 18.27,
+      "durationSec": 5.36,
+      "startFrame": 387,
+      "endFrame": 549
     }
   ],
   "wordTimestamps": [
     {
       "index": 0,
-      "word": "Si",
+      "word": "¿Sabías",
       "sceneId": "s01",
       "startSec": 0.04,
-      "endSec": 0.151,
+      "endSec": 0.471,
       "startFrame": 1,
-      "endFrame": 5
+      "endFrame": 14
     },
     {
       "index": 1,
-      "word": "suena",
+      "word": "que",
       "sceneId": "s01",
-      "startSec": 0.197,
-      "endSec": 0.418,
-      "startFrame": 6,
-      "endFrame": 13
+      "startSec": 0.518,
+      "endSec": 0.587,
+      "startFrame": 16,
+      "endFrame": 18
     },
     {
       "index": 2,
-      "word": "el",
+      "word": "si",
       "sceneId": "s01",
-      "startSec": 0.441,
-      "endSec": 0.531,
-      "startFrame": 13,
-      "endFrame": 16
+      "startSec": 0.634,
+      "endSec": 0.715,
+      "startFrame": 19,
+      "endFrame": 21
     },
     {
       "index": 3,
-      "word": "teléfono",
+      "word": "te",
       "sceneId": "s01",
-      "startSec": 0.546,
-      "endSec": 0.975,
-      "startFrame": 16,
-      "endFrame": 29
+      "startSec": 0.761,
+      "endSec": 0.831,
+      "startFrame": 23,
+      "endFrame": 25
     },
     {
       "index": 4,
-      "word": "rojo,",
+      "word": "olvidás",
       "sceneId": "s01",
-      "startSec": 1.045,
-      "endSec": 1.3,
-      "startFrame": 31,
-      "endFrame": 39
+      "startSec": 0.866,
+      "endSec": 1.214,
+      "startFrame": 26,
+      "endFrame": 36
     },
     {
       "index": 5,
-      "word": "jamás",
+      "word": "de",
       "sceneId": "s01",
-      "startSec": 1.324,
-      "endSec": 1.637,
-      "startFrame": 40,
-      "endFrame": 49
+      "startSec": 1.261,
+      "endSec": 1.351,
+      "startFrame": 38,
+      "endFrame": 41
     },
     {
       "index": 6,
-      "word": "hables.",
+      "word": "responder",
       "sceneId": "s01",
-      "startSec": 1.718,
-      "endSec": 2.19,
-      "startFrame": 52,
-      "endFrame": 66
+      "startSec": 1.365,
+      "endSec": 1.748,
+      "startFrame": 41,
+      "endFrame": 52
     },
     {
       "index": 7,
-      "word": "Bruno",
-      "sceneId": "s02",
-      "startSec": 2.21,
-      "endSec": 2.515,
-      "startFrame": 66,
-      "endFrame": 75
+      "word": "un",
+      "sceneId": "s01",
+      "startSec": 1.806,
+      "endSec": 1.896,
+      "startFrame": 54,
+      "endFrame": 57
     },
     {
       "index": 8,
-      "word": "llegó",
-      "sceneId": "s02",
-      "startSec": 2.55,
-      "endSec": 2.77,
-      "startFrame": 77,
-      "endFrame": 83
+      "word": "mensaje",
+      "sceneId": "s01",
+      "startSec": 1.911,
+      "endSec": 2.54,
+      "startFrame": 57,
+      "endFrame": 76
     },
     {
       "index": 9,
-      "word": "de",
+      "word": "y",
       "sceneId": "s02",
-      "startSec": 2.805,
-      "endSec": 2.887,
-      "startFrame": 84,
-      "endFrame": 87
+      "startSec": 2.56,
+      "endSec": 2.65,
+      "startFrame": 77,
+      "endFrame": 80
     },
     {
       "index": 10,
-      "word": "noche",
+      "word": "te",
       "sceneId": "s02",
-      "startSec": 2.956,
-      "endSec": 3.235,
-      "startFrame": 89,
-      "endFrame": 97
+      "startSec": 2.681,
+      "endSec": 2.751,
+      "startFrame": 80,
+      "endFrame": 83
     },
     {
       "index": 11,
-      "word": "a",
+      "word": "pasa",
       "sceneId": "s02",
-      "startSec": 3.281,
-      "endSec": 3.371,
-      "startFrame": 98,
-      "endFrame": 101
+      "startSec": 2.797,
+      "endSec": 2.994,
+      "startFrame": 84,
+      "endFrame": 90
     },
     {
       "index": 12,
-      "word": "cuidar",
+      "word": "por",
       "sceneId": "s02",
-      "startSec": 3.351,
-      "endSec": 3.711,
-      "startFrame": 101,
-      "endFrame": 111
+      "startSec": 3.041,
+      "endSec": 3.157,
+      "startFrame": 91,
+      "endFrame": 95
     },
     {
       "index": 13,
-      "word": "un",
+      "word": "encima",
       "sceneId": "s02",
-      "startSec": 3.769,
-      "endSec": 3.839,
-      "startFrame": 113,
-      "endFrame": 115
+      "startSec": 3.203,
+      "endSec": 3.552,
+      "startFrame": 96,
+      "endFrame": 107
     },
     {
       "index": 14,
-      "word": "edificio.",
+      "word": "una",
       "sceneId": "s02",
-      "startSec": 3.908,
-      "endSec": 4.51,
-      "startFrame": 117,
-      "endFrame": 135
+      "startSec": 3.621,
+      "endSec": 3.761,
+      "startFrame": 109,
+      "endFrame": 113
     },
     {
       "index": 15,
-      "word": "Pagaban",
-      "sceneId": "s03",
-      "startSec": 4.53,
-      "endSec": 4.866,
-      "startFrame": 136,
-      "endFrame": 146
+      "word": "locomotora",
+      "sceneId": "s02",
+      "startSec": 3.807,
+      "endSec": 4.399,
+      "startFrame": 114,
+      "endFrame": 132
     },
     {
       "index": 16,
-      "word": "fortuna,",
-      "sceneId": "s03",
-      "startSec": 4.924,
-      "endSec": 5.51,
-      "startFrame": 148,
-      "endFrame": 165
+      "word": "Union",
+      "sceneId": "s02",
+      "startSec": 4.55,
+      "endSec": 4.887,
+      "startFrame": 137,
+      "endFrame": 147
     },
     {
       "index": 17,
-      "word": "pero",
-      "sceneId": "s03",
-      "startSec": 5.51,
-      "endSec": 5.72,
-      "startFrame": 165,
-      "endFrame": 172
+      "word": "Pacific",
+      "sceneId": "s02",
+      "startSec": 4.945,
+      "endSec": 5.351,
+      "startFrame": 148,
+      "endFrame": 161
     },
     {
       "index": 18,
-      "word": "el",
-      "sceneId": "s03",
-      "startSec": 5.766,
-      "endSec": 5.836,
-      "startFrame": 173,
-      "endFrame": 175
+      "word": "Big",
+      "sceneId": "s02",
+      "startSec": 5.409,
+      "endSec": 5.607,
+      "startFrame": 162,
+      "endFrame": 168
     },
     {
       "index": 19,
-      "word": "encargado",
-      "sceneId": "s03",
-      "startSec": 5.894,
-      "endSec": 6.37,
-      "startFrame": 177,
-      "endFrame": 191
+      "word": "Boy",
+      "sceneId": "s02",
+      "startSec": 5.665,
+      "endSec": 6.013,
+      "startFrame": 170,
+      "endFrame": 180
     },
     {
       "index": 20,
-      "word": "temblaba.",
-      "sceneId": "s03",
-      "startSec": 6.416,
-      "endSec": 7.02,
-      "startFrame": 192,
-      "endFrame": 211
+      "word": "de",
+      "sceneId": "s02",
+      "startSec": 6.02,
+      "endSec": 6.121,
+      "startFrame": 181,
+      "endFrame": 184
     },
     {
       "index": 21,
-      "word": "En",
-      "sceneId": "s04",
-      "startSec": 7.04,
-      "endSec": 7.149,
-      "startFrame": 211,
-      "endFrame": 214
+      "word": "548",
+      "sceneId": "s02",
+      "startSec": 6.226,
+      "endSec": 7.364,
+      "startFrame": 187,
+      "endFrame": 221
     },
     {
       "index": 22,
-      "word": "el",
-      "sceneId": "s04",
-      "startSec": 7.207,
-      "endSec": 7.297,
-      "startFrame": 216,
-      "endFrame": 219
+      "word": "toneladas,",
+      "sceneId": "s02",
+      "startSec": 7.433,
+      "endSec": 8.05,
+      "startFrame": 223,
+      "endFrame": 242
     },
     {
       "index": 23,
-      "word": "pasillo",
-      "sceneId": "s04",
-      "startSec": 7.323,
-      "endSec": 7.718,
-      "startFrame": 220,
-      "endFrame": 232
-    },
-    {
-      "index": 24,
-      "word": "le",
-      "sceneId": "s04",
-      "startSec": 7.765,
-      "endSec": 7.846,
-      "startFrame": 233,
-      "endFrame": 235
-    },
-    {
-      "index": 25,
-      "word": "entregó",
-      "sceneId": "s04",
-      "startSec": 7.904,
-      "endSec": 8.299,
-      "startFrame": 237,
-      "endFrame": 249
-    },
-    {
-      "index": 26,
-      "word": "tres",
-      "sceneId": "s04",
-      "startSec": 8.357,
-      "endSec": 8.566,
-      "startFrame": 251,
+      "word": "7.000",
+      "sceneId": "s02",
+      "startSec": 8.159,
+      "endSec": 8.577,
+      "startFrame": 245,
       "endFrame": 257
     },
     {
+      "index": 24,
+      "word": "caballos",
+      "sceneId": "s02",
+      "startSec": 8.612,
+      "endSec": 8.983,
+      "startFrame": 258,
+      "endFrame": 269
+    },
+    {
+      "index": 25,
+      "word": "de",
+      "sceneId": "s02",
+      "startSec": 9.018,
+      "endSec": 9.108,
+      "startFrame": 271,
+      "endFrame": 272
+    },
+    {
+      "index": 26,
+      "word": "fuerza,",
+      "sceneId": "s02",
+      "startSec": 9.082,
+      "endSec": 9.51,
+      "startFrame": 272,
+      "endFrame": 285
+    },
+    {
       "index": 27,
-      "word": "reglas.",
-      "sceneId": "s04",
-      "startSec": 8.682,
-      "endSec": 9.19,
-      "startFrame": 260,
-      "endFrame": 276
+      "word": "40",
+      "sceneId": "s03",
+      "startSec": 9.53,
+      "endSec": 9.842,
+      "startFrame": 286,
+      "endFrame": 295
     },
     {
       "index": 28,
-      "word": "Uno:",
-      "sceneId": "s05",
-      "startSec": 9.21,
-      "endSec": 9.56,
-      "startFrame": 276,
-      "endFrame": 287
+      "word": "metros",
+      "sceneId": "s03",
+      "startSec": 9.946,
+      "endSec": 10.225,
+      "startFrame": 298,
+      "endFrame": 307
     },
     {
       "index": 29,
-      "word": "no",
-      "sceneId": "s05",
-      "startSec": 9.566,
-      "endSec": 9.648,
-      "startFrame": 287,
-      "endFrame": 289
+      "word": "de",
+      "sceneId": "s03",
+      "startSec": 10.271,
+      "endSec": 10.341,
+      "startFrame": 308,
+      "endFrame": 310
     },
     {
       "index": 30,
-      "word": "mires",
-      "sceneId": "s05",
-      "startSec": 9.694,
-      "endSec": 9.915,
-      "startFrame": 291,
-      "endFrame": 297
+      "word": "largo",
+      "sceneId": "s03",
+      "startSec": 10.399,
+      "endSec": 10.724,
+      "startFrame": 312,
+      "endFrame": 322
     },
     {
       "index": 31,
-      "word": "monitores",
-      "sceneId": "s05",
-      "startSec": 9.961,
-      "endSec": 10.588,
-      "startFrame": 299,
-      "endFrame": 318
+      "word": "y",
+      "sceneId": "s03",
+      "startSec": 10.759,
+      "endSec": 10.849,
+      "startFrame": 323,
+      "endFrame": 325
     },
     {
       "index": 32,
-      "word": "tras",
-      "sceneId": "s05",
-      "startSec": 10.634,
-      "endSec": 10.867,
-      "startFrame": 319,
-      "endFrame": 326
+      "word": "16",
+      "sceneId": "s03",
+      "startSec": 10.852,
+      "endSec": 11.304,
+      "startFrame": 326,
+      "endFrame": 339
     },
     {
       "index": 33,
-      "word": "las",
-      "sceneId": "s05",
-      "startSec": 10.936,
-      "endSec": 11.087,
-      "startFrame": 328,
-      "endFrame": 333
+      "word": "ruedas",
+      "sceneId": "s03",
+      "startSec": 11.409,
+      "endSec": 11.699,
+      "startFrame": 342,
+      "endFrame": 351
     },
     {
       "index": 34,
-      "word": "dos.",
-      "sceneId": "s05",
-      "startSec": 11.145,
-      "endSec": 11.56,
-      "startFrame": 334,
-      "endFrame": 347
+      "word": "motrices",
+      "sceneId": "s03",
+      "startSec": 11.757,
+      "endSec": 12.175,
+      "startFrame": 353,
+      "endFrame": 365
     },
     {
       "index": 35,
-      "word": "Dos:",
-      "sceneId": "s06",
-      "startSec": 11.58,
-      "endSec": 12.13,
-      "startFrame": 347,
-      "endFrame": 364
+      "word": "en",
+      "sceneId": "s03",
+      "startSec": 12.233,
+      "endSec": 12.323,
+      "startFrame": 367,
+      "endFrame": 370
     },
     {
       "index": 36,
-      "word": "el",
-      "sceneId": "s06",
-      "startSec": 12.13,
-      "endSec": 12.221,
-      "startFrame": 364,
-      "endFrame": 367
+      "word": "Wyoming,",
+      "sceneId": "s03",
+      "startSec": 12.361,
+      "endSec": 12.89,
+      "startFrame": 371,
+      "endFrame": 387
     },
     {
       "index": 37,
-      "word": "teléfono",
-      "sceneId": "s06",
-      "startSec": 12.291,
-      "endSec": 12.744,
-      "startFrame": 369,
-      "endFrame": 382
+      "word": "lo",
+      "sceneId": "s04",
+      "startSec": 12.91,
+      "endSec": 13.039,
+      "startFrame": 387,
+      "endFrame": 391
     },
     {
       "index": 38,
-      "word": "rojo",
-      "sceneId": "s06",
-      "startSec": 12.813,
-      "endSec": 13.104,
-      "startFrame": 384,
-      "endFrame": 393
+      "word": "más",
+      "sceneId": "s04",
+      "startSec": 13.086,
+      "endSec": 13.213,
+      "startFrame": 393,
+      "endFrame": 396
     },
     {
       "index": 39,
-      "word": "se",
-      "sceneId": "s06",
-      "startSec": 13.15,
-      "endSec": 13.231,
-      "startFrame": 395,
-      "endFrame": 397
-    },
-    {
-      "index": 40,
-      "word": "atiende",
-      "sceneId": "s06",
-      "startSec": 13.266,
-      "endSec": 13.644,
+      "word": "probable",
+      "sceneId": "s04",
+      "startSec": 13.26,
+      "endSec": 13.631,
       "startFrame": 398,
       "endFrame": 409
     },
     {
+      "index": 40,
+      "word": "es",
+      "sceneId": "s04",
+      "startSec": 13.678,
+      "endSec": 13.748,
+      "startFrame": 410,
+      "endFrame": 412
+    },
+    {
       "index": 41,
-      "word": "mudo.",
-      "sceneId": "s06",
-      "startSec": 13.702,
-      "endSec": 14.11,
-      "startFrame": 411,
-      "endFrame": 423
+      "word": "que",
+      "sceneId": "s04",
+      "startSec": 13.794,
+      "endSec": 13.864,
+      "startFrame": 414,
+      "endFrame": 416
     },
     {
       "index": 42,
-      "word": "Tres:",
-      "sceneId": "s07",
-      "startSec": 14.13,
-      "endSec": 14.61,
-      "startFrame": 424,
-      "endFrame": 438
+      "word": "te",
+      "sceneId": "s04",
+      "startSec": 13.91,
+      "endSec": 13.98,
+      "startFrame": 417,
+      "endFrame": 419
     },
     {
       "index": 43,
-      "word": "pase",
-      "sceneId": "s07",
-      "startSec": 14.61,
-      "endSec": 14.816,
-      "startFrame": 438,
-      "endFrame": 444
+      "word": "mueras.",
+      "sceneId": "s04",
+      "startSec": 14.026,
+      "endSec": 14.44,
+      "startFrame": 421,
+      "endFrame": 433
     },
     {
       "index": 44,
-      "word": "lo",
-      "sceneId": "s07",
-      "startSec": 14.862,
-      "endSec": 14.932,
-      "startFrame": 446,
-      "endFrame": 448
+      "word": "Seguime",
+      "sceneId": "s04",
+      "startSec": 14.458,
+      "endSec": 14.783,
+      "startFrame": 434,
+      "endFrame": 443
     },
     {
       "index": 45,
-      "word": "que",
-      "sceneId": "s07",
-      "startSec": 14.978,
-      "endSec": 15.048,
-      "startFrame": 449,
-      "endFrame": 451
+      "word": "para",
+      "sceneId": "s04",
+      "startSec": 14.83,
+      "endSec": 14.992,
+      "startFrame": 445,
+      "endFrame": 450
     },
     {
       "index": 46,
-      "word": "pase,",
-      "sceneId": "s07",
-      "startSec": 15.118,
-      "endSec": 15.53,
-      "startFrame": 454,
-      "endFrame": 466
+      "word": "más",
+      "sceneId": "s04",
+      "startSec": 15.039,
+      "endSec": 15.178,
+      "startFrame": 451,
+      "endFrame": 455
     },
     {
       "index": 47,
-      "word": "no",
-      "sceneId": "s07",
-      "startSec": 15.584,
-      "endSec": 15.793,
-      "startFrame": 468,
-      "endFrame": 474
-    },
-    {
-      "index": 48,
-      "word": "abras.",
-      "sceneId": "s07",
-      "startSec": 15.875,
-      "endSec": 16.36,
-      "startFrame": 476,
-      "endFrame": 491
-    },
-    {
-      "index": 49,
-      "word": "A",
-      "sceneId": "s08",
-      "startSec": 16.38,
-      "endSec": 16.47,
-      "startFrame": 491,
-      "endFrame": 494
-    },
-    {
-      "index": 50,
-      "word": "la",
-      "sceneId": "s08",
-      "startSec": 16.499,
-      "endSec": 16.581,
-      "startFrame": 495,
-      "endFrame": 497
-    },
-    {
-      "index": 51,
-      "word": "una,",
-      "sceneId": "s08",
-      "startSec": 16.697,
-      "endSec": 16.929,
-      "startFrame": 501,
-      "endFrame": 508
-    },
-    {
-      "index": 52,
-      "word": "Bruno",
-      "sceneId": "s08",
-      "startSec": 16.975,
-      "endSec": 17.37,
-      "startFrame": 509,
-      "endFrame": 521
-    },
-    {
-      "index": 53,
-      "word": "se",
-      "sceneId": "s08",
-      "startSec": 17.44,
-      "endSec": 17.544,
-      "startFrame": 523,
-      "endFrame": 526
-    },
-    {
-      "index": 54,
-      "word": "rió",
-      "sceneId": "s08",
-      "startSec": 17.66,
-      "endSec": 17.846,
-      "startFrame": 530,
-      "endFrame": 535
-    },
-    {
-      "index": 55,
-      "word": "tomando",
-      "sceneId": "s08",
-      "startSec": 17.904,
-      "endSec": 18.218,
-      "startFrame": 537,
-      "endFrame": 547
-    },
-    {
-      "index": 56,
-      "word": "café.",
-      "sceneId": "s08",
-      "startSec": 18.264,
-      "endSec": 18.49,
-      "startFrame": 548,
-      "endFrame": 555
-    },
-    {
-      "index": 57,
-      "word": "A",
-      "sceneId": "s09",
-      "startSec": 18.51,
-      "endSec": 18.6,
-      "startFrame": 555,
-      "endFrame": 558
-    },
-    {
-      "index": 58,
-      "word": "las",
-      "sceneId": "s09",
-      "startSec": 18.641,
-      "endSec": 18.792,
-      "startFrame": 559,
-      "endFrame": 564
-    },
-    {
-      "index": 59,
-      "word": "dos,",
-      "sceneId": "s09",
-      "startSec": 18.862,
-      "endSec": 19.29,
-      "startFrame": 566,
-      "endFrame": 579
-    },
-    {
-      "index": 60,
-      "word": "las",
-      "sceneId": "s09",
-      "startSec": 19.305,
-      "endSec": 19.468,
-      "startFrame": 579,
-      "endFrame": 584
-    },
-    {
-      "index": 61,
-      "word": "luces",
-      "sceneId": "s09",
-      "startSec": 19.538,
-      "endSec": 19.793,
-      "startFrame": 586,
-      "endFrame": 594
-    },
-    {
-      "index": 62,
-      "word": "fallaron.",
-      "sceneId": "s09",
-      "startSec": 19.84,
-      "endSec": 20.3,
-      "startFrame": 595,
-      "endFrame": 609
-    },
-    {
-      "index": 63,
-      "word": "En",
-      "sceneId": "s10",
-      "startSec": 20.32,
-      "endSec": 20.418,
-      "startFrame": 610,
-      "endFrame": 613
-    },
-    {
-      "index": 64,
-      "word": "el",
-      "sceneId": "s10",
-      "startSec": 20.476,
-      "endSec": 20.545,
-      "startFrame": 614,
-      "endFrame": 616
-    },
-    {
-      "index": 65,
-      "word": "pasillo",
-      "sceneId": "s10",
-      "startSec": 20.603,
-      "endSec": 20.975,
-      "startFrame": 618,
-      "endFrame": 629
-    },
-    {
-      "index": 66,
-      "word": "oscuro",
-      "sceneId": "s10",
-      "startSec": 21.021,
-      "endSec": 21.439,
-      "startFrame": 631,
-      "endFrame": 643
-    },
-    {
-      "index": 67,
-      "word": "se",
-      "sceneId": "s10",
-      "startSec": 21.497,
-      "endSec": 21.579,
-      "startFrame": 645,
-      "endFrame": 647
-    },
-    {
-      "index": 68,
-      "word": "oyeron",
-      "sceneId": "s10",
-      "startSec": 21.648,
-      "endSec": 21.997,
-      "startFrame": 649,
-      "endFrame": 660
-    },
-    {
-      "index": 69,
-      "word": "pasos.",
-      "sceneId": "s10",
-      "startSec": 22.04,
-      "endSec": 22.56,
-      "startFrame": 661,
-      "endFrame": 677
-    },
-    {
-      "index": 70,
-      "word": "En",
-      "sceneId": "s11",
-      "startSec": 22.58,
-      "endSec": 22.719,
-      "startFrame": 677,
-      "endFrame": 682
-    },
-    {
-      "index": 71,
-      "word": "cámara",
-      "sceneId": "s11",
-      "startSec": 22.801,
-      "endSec": 23.207,
-      "startFrame": 684,
-      "endFrame": 696
-    },
-    {
-      "index": 72,
-      "word": "había",
-      "sceneId": "s11",
-      "startSec": 23.242,
-      "endSec": 23.59,
-      "startFrame": 697,
-      "endFrame": 708
-    },
-    {
-      "index": 73,
-      "word": "una",
-      "sceneId": "s11",
-      "startSec": 23.671,
-      "endSec": 23.845,
-      "startFrame": 710,
-      "endFrame": 715
-    },
-    {
-      "index": 74,
-      "word": "sombra",
-      "sceneId": "s11",
-      "startSec": 23.892,
-      "endSec": 24.333,
-      "startFrame": 717,
-      "endFrame": 730
-    },
-    {
-      "index": 75,
-      "word": "afuera.",
-      "sceneId": "s11",
-      "startSec": 24.38,
-      "endSec": 24.89,
-      "startFrame": 731,
-      "endFrame": 747
-    },
-    {
-      "index": 76,
-      "word": "Dos",
-      "sceneId": "s12",
-      "startSec": 24.91,
-      "endSec": 25.13,
-      "startFrame": 747,
-      "endFrame": 754
-    },
-    {
-      "index": 77,
-      "word": "y",
-      "sceneId": "s12",
-      "startSec": 25.2,
-      "endSec": 25.29,
-      "startFrame": 756,
-      "endFrame": 759
-    },
-    {
-      "index": 78,
-      "word": "tres:",
-      "sceneId": "s12",
-      "startSec": 25.292,
-      "endSec": 25.64,
-      "startFrame": 759,
-      "endFrame": 769
-    },
-    {
-      "index": 79,
-      "word": "sonó",
-      "sceneId": "s12",
-      "startSec": 25.672,
-      "endSec": 26.009,
-      "startFrame": 770,
-      "endFrame": 780
-    },
-    {
-      "index": 80,
-      "word": "el",
-      "sceneId": "s12",
-      "startSec": 26.067,
-      "endSec": 26.136,
-      "startFrame": 782,
-      "endFrame": 784
-    },
-    {
-      "index": 81,
-      "word": "teléfono",
-      "sceneId": "s12",
-      "startSec": 26.194,
-      "endSec": 26.597,
-      "startFrame": 786,
-      "endFrame": 798
-    },
-    {
-      "index": 82,
-      "word": "rojo.",
-      "sceneId": "s12",
-      "startSec": 26.667,
-      "endSec": 26.94,
-      "startFrame": 800,
-      "endFrame": 808
-    },
-    {
-      "index": 83,
-      "word": "Y",
-      "sceneId": "s13",
-      "startSec": 26.96,
-      "endSec": 27.05,
-      "startFrame": 809,
-      "endFrame": 812
-    },
-    {
-      "index": 84,
-      "word": "golpearon",
-      "sceneId": "s13",
-      "startSec": 27.069,
-      "endSec": 27.499,
-      "startFrame": 812,
-      "endFrame": 825
-    },
-    {
-      "index": 85,
-      "word": "su",
-      "sceneId": "s13",
-      "startSec": 27.534,
-      "endSec": 27.627,
-      "startFrame": 826,
-      "endFrame": 829
-    },
-    {
-      "index": 86,
-      "word": "puerta",
-      "sceneId": "s13",
-      "startSec": 27.685,
-      "endSec": 27.998,
-      "startFrame": 831,
-      "endFrame": 840
-    },
-    {
-      "index": 87,
-      "word": "con",
-      "sceneId": "s13",
-      "startSec": 28.045,
-      "endSec": 28.161,
-      "startFrame": 841,
-      "endFrame": 845
-    },
-    {
-      "index": 88,
-      "word": "furia.",
-      "sceneId": "s13",
-      "startSec": 28.18,
-      "endSec": 28.54,
-      "startFrame": 845,
-      "endFrame": 856
-    },
-    {
-      "index": 89,
-      "word": "Si",
-      "sceneId": "s14",
-      "startSec": 28.56,
-      "endSec": 28.724,
-      "startFrame": 857,
-      "endFrame": 862
-    },
-    {
-      "index": 90,
-      "word": "atiende,",
-      "sceneId": "s14",
-      "startSec": 28.782,
-      "endSec": 29.247,
-      "startFrame": 863,
-      "endFrame": 877
-    },
-    {
-      "index": 91,
-      "word": "lo",
-      "sceneId": "s14",
-      "startSec": 29.27,
-      "endSec": 29.421,
-      "startFrame": 878,
-      "endFrame": 883
-    },
-    {
-      "index": 92,
-      "word": "oyen;",
-      "sceneId": "s14",
-      "startSec": 29.444,
-      "endSec": 29.83,
-      "startFrame": 883,
-      "endFrame": 895
-    },
-    {
-      "index": 93,
-      "word": "si",
-      "sceneId": "s14",
-      "startSec": 29.848,
-      "endSec": 29.988,
-      "startFrame": 895,
-      "endFrame": 900
-    },
-    {
-      "index": 94,
-      "word": "no,",
-      "sceneId": "s14",
-      "startSec": 30.046,
-      "endSec": 30.185,
-      "startFrame": 901,
-      "endFrame": 906
-    },
-    {
-      "index": 95,
-      "word": "pierde.",
-      "sceneId": "s14",
-      "startSec": 30.208,
-      "endSec": 30.72,
-      "startFrame": 906,
-      "endFrame": 922
-    },
-    {
-      "index": 96,
-      "word": "¿Atender",
-      "sceneId": "s15",
-      "startSec": 30.74,
-      "endSec": 31.181,
-      "startFrame": 922,
-      "endFrame": 935
-    },
-    {
-      "index": 97,
-      "word": "mudo",
-      "sceneId": "s15",
-      "startSec": 31.251,
-      "endSec": 31.518,
-      "startFrame": 938,
-      "endFrame": 946
-    },
-    {
-      "index": 98,
-      "word": "o",
-      "sceneId": "s15",
-      "startSec": 31.588,
-      "endSec": 31.678,
-      "startFrame": 948,
-      "endFrame": 950
-    },
-    {
-      "index": 99,
-      "word": "apagar",
-      "sceneId": "s15",
-      "startSec": 31.657,
-      "endSec": 32.029,
-      "startFrame": 950,
-      "endFrame": 961
-    },
-    {
-      "index": 100,
-      "word": "todo",
-      "sceneId": "s15",
-      "startSec": 32.08,
-      "endSec": 32.342,
-      "startFrame": 962,
-      "endFrame": 970
-    },
-    {
-      "index": 101,
-      "word": "y",
-      "sceneId": "s15",
-      "startSec": 32.423,
-      "endSec": 32.513,
-      "startFrame": 973,
-      "endFrame": 974
-    },
-    {
-      "index": 102,
-      "word": "esconderse?",
-      "sceneId": "s15",
-      "startSec": 32.481,
-      "endSec": 33.25,
-      "startFrame": 974,
-      "endFrame": 998
-    },
-    {
-      "index": 103,
-      "word": "¿A",
-      "sceneId": "s16",
-      "startSec": 33.27,
-      "endSec": 33.386,
-      "startFrame": 998,
-      "endFrame": 1002
-    },
-    {
-      "index": 104,
-      "word": "o",
-      "sceneId": "s16",
-      "startSec": 33.514,
-      "endSec": 33.604,
-      "startFrame": 1005,
-      "endFrame": 1008
-    },
-    {
-      "index": 105,
-      "word": "B?",
-      "sceneId": "s16",
-      "startSec": 33.595,
-      "endSec": 33.84,
-      "startFrame": 1008,
-      "endFrame": 1015
-    },
-    {
-      "index": 106,
-      "word": "Te",
-      "sceneId": "s16",
-      "startSec": 33.84,
-      "endSec": 33.933,
-      "startFrame": 1015,
-      "endFrame": 1018
-    },
-    {
-      "index": 107,
-      "word": "leo",
-      "sceneId": "s16",
-      "startSec": 33.991,
-      "endSec": 34.188,
-      "startFrame": 1020,
-      "endFrame": 1026
-    },
-    {
-      "index": 108,
-      "word": "abajo.",
-      "sceneId": "s16",
-      "startSec": 34.258,
-      "endSec": 34.68,
-      "startFrame": 1028,
-      "endFrame": 1040
+      "word": "datos.",
+      "sceneId": "s04",
+      "startSec": 15.225,
+      "endSec": 15.67,
+      "startFrame": 457,
+      "endFrame": 470
     }
   ]
 }
