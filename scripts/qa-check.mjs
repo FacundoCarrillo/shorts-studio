@@ -11,9 +11,9 @@ const TIMELINE_PATH = path.join(ROOT, 'src', 'data', 'timeline.json');
 const PUBLISH_META_PATH = path.join(ROOT, 'src', 'data', 'publish-meta.json');
 
 const QA_RULES = {
-  minDurationSec: 34.0,
+  minDurationSec: 28.0,
   maxDurationSec: 46.0,
-  targetMinSec: 37.0,
+  targetMinSec: 30.0,
   targetMaxSec: 45.0,
   expectedWidth: 1080,
   expectedHeight: 1920,

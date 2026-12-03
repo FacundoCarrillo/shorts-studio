@@ -22,6 +22,28 @@
         }
       },
       "lastPublishedAt": "2026-12-02T21:02:07.303Z"
+    },
+    {
+      "storySlug": "qps-03-caer-en-agujero-negro",
+      "storyTitle": "¿Qué pasaría si caés dentro de un agujero negro?",
+      "videoSha256": "30c409dd4542ac3f9399ae30a4f03016cd4b29dac814969615a85df6210f36f0",
+      "youtubeTitle": "¿Qué pasa si caés en un agujero negro? #Shorts",
+      "firstPublishedAt": "2026-12-03T17:21:54.762Z",
+      "platforms": {
+        "youtube": {
+          "status": "published",
+          "channel": "youtube_api_v3",
+          "videoId": "021fc9czdSk",
+          "url": "https://youtube.com/shorts/021fc9czdSk",
+          "autoComment": {
+            "status": "posted",
+            "commentId": "UgxQyneMQNcA4i8DcQV4AaABAg",
+            "text": "👇 ¿Te animarías a ver el horizonte? Comentá abajo qué simulación querés ver mañana."
+          },
+          "publishedAt": "2026-12-03T17:21:54.761Z"
+        }
+      },
+      "lastPublishedAt": "2026-12-03T17:21:54.762Z"
     }
   ]
 }
