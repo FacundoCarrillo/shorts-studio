@@ -45,9 +45,24 @@ export const ChoiceOverlay = () => {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const pulseA = 1 + 0.025 * Math.max(0, Math.sin(localFrame * 0.28));
-  const pulseB = 1 + 0.025 * Math.max(0, Math.sin(localFrame * 0.28 + Math.PI));
+  const pulseA = 1 + 0.02 * Math.max(0, Math.sin(localFrame * 0.28));
+  const pulseB = 1 + 0.02 * Math.max(0, Math.sin(localFrame * 0.28 + Math.PI));
   const flashOpacity = interpolate(localFrame, [0, 8], [0.45, 0], { extrapolateRight: 'clamp' });
+
+  // Animated 3-second numeric countdown (3 -> 2 -> 1)
+  const stepFrames = Math.max(1, duration / 3);
+  const countdownNum = Math.max(1, 3 - Math.floor(localFrame / stepFrames));
+  const tickLocalFrame = Math.floor(localFrame % stepFrames);
+  const tickSpring = spring({
+    fps,
+    frame: tickLocalFrame,
+    config: { damping: 11, stiffness: 260, mass: 0.55 },
+  });
+  const countdownColor = countdownNum === 1 ? '#EF4444' : countdownNum === 2 ? '#F97316' : '#FACC15';
+
+  const optAText = String(choice.optionA || 'ATENDER EN SILENCIO').toUpperCase();
+  const optBText = String(choice.optionB || 'APAGAR TODO Y ESCONDERSE').toUpperCase();
+  const fitOptionFont = (txt) => (txt.length > 26 ? 25 : txt.length > 20 ? 28 : txt.length > 14 ? 32 : 35);
 
   const seasonLabel = timeline.seasonId && timeline.episodeNumber
     ? `${timeline.seasonId} · EP. ${timeline.episodeNumber}${timeline.seasonTitle ? ` · ${timeline.seasonTitle.toUpperCase()}` : ''}`
@@ -61,7 +76,7 @@ export const ChoiceOverlay = () => {
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(ellipse at 50% 44%, rgba(6,10,20,0.08) 28%, rgba(6,10,20,0.72) 100%)',
+            'radial-gradient(ellipse at 50% 44%, rgba(6,10,20,0.06) 28%, rgba(6,10,20,0.72) 100%)',
         }}
       />
       <div
@@ -82,11 +97,11 @@ export const ChoiceOverlay = () => {
         }}
       />
 
-      {/* ==================== TOP HEADER ==================== */}
+      {/* ==================== TOP HEADER + 3s COUNTDOWN ==================== */}
       <div
         style={{
           position: 'absolute',
-          top: 78,
+          top: 74,
           left: 40,
           right: 168,
           display: 'flex',
@@ -100,14 +115,16 @@ export const ChoiceOverlay = () => {
             background: '#0F172A',
             border: `4px solid ${INK}`,
             borderRadius: 999,
-            padding: '8px 24px',
+            padding: '6px 22px',
             fontFamily: FONT,
             fontWeight: 900,
-            fontSize: 24,
-            letterSpacing: 1.5,
+            fontSize: 22,
+            letterSpacing: 1.2,
             color: '#FACC15',
-            marginBottom: 14,
+            marginBottom: 12,
             boxShadow: '0 6px 0 rgba(0,0,0,0.4)',
+            maxWidth: '100%',
+            textAlign: 'center',
           }}
         >
           {seasonLabel}
@@ -116,21 +133,23 @@ export const ChoiceOverlay = () => {
         <div
           style={{
             background: '#FACC15',
-            border: `7px solid ${INK}`,
-            borderRadius: 24,
-            padding: '14px 36px',
-            boxShadow: '0 12px 0 rgba(0,0,0,0.45)',
-            transform: 'rotate(-1.5deg)',
+            border: `6px solid ${INK}`,
+            borderRadius: 22,
+            padding: '12px 28px',
+            boxShadow: '0 10px 0 rgba(0,0,0,0.45)',
+            transform: 'rotate(-1.2deg)',
+            maxWidth: '100%',
+            boxSizing: 'border-box',
           }}
         >
           <span
             style={{
               fontFamily: FONT,
               fontWeight: 900,
-              fontSize: 66,
-              letterSpacing: 1,
+              fontSize: 54,
+              letterSpacing: 0.8,
               color: '#FFFFFF',
-              WebkitTextStroke: '10px #000000',
+              WebkitTextStroke: '8px #000000',
               paintOrder: 'stroke fill',
               whiteSpace: 'nowrap',
             }}
@@ -139,40 +158,72 @@ export const ChoiceOverlay = () => {
           </span>
         </div>
 
-        {/* 6-second tension countdown bar */}
+        {/* Tension countdown bar + animated 3-second timer badge */}
         <div
           style={{
-            width: 580,
-            height: 16,
-            borderRadius: 999,
-            background: '#0F172A',
-            border: `4px solid ${INK}`,
-            overflow: 'hidden',
-            marginTop: 18,
-            boxShadow: '0 6px 0 rgba(0,0,0,0.35)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 16,
+            marginTop: 16,
+            width: '92%',
+            maxWidth: 660,
           }}
         >
           <div
             style={{
-              width: `${barPct}%`,
-              height: '100%',
-              background: 'linear-gradient(90deg, #EF4444 0%, #FACC15 50%, #3B82F6 100%)',
+              flex: 1,
+              height: 18,
+              borderRadius: 999,
+              background: '#0F172A',
+              border: `4px solid ${INK}`,
+              overflow: 'hidden',
+              boxShadow: '0 6px 0 rgba(0,0,0,0.35)',
             }}
-          />
+          >
+            <div
+              style={{
+                width: `${barPct}%`,
+                height: '100%',
+                background: 'linear-gradient(90deg, #EF4444 0%, #FACC15 50%, #3B82F6 100%)',
+              }}
+            />
+          </div>
+
+          <div
+            style={{
+              width: 68,
+              height: 68,
+              borderRadius: '50%',
+              background: '#0F172A',
+              border: `5px solid ${countdownColor}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: FONT,
+              fontWeight: 900,
+              fontSize: 40,
+              color: countdownColor,
+              boxShadow: `0 0 22px ${countdownColor}99, 0 6px 0 rgba(0,0,0,0.45)`,
+              transform: `scale(${interpolate(tickSpring, [0, 1], [1.35, 1])})`,
+              flexShrink: 0,
+            }}
+          >
+            {countdownNum}
+          </div>
         </div>
       </div>
 
-      {/* CENTER (y ~ 380..1350) IS INTENTIONALLY CLEAR FOR YOUTUBE SHORTS POLL STICKER */}
+      {/* CENTER (y ~ 390..1280) IS CLEAR FOR BRUNO'S EYES ZOOM & YOUTUBE SHORTS POLL STICKER */}
 
-      {/* ==================== BOTTOM A / B VOTING CARDS ==================== */}
+      {/* ==================== BOTTOM A / B VOTING CARDS (ZERO CROPPING) ==================== */}
       <div
         style={{
           position: 'absolute',
           left: 40,
           right: 168,
-          bottom: 342,
+          bottom: 330,
           display: 'flex',
-          gap: 18,
+          gap: 16,
           alignItems: 'stretch',
         }}
       >
@@ -180,49 +231,55 @@ export const ChoiceOverlay = () => {
         <div
           style={{
             flex: 1,
-            minHeight: 278,
+            minWidth: 0,
+            minHeight: 244,
+            boxSizing: 'border-box',
             background: `linear-gradient(180deg, ${RED_LIGHT} 0%, ${RED} 100%)`,
-            border: `7px solid ${INK}`,
-            borderRadius: 28,
-            padding: '22px 22px 26px',
-            boxShadow: '0 14px 0 rgba(0,0,0,0.52)',
+            border: `6px solid ${INK}`,
+            borderRadius: 24,
+            padding: '16px 14px 20px',
+            boxShadow: '0 12px 0 rgba(0,0,0,0.52)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'space-between',
+            justifyContent: 'center',
+            gap: 14,
             transform: `translateY(${interpolate(cardASpring, [0, 1], [220, 0])}px) scale(${pulseA})`,
           }}
         >
           <div
             style={{
               background: '#FFFFFF',
-              border: `5px solid ${INK}`,
-              borderRadius: 16,
-              padding: '6px 26px',
+              border: `4px solid ${INK}`,
+              borderRadius: 14,
+              padding: '5px 18px',
               fontFamily: FONT,
               fontWeight: 900,
-              fontSize: 40,
+              fontSize: 30,
               color: RED,
-              boxShadow: '0 6px 0 rgba(0,0,0,0.28)',
+              whiteSpace: 'nowrap',
+              boxShadow: '0 5px 0 rgba(0,0,0,0.28)',
             }}
           >
             OPCIÓN A
           </div>
           <div
             style={{
+              width: '100%',
               fontFamily: FONT,
               fontWeight: 900,
-              fontSize: 40,
-              lineHeight: 1.12,
+              fontSize: fitOptionFont(optAText),
+              lineHeight: 1.15,
               textAlign: 'center',
               color: '#FFFFFF',
-              WebkitTextStroke: '7px #000000',
+              WebkitTextStroke: '5px #000000',
               paintOrder: 'stroke fill',
-              textShadow: '0 5px 0 #000000',
-              marginTop: 14,
+              textShadow: '0 4px 0 #000000',
+              overflowWrap: 'break-word',
+              wordBreak: 'break-word',
             }}
           >
-            {String(choice.optionA || 'ATENDER EN SILENCIO').toUpperCase()}
+            {optAText}
           </div>
         </div>
 
@@ -230,60 +287,66 @@ export const ChoiceOverlay = () => {
         <div
           style={{
             flex: 1,
-            minHeight: 278,
+            minWidth: 0,
+            minHeight: 244,
+            boxSizing: 'border-box',
             background: `linear-gradient(180deg, ${BLUE_LIGHT} 0%, ${BLUE} 100%)`,
-            border: `7px solid ${INK}`,
-            borderRadius: 28,
-            padding: '22px 22px 26px',
-            boxShadow: '0 14px 0 rgba(0,0,0,0.52)',
+            border: `6px solid ${INK}`,
+            borderRadius: 24,
+            padding: '16px 14px 20px',
+            boxShadow: '0 12px 0 rgba(0,0,0,0.52)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'space-between',
+            justifyContent: 'center',
+            gap: 14,
             transform: `translateY(${interpolate(cardBSpring, [0, 1], [220, 0])}px) scale(${pulseB})`,
           }}
         >
           <div
             style={{
               background: '#FFFFFF',
-              border: `5px solid ${INK}`,
-              borderRadius: 16,
-              padding: '6px 26px',
+              border: `4px solid ${INK}`,
+              borderRadius: 14,
+              padding: '5px 18px',
               fontFamily: FONT,
               fontWeight: 900,
-              fontSize: 40,
+              fontSize: 30,
               color: BLUE,
-              boxShadow: '0 6px 0 rgba(0,0,0,0.28)',
+              whiteSpace: 'nowrap',
+              boxShadow: '0 5px 0 rgba(0,0,0,0.28)',
             }}
           >
             OPCIÓN B
           </div>
           <div
             style={{
+              width: '100%',
               fontFamily: FONT,
               fontWeight: 900,
-              fontSize: 40,
-              lineHeight: 1.12,
+              fontSize: fitOptionFont(optBText),
+              lineHeight: 1.15,
               textAlign: 'center',
               color: '#FFFFFF',
-              WebkitTextStroke: '7px #000000',
+              WebkitTextStroke: '5px #000000',
               paintOrder: 'stroke fill',
-              textShadow: '0 5px 0 #000000',
-              marginTop: 14,
+              textShadow: '0 4px 0 #000000',
+              overflowWrap: 'break-word',
+              wordBreak: 'break-word',
             }}
           >
-            {String(choice.optionB || 'APAGAR TODO Y ESCONDERSE').toUpperCase()}
+            {optBText}
           </div>
         </div>
       </div>
 
-      {/* Bottom CTA Strip */}
+      {/* Bottom CTA Strip (respects >= 240px bottom safe zone) */}
       <div
         style={{
           position: 'absolute',
           left: 40,
           right: 168,
-          bottom: 244,
+          bottom: 246,
           display: 'flex',
           justifyContent: 'center',
         }}
@@ -293,13 +356,15 @@ export const ChoiceOverlay = () => {
             background: '#0F172A',
             border: `4px solid ${INK}`,
             borderRadius: 999,
-            padding: '10px 22px',
+            padding: '8px 18px',
             fontFamily: FONT,
             fontWeight: 900,
-            fontSize: 20,
+            fontSize: 18,
             color: '#FFFFFF',
-            letterSpacing: 0.8,
-            whiteSpace: 'nowrap',
+            letterSpacing: 0.6,
+            textAlign: 'center',
+            maxWidth: '100%',
+            boxSizing: 'border-box',
             boxShadow: '0 6px 0 rgba(0,0,0,0.4)',
           }}
         >

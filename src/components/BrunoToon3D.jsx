@@ -11,9 +11,9 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
-import { Billboard } from '@react-three/drei';
 import timeline from '../data/timeline.json';
 import { DroneCameraRig } from './DroneCameraRig';
+import { BillboardCharacter } from './BillboardCharacter';
 import { OneWordSubtitles } from './OneWordSubtitles';
 import { ChoiceOverlay } from './ChoiceOverlay';
 
@@ -103,383 +103,8 @@ const ToonCylinder = ({
 };
 
 /**
- * Draws a high-expressivity 2D cel-shaded Billboard character (Curious Facts / animated comic style)
- * with thick black outlines, expressive animated face, role-specific outfit, and props.
- */
-function createBillboardCharacterTexture(role = 'bruno', emotion = 'neutral', action = 'idle', mouthOpen = false, flip = false) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 768;
-  const ctx = canvas.getContext('2d');
-
-  ctx.clearRect(0, 0, 512, 768);
-  if (flip) {
-    ctx.translate(512, 0);
-    ctx.scale(-1, 1);
-  }
-
-  const isShadow = role === 'shadow' || role === 'double';
-  const isManager = role === 'manager' || role === 'police';
-  const skin = isShadow ? '#111827' : '#FCD9B6';
-  const hoodie = isShadow ? '#1E1B4B' : isManager ? '#334155' : '#F97316';
-  const hoodieShade = isShadow ? '#090D16' : isManager ? '#1E293B' : '#EA580C';
-  const pants = isShadow ? '#05070B' : '#1E293B';
-  const hairColor = isShadow ? '#020617' : isManager ? '#64748B' : '#27170E';
-  const stroke = '#080B12';
-
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-
-  // --- LEGS ---
-  ctx.fillStyle = pants;
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 14;
-  ctx.beginPath();
-  ctx.roundRect(178, 535, 62, 185, 26);
-  ctx.roundRect(272, 535, 62, 185, 26);
-  ctx.fill();
-  ctx.stroke();
-
-  // Shoes
-  ctx.fillStyle = isShadow ? '#0F172A' : '#F8FAFC';
-  ctx.beginPath();
-  ctx.roundRect(162, 700, 84, 38, 16);
-  ctx.roundRect(268, 700, 84, 38, 16);
-  ctx.fill();
-  ctx.stroke();
-
-  // --- TORSO (Stylized hoodie / uniform with cel-shade shadow band) ---
-  ctx.fillStyle = hoodie;
-  ctx.beginPath();
-  ctx.roundRect(146, 305, 220, 250, 58);
-  ctx.fill();
-  // Cel-shade right shadow half
-  ctx.fillStyle = hoodieShade;
-  ctx.beginPath();
-  ctx.roundRect(268, 314, 90, 232, 42);
-  ctx.fill();
-  // Crisp outer outline
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 15;
-  ctx.beginPath();
-  ctx.roundRect(146, 305, 220, 250, 58);
-  ctx.stroke();
-
-  // Hoodie front pocket & drawstrings (or badge for manager/police)
-  if (!isManager && !isShadow) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 9;
-    ctx.beginPath();
-    ctx.moveTo(222, 322);
-    ctx.lineTo(222, 405);
-    ctx.moveTo(290, 322);
-    ctx.lineTo(290, 405);
-    ctx.stroke();
-    ctx.fillStyle = hoodieShade;
-    ctx.beginPath();
-    ctx.roundRect(194, 448, 124, 62, 20);
-    ctx.fill();
-    ctx.stroke();
-  } else if (isManager) {
-    ctx.fillStyle = '#FACC15';
-    ctx.beginPath();
-    ctx.roundRect(284, 368, 46, 32, 8);
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  // --- ARMS (Dynamic by action) ---
-  const armsUp = action === 'panicking' || action === 'blocking';
-  const pointing = action === 'pointing' || action === 'flashlight';
-  const holdingPaper = action === 'holding_rules';
-
-  ctx.fillStyle = hoodie;
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 14;
-
-  // Left arm
-  ctx.save();
-  ctx.translate(152, 345);
-  ctx.rotate(armsUp ? -2.35 : holdingPaper ? -0.35 : 0.22);
-  ctx.beginPath();
-  ctx.roundRect(-28, 0, 56, 175, 26);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = skin;
-  ctx.beginPath();
-  ctx.arc(0, 178, 28, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  ctx.restore();
-
-  // Right arm
-  ctx.save();
-  ctx.translate(360, 345);
-  ctx.rotate(armsUp ? 2.35 : pointing ? -1.15 : holdingPaper ? 0.35 : -0.22);
-  ctx.beginPath();
-  ctx.roundRect(-28, 0, 56, 175, 26);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = skin;
-  ctx.beginPath();
-  ctx.arc(0, 178, 28, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Flashlight prop when action === 'flashlight'
-  if (action === 'flashlight') {
-    ctx.fillStyle = '#334155';
-    ctx.beginPath();
-    ctx.roundRect(-14, 185, 28, 66, 8);
-    ctx.fill();
-    ctx.stroke();
-    // Glowing light cone
-    const cone = ctx.createLinearGradient(0, 248, 0, 420);
-    cone.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
-    cone.addColorStop(1, 'rgba(254, 240, 138, 0)');
-    ctx.fillStyle = cone;
-    ctx.beginPath();
-    ctx.moveTo(-16, 250);
-    ctx.lineTo(16, 250);
-    ctx.lineTo(95, 420);
-    ctx.lineTo(-95, 420);
-    ctx.closePath();
-    ctx.fill();
-  }
-  ctx.restore();
-
-  // Rules paper prop when holding_rules
-  if (holdingPaper) {
-    ctx.fillStyle = '#FEF3C7';
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 9;
-    ctx.beginPath();
-    ctx.roundRect(198, 425, 118, 132, 10);
-    ctx.fill();
-    ctx.stroke();
-    ctx.strokeStyle = '#DC2626';
-    ctx.lineWidth = 7;
-    ctx.beginPath();
-    ctx.moveTo(220, 458); ctx.lineTo(294, 458);
-    ctx.moveTo(220, 488); ctx.lineTo(286, 488);
-    ctx.moveTo(220, 518); ctx.lineTo(290, 518);
-    ctx.stroke();
-  }
-
-  // --- EXPRESSIVE HEAD ---
-  ctx.fillStyle = skin;
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 15;
-  ctx.beginPath();
-  ctx.arc(256, 194, 118, 0, Math.PI * 2);
-  ctx.fill();
-  // Subtle right cel-shade crescent on face
-  if (!isShadow) {
-    ctx.fillStyle = 'rgba(180, 83, 9, 0.14)';
-    ctx.beginPath();
-    ctx.arc(256, 194, 112, -Math.PI * 0.35, Math.PI * 0.45);
-    ctx.fill();
-  }
-  ctx.beginPath();
-  ctx.arc(256, 194, 118, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Stylish spiky/messy cel-shaded hair
-  ctx.fillStyle = hairColor;
-  ctx.beginPath();
-  ctx.moveTo(138, 178);
-  ctx.quadraticCurveTo(148, 62, 256, 56);
-  ctx.quadraticCurveTo(368, 62, 374, 176);
-  ctx.lineTo(346, 136);
-  ctx.lineTo(308, 152);
-  ctx.lineTo(266, 114);
-  ctx.lineTo(212, 152);
-  ctx.lineTo(170, 132);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // --- EYES & EMOTION ---
-  if (isShadow) {
-    // Creepy glowing crimson/white eyes + eerie grin
-    ctx.fillStyle = '#EF4444';
-    ctx.shadowColor = '#EF4444';
-    ctx.shadowBlur = 22;
-    ctx.beginPath();
-    ctx.ellipse(212, 196, 18, 14, 0.2, 0, Math.PI * 2);
-    ctx.ellipse(300, 196, 18, 14, -0.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(214, 196, 6, 0, Math.PI * 2);
-    ctx.arc(298, 196, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 10;
-    ctx.beginPath();
-    ctx.arc(256, 224, 52, Math.PI * 0.14, Math.PI * 0.86);
-    ctx.stroke();
-  } else {
-    const isWide = emotion === 'shocked' || emotion === 'paranoid';
-    const eyeRx = isWide ? 28 : 22;
-    const eyeRy = isWide ? 34 : 26;
-    const pupilR = isWide ? 8 : 11;
-
-    // White sclera
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 10;
-    ctx.beginPath();
-    ctx.ellipse(210, 196, eyeRx, eyeRy, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(302, 196, eyeRx, eyeRy, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Pupils + highlight
-    ctx.fillStyle = stroke;
-    ctx.beginPath();
-    ctx.arc(214, 198, pupilR, 0, Math.PI * 2);
-    ctx.arc(306, 198, pupilR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(219, 191, 4, 0, Math.PI * 2);
-    ctx.arc(311, 191, 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyebrows
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 12;
-    if (emotion === 'shocked' || emotion === 'paranoid') {
-      ctx.beginPath();
-      ctx.moveTo(174, 152); ctx.lineTo(232, 134);
-      ctx.moveTo(338, 152); ctx.lineTo(280, 134);
-      ctx.stroke();
-    } else if (emotion === 'confused') {
-      ctx.beginPath();
-      ctx.moveTo(176, 154); ctx.lineTo(234, 146);
-      ctx.moveTo(280, 156); ctx.lineTo(338, 140);
-      ctx.stroke();
-    } else {
-      ctx.beginPath();
-      ctx.moveTo(178, 156); ctx.lineTo(234, 154);
-      ctx.moveTo(278, 154); ctx.lineTo(334, 156);
-      ctx.stroke();
-    }
-
-    // Mouth (animated talking/shocked/smirk)
-    if (emotion === 'shocked' || emotion === 'paranoid') {
-      ctx.fillStyle = '#7F1D1D';
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.ellipse(256, 266, 30, mouthOpen ? 34 : 24, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(234, 246, 44, 12);
-    } else if (emotion === 'smirk') {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 11;
-      ctx.beginPath();
-      ctx.arc(256, 236, 44, Math.PI * 0.18, Math.PI * 0.72);
-      ctx.stroke();
-    } else if (mouthOpen) {
-      ctx.fillStyle = '#7F1D1D';
-      ctx.beginPath();
-      ctx.roundRect(228, 252, 56, 32, 14);
-      ctx.fill();
-      ctx.stroke();
-    } else {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 11;
-      ctx.beginPath();
-      ctx.moveTo(226, 266);
-      ctx.quadraticCurveTo(256, 276, 286, 264);
-      ctx.stroke();
-    }
-
-    // Sweat drop on shock/paranoia
-    if (isWide) {
-      ctx.fillStyle = '#38BDF8';
-      ctx.strokeStyle = '#0369A1';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(354, 134);
-      ctx.quadraticCurveTo(378, 174, 354, 192);
-      ctx.quadraticCurveTo(330, 174, 354, 134);
-      ctx.fill();
-      ctx.stroke();
-    }
-  }
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-/**
- * 2D High-Expressivity Billboard Character placed in true 3D coordinates inside the Toon world.
- */
-const BillboardCharacter3D = ({
-  role = 'bruno',
-  position = [0, 0, 0],
-  scale = 1.0,
-  emotion = 'neutral',
-  action = 'idle',
-  flip = false,
-  localFrame = 0,
-}) => {
-  const mouthOpen = (Math.floor(localFrame / 5) % 2) === 0;
-  const tex = useMemo(
-    () => createBillboardCharacterTexture(role, emotion, action, mouthOpen, flip),
-    [role, emotion, action, mouthOpen, flip]
-  );
-
-  // Expressive animated squash-stretch & walk/panic bounce
-  const isMoving = action === 'walking' || action === 'panicking';
-  const bounceY = action === 'panicking'
-    ? Math.abs(Math.sin(localFrame * 0.55)) * 0.24
-    : isMoving
-      ? Math.abs(Math.sin(localFrame * 0.28)) * 0.14
-      : Math.sin(localFrame * 0.12) * 0.04;
-  const tiltZ = action === 'panicking'
-    ? Math.sin(localFrame * 0.6) * 0.06
-    : action === 'walking'
-      ? Math.sin(localFrame * 0.28) * 0.04
-      : 0;
-
-  const h = 4.6 * scale;
-  const w = h * (512 / 768);
-
-  return (
-    <group position={[position[0], position[1], position[2]]}>
-      {/* Grounded 3D Contact Shadow Disc */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
-        <circleGeometry args={[1.15 * scale, 24]} />
-        <meshBasicMaterial color="#020617" transparent opacity={0.48} />
-      </mesh>
-
-      {/* Camera-facing 2D High-Expressivity Billboard */}
-      <Billboard position={[0, h / 2 + bounceY, 0]} follow>
-        <mesh rotation={[0, 0, tiltZ]}>
-          <planeGeometry args={[w, h]} />
-          <meshBasicMaterial map={tex} transparent alphaTest={0.08} side={THREE.DoubleSide} />
-        </mesh>
-      </Billboard>
-    </group>
-  );
-};
-
-/**
  * Cel-Shaded 3D Toon Environments for Bruno vs. Reglas de Supervivencia.
+ * Includes foreground parallax pillars, doorframes, and monitor bezels near the camera z.
  */
 const ToonWorld3D = ({ env = 'office', mood = 'tension', prop = null, localFrame = 0 }) => {
   const isTwist = mood === 'twist';
@@ -564,6 +189,16 @@ const ToonWorld3D = ({ env = 'office', mood = 'tension', prop = null, localFrame
           {/* Overhead Hanging Industrial Lamp */}
           <ToonCylinder position={[0, 8.8, -1.5]} args={[0.12, 0.12, 2.2, 10]} color="#334155" outline={0.03} />
           <ToonCylinder position={[0, 7.5, -1.5]} args={[0.4, 1.4, 0.8, 16]} color="#475569" emissive={isTwist ? '#EF4444' : '#FEF08A'} emissiveIntensity={0.6} outline={0.05} />
+
+          {/* FOREGROUND PARALLAX ELEMENTS (pillars, monitor bezel, ceiling beam near camera z) */}
+          <ToonBox position={[-5.1, 4.5, 4.6]} args={[0.75, 9.2, 0.75]} color="#0F172A" outline={0.06} />
+          <ToonBox position={[5.1, 4.5, 4.6]} args={[0.75, 9.2, 0.75]} color="#0F172A" outline={0.06} />
+          <ToonBox position={[0, 8.2, 4.6]} args={[11.2, 0.55, 0.7]} color="#1E293B" outline={0.05} />
+          {/* Foreground corner security monitor bezel for rich 3D depth */}
+          <group position={[-3.6, 1.45, 5.2]} rotation={[0, 0.35, 0]}>
+            <ToonBox position={[0, 0, 0]} args={[1.6, 1.2, 0.35]} color="#0F172A" outline={0.06} />
+            <ToonBox position={[0, 0, -0.18]} args={[1.3, 0.9, 0.06]} color={isTwist ? '#EF4444' : '#0284C7'} emissive={isTwist ? '#DC2626' : '#0EA5E9'} emissiveIntensity={0.75} outline={0} />
+          </group>
         </group>
       )}
 
@@ -571,12 +206,21 @@ const ToonWorld3D = ({ env = 'office', mood = 'tension', prop = null, localFrame
       {env === 'apartment-hallway' && (
         <group>
           {/* Dark Wood Floor + Iconic Crimson Carpet Runner */}
-          <ToonBox position={[0, -0.25, -10]} args={[10, 0.5, 42]} color="#1E293B" outline={0} />
-          <ToonBox position={[0, 0.04, -10]} args={[4.4, 0.08, 42]} color="#991B1B" outline={0.04} />
+          <ToonBox position={[0, -0.25, -10]} args={[10, 0.5, 48]} color="#1E293B" outline={0} />
+          <ToonBox position={[0, 0.04, -10]} args={[4.4, 0.08, 48]} color="#991B1B" outline={0.04} />
           {/* Left & Right Corridor Walls */}
-          <ToonBox position={[-4.8, 5.2, -10]} args={[0.6, 10.4, 42]} color="#334155" outline={0.04} />
-          <ToonBox position={[4.8, 5.2, -10]} args={[0.6, 10.4, 42]} color="#334155" outline={0.04} />
-          <ToonBox position={[0, 10.2, -10]} args={[10.2, 0.6, 42]} color="#0F172A" outline={0} />
+          <ToonBox position={[-4.8, 5.2, -10]} args={[0.6, 10.4, 48]} color="#334155" outline={0.04} />
+          <ToonBox position={[4.8, 5.2, -10]} args={[0.6, 10.4, 48]} color="#334155" outline={0.04} />
+          <ToonBox position={[0, 10.2, -10]} args={[10.2, 0.6, 48]} color="#0F172A" outline={0} />
+
+          {/* FOREGROUND & MIDGROUND DOORFRAME ARCHES + PILLARS for dramatic fly-through parallax */}
+          {[7.5, 3.2, -4.5, -12.5].map((az, idx) => (
+            <group key={`arch-${idx}`} position={[0, 0, az]}>
+              <ToonBox position={[-4.25, 4.6, 0]} args={[0.62, 9.2, 0.62]} color="#1E293B" outline={0.06} />
+              <ToonBox position={[4.25, 4.6, 0]} args={[0.62, 9.2, 0.62]} color="#1E293B" outline={0.06} />
+              <ToonBox position={[0, 8.9, 0]} args={[9.2, 0.65, 0.65]} color="#0F172A" outline={0.06} />
+            </group>
+          ))}
 
           {/* Numbered Apartment Doors receding along the hallway */}
           {[-2, -9, -16, -23].map((dz, idx) => (
@@ -637,10 +281,16 @@ const ToonWorld3D = ({ env = 'office', mood = 'tension', prop = null, localFrame
               />
             </group>
           ))}
+          {/* Foreground Parallax Streetlamp Post & Utility Pole near camera z */}
+          <group position={[-4.4, 0, 5.4]}>
+            <ToonCylinder position={[0, 4.4, 0]} args={[0.18, 0.24, 8.8, 10]} color="#0F172A" outline={0.04} />
+            <ToonBox position={[0.9, 8.4, 0]} args={[1.9, 0.26, 0.28]} color="#0F172A" outline={0.04} />
+          </group>
+          <group position={[4.6, 0, 4.6]}>
+            <ToonCylinder position={[0, 4.4, 0]} args={[0.18, 0.24, 8.8, 10]} color="#0F172A" outline={0.04} />
+          </group>
         </group>
       )}
-
-      {/* ==================== 4. POLICE STATION / SUBWAY / SUPERMARKET ==================== */}
       {(env === 'police-station' || env === 'subway-station' || env === 'supermarket') && (
         <group>
           <ToonBox position={[0, -0.25, -6]} args={[24, 0.5, 36]} color={env === 'supermarket' ? '#CBD5E1' : '#1E293B'} outline={0} />
@@ -679,12 +329,28 @@ const ToonWorld3D = ({ env = 'office', mood = 'tension', prop = null, localFrame
 };
 
 /**
- * Bruno Survival HUD (respects >= 160px YouTube Shorts right safe zone).
+ * Parses starting clock ("02:05") into { startMinute, startSecond } and advances continuously frame-by-frame.
  */
-const SurvivalHud = ({ hud = {}, localFrame = 0, hidden = false }) => {
+function formatContinuousClock(baseClockStr, globalFrame, fps) {
+  const m = String(baseClockStr || '02:05').match(/(\d{1,2}):(\d{2})/);
+  const startMinute = m ? parseInt(m[1], 10) : 2;
+  const startSecond = m ? parseInt(m[2], 10) : 5;
+  const totalSeconds = startMinute * 60 + startSecond + Math.floor(Math.max(0, globalFrame) / Math.max(1, fps));
+  const mm = String(Math.floor(totalSeconds / 60) % 60).padStart(2, '0');
+  const ss = String(totalSeconds % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+/**
+ * Bruno Survival HUD (respects >= 160px YouTube Shorts right safe zone).
+ * Displays a continuous real-time clock ticking smoothly second by second throughout the episode.
+ */
+const SurvivalHud = ({ hud = {}, localFrame = 0, globalFrame = 0, baseClock = '02:05', hidden = false }) => {
   const { fps } = useVideoConfig();
   if (hidden) return null;
   const enter = spring({ fps, frame: localFrame, config: { damping: 14, stiffness: 200 } });
+  const liveClock = hud.clock ? formatContinuousClock(baseClock, globalFrame, fps) : null;
+  const dotPulse = Math.floor(globalFrame / Math.max(1, Math.round(fps / 2))) % 2 === 0;
 
   return (
     <div style={{ position: 'absolute', top: 76, left: 40, right: 168, zIndex: 45, pointerEvents: 'none' }}>
@@ -707,9 +373,12 @@ const SurvivalHud = ({ hud = {}, localFrame = 0, hidden = false }) => {
           </div>
         )}
 
-        {hud.clock && (
+        {liveClock && (
           <div
             style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
               background: '#050811',
               border: `5px solid ${hud.clockAlert ? '#EF4444' : '#334155'}`,
               borderRadius: 18,
@@ -721,7 +390,17 @@ const SurvivalHud = ({ hud = {}, localFrame = 0, hidden = false }) => {
               boxShadow: hud.clockAlert ? '0 0 26px rgba(239,68,68,0.65)' : '0 7px 0 rgba(0,0,0,0.35)',
             }}
           >
-            {hud.clock}
+            <span
+              style={{
+                width: 14,
+                height: 14,
+                borderRadius: '50%',
+                background: hud.clockAlert ? '#EF4444' : '#38BDF8',
+                opacity: dotPulse ? 1 : 0.25,
+                display: 'inline-block',
+              }}
+            />
+            {liveClock}
           </div>
         )}
       </div>
@@ -764,7 +443,7 @@ function mapActorTo3D(actor, idx, total) {
   return [x3d, 0, z3d];
 }
 
-const BrunoToonScene = ({ scene, choiceStartFrame = null }) => {
+const BrunoToonScene = ({ scene, choiceStartFrame = null, baseClock = '02:05' }) => {
   const rawLocalFrame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const durationInFrames = Math.max(1, scene.endFrame - scene.startFrame);
@@ -775,12 +454,22 @@ const BrunoToonScene = ({ scene, choiceStartFrame = null }) => {
     ? Math.max(0, choiceStartFrame - scene.startFrame)
     : rawLocalFrame;
 
-  const actors = Array.isArray(scene.actors) && scene.actors.length > 0
+  const choiceLocalFrame = isFrozenForChoice ? Math.max(0, absFrame - choiceStartFrame) : 0;
+  const choiceDuration = Math.max(1, (timeline.choice && timeline.choice.durationInFrames) || 96);
+
+  // Allow explicitly empty actors: [] (e.g. empty night street!)
+  const actors = Array.isArray(scene.actors)
     ? scene.actors
     : [{ role: 'bruno', emotion: 'shocked', action: 'idle' }];
 
-  const focusPos = mapActorTo3D(actors[0], 0, actors.length);
-  const preset = scene.cameraPreset || scene.camera || 'orbit-dron';
+  const focusPos = actors.length > 0 ? mapActorTo3D(actors[0], 0, actors.length) : [0, 0, -2];
+  const basePreset = scene.cameraPreset || scene.camera || 'orbit-dron';
+  // High-angle diagonal picado in apartment-hallway for dramatic drone parallax
+  const activePreset = isFrozenForChoice
+    ? 'choice-eye-zoom'
+    : scene.env === 'apartment-hallway' && basePreset !== 'crash-zoom'
+      ? 'hallway-picado'
+      : basePreset;
   const shakeIntensity = scene.camera === 'camera-shake' || scene.mood === 'twist' ? (scene.camera === 'camera-shake' ? 0.38 : 0.08) : 0;
 
   return (
@@ -792,14 +481,14 @@ const BrunoToonScene = ({ scene, choiceStartFrame = null }) => {
         camera={{ fov: 44, near: 0.1, far: 140, position: [0, 4.2, 12] }}
       >
         <DroneCameraRig
-          preset={preset}
+          preset={activePreset}
           focusPos={[focusPos[0], 2.5, focusPos[2]]}
           distScale={0.85}
-          localFrame={localFrame}
+          localFrame={isFrozenForChoice ? choiceLocalFrame : localFrame}
           globalFrame={absFrame}
-          durationInFrames={durationInFrames}
-          shakeIntensity={isFrozenForChoice ? 0 : shakeIntensity}
-          floatAmplitude={isFrozenForChoice ? 0 : 0.08}
+          durationInFrames={isFrozenForChoice ? choiceDuration : durationInFrames}
+          shakeIntensity={isFrozenForChoice ? 0.04 : shakeIntensity}
+          floatAmplitude={isFrozenForChoice ? 0.03 : 0.08}
         />
 
         <ToonWorld3D
@@ -810,13 +499,15 @@ const BrunoToonScene = ({ scene, choiceStartFrame = null }) => {
         />
 
         {actors.map((actor, idx) => (
-          <BillboardCharacter3D
+          <BillboardCharacter
             key={`${scene.id}-bb-${idx}`}
             role={actor.role || 'bruno'}
+            variant={actor.variant || null}
             position={mapActorTo3D(actor, idx, actors.length)}
             scale={actor.scale || 1.0}
             emotion={actor.emotion || 'neutral'}
             action={actor.action || 'idle'}
+            handProp={actor.handProp || null}
             flip={Boolean(actor.flip)}
             localFrame={localFrame}
           />
@@ -837,16 +528,23 @@ const BrunoToonScene = ({ scene, choiceStartFrame = null }) => {
         }}
       />
 
-      <SurvivalHud hud={scene.hud} localFrame={localFrame} hidden={isFrozenForChoice} />
+      <SurvivalHud
+        hud={scene.hud}
+        localFrame={localFrame}
+        globalFrame={absFrame}
+        baseClock={baseClock}
+        hidden={isFrozenForChoice}
+      />
     </AbsoluteFill>
   );
 };
 
 /**
- * 3D Toon Cel-Shaded + 2D High-Expressivity Billboard composition for "--channel=bruno".
+ * 3D Toon Cel-Shaded + Articulated Character composition for "--channel=bruno".
  */
 export const BrunoToon3D = () => {
   const scenes = timeline.scenes || [];
+  const baseClock = (scenes[0] && scenes[0].hud && scenes[0].hud.clock) || '02:05';
   const choiceStartFrame =
     timeline.choice && typeof timeline.choice.startFrame === 'number'
       ? timeline.choice.startFrame
@@ -870,7 +568,7 @@ export const BrunoToon3D = () => {
 
         return (
           <Sequence key={scene.id} from={scene.startFrame} durationInFrames={dur}>
-            <BrunoToonScene scene={scene} choiceStartFrame={choiceStartFrame} />
+            <BrunoToonScene scene={scene} choiceStartFrame={choiceStartFrame} baseClock={baseClock} />
           </Sequence>
         );
       })}

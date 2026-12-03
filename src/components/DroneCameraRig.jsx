@@ -31,18 +31,38 @@ export function resolveDronePreset(preset = 'orbit-dron', focusPos = [0, 3.0, 0]
     case 'fly-through':
       return {
         mode: 'linear',
-        cameraStart: [fx - 1.2 * s, fy + 1.85, fz + 16.8 * s],
-        cameraEnd: [fx + 0.65 * s, fy + 1.15, fz + 9.2 * s],
-        lookAtStart: [fx, fy + 0.55, fz - 3.0],
-        lookAtEnd: [fx, fy + 0.45, fz - 0.5],
+        cameraStart: [fx - 1.45 * s, fy + 2.05, fz + 18.2 * s],
+        cameraEnd: [fx + 0.75 * s, fy + 1.15, fz + 8.0 * s],
+        lookAtStart: [fx, fy + 0.55, fz - 3.5],
+        lookAtEnd: [fx, fy + 0.45, fz - 0.6],
+        ease: CUBIC_EASE,
+        rollAmp: 0.02,
+      };
+    case 'hallway-picado':
+      return {
+        mode: 'linear',
+        cameraStart: [fx - 2.3 * s, 4.65, fz + 14.5 * s],
+        cameraEnd: [fx + 1.55 * s, 4.35, fz + 7.4 * s],
+        lookAtStart: [fx, fy + 0.25, fz - 1.2],
+        lookAtEnd: [fx, fy + 0.35, fz + 0.4],
         ease: CUBIC_EASE,
         rollAmp: 0.018,
+      };
+    case 'choice-eye-zoom':
+      return {
+        mode: 'linear',
+        cameraStart: [fx + 0.15 * s, fy + 1.38, fz + 8.8 * s],
+        cameraEnd: [fx, fy + 1.36, fz + 5.1 * s],
+        lookAtStart: [fx, fy + 1.32, fz],
+        lookAtEnd: [fx, fy + 1.35, fz],
+        ease: CUBIC_EASE,
+        rollAmp: 0.008,
       };
     case 'aerial-reveal':
       return {
         mode: 'linear',
-        cameraStart: [fx - 2.2 * s, fy + 1.2, fz + 11.4 * s],
-        cameraEnd: [fx + 4.4 * s, fy + 6.8, fz + 15.8 * s],
+        cameraStart: [fx - 2.6 * s, fy + 1.2, fz + 11.4 * s],
+        cameraEnd: [fx + 4.8 * s, fy + 7.0, fz + 16.0 * s],
         lookAtStart: [fx, fy + 0.4, fz],
         lookAtEnd: [fx, fy - 0.1, fz - 2.2],
         ease: CUBIC_EASE,
@@ -53,10 +73,10 @@ export function resolveDronePreset(preset = 'orbit-dron', focusPos = [0, 3.0, 0]
     case 'crash-zoom-in':
       return {
         mode: 'linear',
-        cameraStart: [fx + 0.8 * s, fy + 1.4, fz + 12.6 * s],
-        cameraEnd: [fx + 0.12 * s, fy + 0.95, fz + 6.8 * s],
-        lookAtStart: [fx, fy + 0.55, fz],
-        lookAtEnd: [fx, fy + 0.88, fz],
+        cameraStart: [fx + 0.95 * s, fy + 1.45, fz + 13.4 * s],
+        cameraEnd: [fx + 0.1 * s, fy + 1.05, fz + 6.4 * s],
+        lookAtStart: [fx, fy + 0.65, fz],
+        lookAtEnd: [fx, fy + 1.02, fz],
         ease: FAST_ZOOM_EASE,
         rollAmp: 0.025,
       };
@@ -70,16 +90,16 @@ export function resolveDronePreset(preset = 'orbit-dron', focusPos = [0, 3.0, 0]
       const reverse = preset === 'orbit-right' || preset === 'pan-right';
       return {
         mode: 'orbit',
-        angleStart: reverse ? 0.36 : -0.34,
-        angleEnd: reverse ? -0.32 : 0.34,
-        radiusStart: 14.8 * s,
-        radiusEnd: 13.4 * s,
-        heightStart: fy + 1.85,
-        heightEnd: fy + 2.25,
-        lookAtStart: [fx, fy + 0.3, fz - 0.4],
-        lookAtEnd: [fx, fy + 0.35, fz - 0.8],
+        angleStart: reverse ? 0.44 : -0.44,
+        angleEnd: reverse ? -0.42 : 0.42,
+        radiusStart: 13.8 * s,
+        radiusEnd: 11.6 * s,
+        heightStart: fy + 1.95,
+        heightEnd: fy + 2.45,
+        lookAtStart: [fx, fy + 0.4, fz - 0.3],
+        lookAtEnd: [fx, fy + 0.45, fz - 0.7],
         ease: CUBIC_EASE,
-        rollAmp: 0.012,
+        rollAmp: 0.014,
       };
     }
   }

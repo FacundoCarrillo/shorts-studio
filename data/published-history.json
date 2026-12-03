@@ -39,6 +39,28 @@
         }
       },
       "lastPublishedAt": "2026-12-02T21:31:48.981Z"
+    },
+    {
+      "storySlug": "s01-ep02-el-turno-nocturno",
+      "storyTitle": "El Turno Nocturno — Episodio 2: El Doble en el Pasillo",
+      "videoSha256": "9af268a77df3054d12baeeb35109211ddf4ad33a767f43482a46f79956bdd75c",
+      "youtubeTitle": "¡Su doble tiene la llave! Ep. 2 · A o B #Shorts",
+      "firstPublishedAt": "2026-12-03T19:34:15.733Z",
+      "platforms": {
+        "youtube": {
+          "status": "published",
+          "channel": "youtube_api_v3",
+          "videoId": "u5etyRGuMDg",
+          "url": "https://youtube.com/shorts/u5etyRGuMDg",
+          "autoComment": {
+            "status": "posted",
+            "commentId": "UgxfsTD6yvQ7JZMNimJ4AaABAg",
+            "text": "👇 Comentá A o B. Mañana a las 19:00 animo la opción más votada."
+          },
+          "publishedAt": "2026-12-03T19:34:15.731Z"
+        }
+      },
+      "lastPublishedAt": "2026-12-03T19:34:15.733Z"
     }
   ]
 }

@@ -37,6 +37,51 @@ function loadSabiasQueState() {
 const DRONE_PRESETS = ['pull-back', 'fly-through', 'orbit-dron', 'aerial-reveal', 'crash-zoom'];
 
 /**
+ * Enforces strict visual coherence between Bruno's narration text and 3D character/prop rendering:
+ * - Doppelganger / orange hoodie / same shirt -> variant: 'doppelganger' (never red-eyed shadow in street)
+ * - Flashlight / key / phone mentions -> synchronized handProp on actor
+ * - Empty night street -> removes stray shadow entity
+ */
+function enforceBrunoVisualCoherence(scenes = []) {
+  return scenes.map((scene) => {
+    const txt = String(scene.text || '').toLowerCase();
+    const actors = Array.isArray(scene.actors) ? scene.actors.map((a) => ({ ...a })) : [];
+
+    // Empty street check: never spawn red-eyed shadow entity if narration says street is empty
+    if (scene.env === 'street-night' && /\b(no pasaba|vac[ií]a|nadie|sin un solo auto)\b/.test(txt)) {
+      return { ...scene, actors: [] };
+    }
+
+    const mentionsDoppelganger = /\b(doble|id[eé]ntic|misma remera|buzo naranja|su propia cara)\b/.test(txt);
+    const mentionsFlashlight = /\b(linterna|alumbr[oó]|haz de luz)\b/.test(txt);
+    const mentionsKey = /\b(llave|llaves|cerradura)\b/.test(txt);
+    const mentionsPhone = /\b(tel[eé]fono|celular|atendi[oó]|llamada)\b/.test(txt);
+
+    const updatedActors = actors.map((actor, idx) => {
+      if (idx > 0) return actor;
+      const next = { ...actor };
+      if (mentionsDoppelganger) {
+        next.role = 'bruno';
+        next.variant = 'doppelganger';
+      }
+      if (!next.handProp) {
+        if (mentionsFlashlight || next.action === 'flashlight') {
+          next.handProp = 'flashlight';
+          next.action = 'flashlight';
+        } else if (mentionsKey && (next.variant === 'doppelganger' || /\b(mostr[oó]|levant[oó])\b/.test(txt))) {
+          next.handProp = 'key';
+        } else if (mentionsPhone || next.action === 'phone') {
+          next.handProp = 'phone';
+        }
+      }
+      return next;
+    });
+
+    return { ...scene, actors: updatedActors };
+  });
+}
+
+/**
  * Assigns a cinematic 3D drone cameraPreset to every micro-scene across all 3 channels
  * based on scene beat, environment, and action — strictly never repeating the same preset
  * on two consecutive scenes!
@@ -847,7 +892,7 @@ export function writeCurrentEpisode(argv = process.argv.slice(2)) {
   const effectiveChoice = cliChoice || state.winningChoice || state.previousChoice;
 
   const story = { channel: 'bruno', visualTheme: 'bruno-toon-3d', ...buildEpisodeStory(season, episode, effectiveChoice) };
-  story.scenes = assignDroneCameraPresets(story.scenes);
+  story.scenes = enforceBrunoVisualCoherence(assignDroneCameraPresets(story.scenes));
   const header = [
     `// Generado automáticamente por scripts/write-episode.mjs`,
     `// Serie: ${story.series} | ${story.seasonId} "${story.seasonTitle}" | Episodio ${story.episodeNumber}/6`,

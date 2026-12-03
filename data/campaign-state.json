@@ -1,34 +1,52 @@
 {
   "seriesTitle": "Bruno vs. Reglas de Supervivencia",
-  "currentDay": 1,
+  "currentDay": 2,
   "seasonId": "S01",
   "seasonIndex": 0,
   "seasonTitle": "El Turno Nocturno",
-  "episodeNumber": 1,
-  "previousChoice": null,
-  "winningChoice": null,
+  "episodeNumber": 2,
+  "previousChoice": "A",
+  "winningChoice": "A",
   "voteBreakdown": {
-    "videoId": "DIByuCNG1BA",
-    "votesA": 0,
+    "videoId": "HQBTuB6cyZA",
+    "votesA": 2,
     "votesB": 0,
-    "weightedA": 0,
+    "weightedA": 3.5,
     "weightedB": 0,
     "winningChoice": "A",
     "riskyFallback": "A",
-    "reason": "zero_comments_risky_tiebreak",
-    "checkedAt": "2026-12-02T21:30:04.725Z"
+    "reason": "audience_vote",
+    "checkedAt": "2026-12-03T19:34:09.424Z"
   },
-  "lastPublishedVideoId": "HQBTuB6cyZA",
+  "lastPublishedVideoId": "u5etyRGuMDg",
   "lastMetrics": {
-    "videoId": "DIByuCNG1BA",
-    "views": 877,
-    "likes": 17,
-    "comments": 1,
-    "fetchedAt": "2026-12-02T21:30:04.548Z"
+    "videoId": "HQBTuB6cyZA",
+    "views": 40,
+    "likes": 3,
+    "comments": 3,
+    "fetchedAt": "2026-12-03T19:34:09.284Z"
   },
   "seasonEpisodeVideos": [
-    "out/s01-ep01-el-turno-nocturno.mp4"
+    "out/s01-ep01-el-turno-nocturno.mp4",
+    "out/s01-ep02-el-turno-nocturno.mp4"
   ],
-  "history": [],
-  "updatedAt": "2026-12-02T21:31:48.983Z"
+  "history": [
+    {
+      "day": 1,
+      "seasonId": "S01",
+      "episodeNumber": 1,
+      "storySlug": "s01-ep01-el-turno-nocturno",
+      "videoId": "HQBTuB6cyZA",
+      "winningChoice": "A",
+      "metrics": {
+        "videoId": "HQBTuB6cyZA",
+        "views": 40,
+        "likes": 3,
+        "comments": 3,
+        "fetchedAt": "2026-12-03T19:34:09.284Z"
+      },
+      "recordedAt": "2026-12-03T19:34:09.425Z"
+    }
+  ],
+  "updatedAt": "2026-12-03T19:34:15.734Z"
 }

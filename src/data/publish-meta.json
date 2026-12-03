@@ -1,24 +1,31 @@
 {
-  "channel": "sabiasque",
-  "storySlug": "sq-01-mensaje-big-boy",
-  "storyTitle": "¿Sabías que si no respondés un mensaje?",
-  "seasonId": null,
-  "seasonSlug": null,
-  "seasonTitle": null,
-  "episodeNumber": 1,
+  "channel": "bruno",
+  "storySlug": "s01-ep02-el-turno-nocturno",
+  "storyTitle": "El Turno Nocturno — Episodio 2: El Doble en el Pasillo",
+  "seasonId": "S01",
+  "seasonSlug": "el-turno-nocturno",
+  "seasonTitle": "El Turno Nocturno",
+  "episodeNumber": 2,
   "isSeasonFinale": false,
-  "videoPath": "out/sabiasque/sq-01-mensaje-big-boy.mp4",
-  "durationSec": 18.27,
-  "youtubeTitle": "¿Sabías que si no respondés un mensaje? #Shorts",
-  "socialCaption": "¿Sabías que si te olvidás de responder un mensaje y te pasa por encima una locomotora Union Pacific Big Boy de 548 toneladas, 7.000 caballos de fuerza, 40 metros de largo y 16 ruedas motrices en Wyoming, lo más probable es que te mueras. Seguime para más datos. Comentá qué máquina gigante querés ver mañana.",
-  "autoComment": "👇 ¿Querés más datos científicos súper útiles? Comentá qué objeto gigante querés mañana.",
+  "videoPath": "out/s01-ep02-el-turno-nocturno.mp4",
+  "durationSec": 38.34,
+  "youtubeTitle": "¡Su doble tiene la llave! Ep. 2 · A o B #Shorts",
+  "socialCaption": "S01 Ep. 2 (ganó A). En el pasillo apareció alguien idéntico a Bruno con la llave del puesto. ¿A (salir con linterna) o B (trabar la puerta)? Comentá abajo.",
+  "autoComment": null,
   "hashtags": [
     "#Shorts",
-    "#SabiasQue",
-    "#Humor",
-    "#DatosCuriosos",
-    "#Animacion3D"
+    "#ReglasDeSupervivencia",
+    "#HistoriaInteractiva",
+    "#ElTurnoNocturno",
+    "#Animacion2D"
   ],
-  "choice": null,
-  "generatedAt": "2026-12-03T01:58:53.137Z"
+  "choice": {
+    "durationSec": 3.2,
+    "question": "¿QUÉ HACE BRUNO?",
+    "optionA": "Salir al pasillo con linterna",
+    "optionB": "Trabar la puerta con el escritorio",
+    "riskyOption": "A",
+    "cta": "COMENTÁ A O B · MAÑANA 19:00 ANIMAMOS LA GANADORA"
+  },
+  "generatedAt": "2026-12-03T19:25:14.072Z"
 }
