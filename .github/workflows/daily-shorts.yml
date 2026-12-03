@@ -89,7 +89,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN_QPS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_QPS }}
           YOUTUBE_PRIVACY_STATUS: ${{ secrets.YOUTUBE_PRIVACY_STATUS || 'public' }}
           PUBLISH_PLATFORMS: ${{ secrets.PUBLISH_PLATFORMS || 'youtube' }}
-          REMOTION_GL: swiftshader
+          REMOTION_GL: swangle
           REMOTION_CONCURRENCY: '2'
         run: |
           EXTRA=""

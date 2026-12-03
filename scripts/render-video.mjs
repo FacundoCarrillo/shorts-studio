@@ -19,8 +19,15 @@ const OUT_MP4 = path.join(OUT_DIR, `${slug}.mp4`);
 const isRoblox = timeline.visualTheme === 'roblox' || timeline.channel === 'qps';
 const glBackend =
   process.env.REMOTION_GL ||
-  (isRoblox ? (process.platform === 'linux' ? 'swiftshader' : 'angle') : undefined);
-const chromiumOptions = glBackend ? { gl: glBackend } : undefined;
+  (isRoblox ? (process.platform === 'linux' ? 'swangle' : 'angle') : undefined);
+const chromiumOptions = glBackend
+  ? {
+      gl: glBackend,
+      ...(process.platform === 'linux' && (glBackend === 'swangle' || glBackend === 'angle')
+        ? { flags: { 'enable-unsafe-swiftshader': true } }
+        : {}),
+    }
+  : undefined;
 const concurrency = Number(process.env.REMOTION_CONCURRENCY || 2);
 
 async function main() {

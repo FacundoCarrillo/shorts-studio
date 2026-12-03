@@ -18,8 +18,15 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const glBackend =
   process.env.REMOTION_GL ||
-  (isRoblox ? (process.platform === 'linux' ? 'swiftshader' : 'angle') : undefined);
-const chromiumOptions = glBackend ? { gl: glBackend } : undefined;
+  (isRoblox ? (process.platform === 'linux' ? 'swangle' : 'angle') : undefined);
+const chromiumOptions = glBackend
+  ? {
+      gl: glBackend,
+      ...(process.platform === 'linux' && (glBackend === 'swangle' || glBackend === 'angle')
+        ? { flags: { 'enable-unsafe-swiftshader': true } }
+        : {}),
+    }
+  : undefined;
 
 function midFrame(sceneId, ratio = 0.55, fallback = 30) {
   const s = (timeline.scenes || []).find((sc) => sc.id === sceneId);
