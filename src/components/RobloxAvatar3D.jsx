@@ -364,6 +364,17 @@ export const RobloxAvatar3D = ({
     rightLegX = -shake * 0.32;
     bodyY = Math.abs(shake) * 0.18;
     headTiltZ = shake * 0.14;
+  } else if (action === 'floating') {
+    // Zero-G space floating / spaghettification drift!
+    const drift = Math.sin(frame * 0.12 + phase);
+    bodyY = 0.85 + drift * 0.55;
+    bodyTiltX = Math.sin(frame * 0.09 + phase) * 0.35;
+    leftArmX = -1.1 + drift * 0.4;
+    rightArmX = -1.4 - drift * 0.4;
+    leftArmZ = 0.45;
+    rightArmZ = -0.45;
+    leftLegX = 0.35 + drift * 0.25;
+    rightLegX = -0.35 - drift * 0.25;
   } else if (action === 'pointing') {
     const bob = Math.sin(frame * 0.18 + phase);
     rightArmX = -1.45 + bob * 0.1;

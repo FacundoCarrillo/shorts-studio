@@ -446,6 +446,9 @@ const RobloxSceneBlock = ({ scene, prevProgress, worldRule, milestones }) => {
           mood={scene.mood || 'curious'}
           localFrame={localFrame}
           episodeNumber={timeline.episodeNumber || 1}
+          worldRule={scene.worldRule || worldRule}
+          metrics={(scene.hud && scene.hud.metrics) || []}
+          worldProp={scene.prop || 'blackhole'}
         />
 
         {actors.map((actor, idx) => (

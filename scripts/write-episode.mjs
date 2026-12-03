@@ -98,35 +98,50 @@ function buildSabiasQueStory(ep) {
   };
 }
 
+function selectQpsRobloxWorlds(ep) {
+  const txt = `${ep.slug || ''} ${ep.question || ''}`.toLowerCase();
+  const cat = String(ep.category || '').toLowerCase();
+  const isSpace =
+    cat === 'espacio' ||
+    /\b(espacio|agujero|sol|solar|luna|marte|venus|j[uú]piter|saturno|gravedad|asteroide|universo)\b/.test(txt);
+  const isOcean = /\b(oc[eé]ano|oc[eé]anos|mar|tsunami|hielo|polo|fosa|marianas|llueve|lluvia)\b/.test(txt);
+  const isNature =
+    cat === 'naturaleza' ||
+    /\b(insecto|insectos|abeja|[aá]rbol|bosque|ox[ií]geno|dinosaurio|animal|planta|selva)\b/.test(txt);
+  const isDisaster =
+    /\b(tierra\s+(deja|gira)|frena|terremoto|volc[aá]n|viento|tormenta|bomba|saltan|explosi[oó]n)\b/.test(txt);
+
+  let spaceProp = 'blackhole';
+  if (/\b(sol|solar|estrella|calor)\b/.test(txt)) spaceProp = 'sun';
+  else if (/\b(j[uú]piter|saturno|marte|venus|luna)\b/.test(txt)) spaceProp = 'planet';
+
+  let worlds;
+  if (isSpace) {
+    worlds = ['roblox-space', 'roblox-lab', 'roblox-space', 'roblox-disaster'];
+  } else if (isOcean && !isDisaster) {
+    worlds = ['roblox-ocean', 'roblox-nature', 'roblox-ocean', 'roblox-disaster'];
+  } else if (isDisaster) {
+    worlds = ['roblox-city', 'roblox-disaster', 'roblox-ocean', 'roblox-disaster'];
+  } else if (isNature) {
+    worlds = ['roblox-nature', 'roblox-city', 'roblox-nature', 'roblox-disaster'];
+  } else {
+    // Rotate indoor/outdoor worlds per episode ID so consecutive episodes never match!
+    const presets = [
+      ['roblox-house', 'roblox-school', 'roblox-city', 'roblox-lab'],
+      ['roblox-lab', 'roblox-city', 'roblox-disaster', 'roblox-house'],
+      ['roblox-school', 'roblox-nature', 'roblox-lab', 'roblox-city'],
+      ['roblox-city', 'roblox-house', 'roblox-lab', 'roblox-disaster'],
+    ];
+    worlds = presets[Math.max(0, (ep.id || 1) - 1) % presets.length];
+  }
+  return { worlds, spaceProp, isSpace, isOcean, isNature, isDisaster };
+}
+
 function buildQpsStory(ep) {
   const [p0, p1, p2, p3] = ep.phases;
-
-  // Map QPS phases strictly to our 4 blocky 3D Roblox worlds (guaranteed 4 distinct worlds!)
-  const ENV_MAP = {
-    bedroom: 'roblox-house',
-    'apartment-hallway': 'roblox-house',
-    office: 'roblox-school',
-    'police-station': 'roblox-school',
-    supermarket: 'roblox-school',
-    'street-night': 'roblox-city',
-    'subway-station': 'roblox-city',
-    'gas-station': 'roblox-city',
-    house_front_street: 'roblox-city',
-    'car-interior': 'roblox-lab',
-  };
-  const fallbackWorlds = ['roblox-house', 'roblox-school', 'roblox-city', 'roblox-lab'];
-  const used = new Set();
-  const phaseWorlds = [p0, p1, p2, p3].map((p, idx) => {
-    const mapped = ENV_MAP[p.env] || fallbackWorlds[idx];
-    if (!used.has(mapped)) {
-      used.add(mapped);
-      return mapped;
-    }
-    const alt = fallbackWorlds.find((w) => !used.has(w)) || fallbackWorlds[idx];
-    used.add(alt);
-    return alt;
-  });
-  const [w0, w1, w2, w3] = phaseWorlds;
+  const { worlds, spaceProp, isSpace, isOcean, isNature, isDisaster } = selectQpsRobloxWorlds(ep);
+  const [w0, w1, w2, w3] = worlds;
+  const epIdx = Math.max(0, (ep.id || 1) - 1);
 
   const hero = (emotion, action, pos = [0, 0, 0], rotationY = 0) => ({
     role: 'roblox_hero',
@@ -142,7 +157,7 @@ function buildQpsStory(ep) {
     turnToCamera: true,
   });
 
-  const scientist = (emotion, action, pos = [1.85, 0, -0.4], rotationY = -0.35) => ({
+  const scientist = (emotion, action, pos = [1.4, 0, -0.25], rotationY = -0.3) => ({
     role: 'roblox_scientist',
     position: pos,
     rotationY,
@@ -153,11 +168,11 @@ function buildQpsStory(ep) {
     torsoColor: '#E2E8F0',
     armColor: '#F8FAFC',
     legColor: '#1E293B',
-    accessory: 'labcoat',
+    accessory: isSpace ? 'visor' : 'labcoat',
     turnToCamera: false,
   });
 
-  const classmate = (emotion, action, pos = [1.75, 0, -0.3], rotationY = -0.3) => ({
+  const classmate = (emotion, action, pos = [1.4, 0, -0.2], rotationY = -0.3) => ({
     role: 'roblox_npc',
     position: pos,
     rotationY,
@@ -165,17 +180,17 @@ function buildQpsStory(ep) {
     emotion,
     action,
     headColor: '#FACC15',
-    torsoColor: '#F97316',
+    torsoColor: ['#F97316', '#06B6D4', '#A855F7', '#EC4899'][epIdx % 4],
     legColor: '#0F172A',
-    accessory: 'hair',
+    accessory: ['hair', 'headphones', 'visor', 'cap'][(epIdx + 1) % 4],
     turnToCamera: false,
   });
 
-  const monster = (emotion = 'monster', action = 'pointing', pos = [1.75, 0, -1.1], rotationY = -0.25) => ({
+  const monster = (emotion = 'monster', action = 'pointing', pos = [1.35, 0, -0.8], rotationY = -0.28) => ({
     role: 'roblox_monster',
     position: pos,
     rotationY,
-    scale: 1.14,
+    scale: 1.12,
     emotion,
     action,
     headColor: '#1E1B4B',
@@ -194,122 +209,159 @@ function buildQpsStory(ep) {
   });
 
   const shortRule = ep.youtubeTitle.replace(/\s*#Shorts\b/gi, '').trim().toUpperCase();
-  const topMetric = (phase) => {
+  const metricCallout = (phase, fallback = '¡AL LÍMITE!') => {
     const m = phase.metrics && phase.metrics[0];
-    return m ? `¡${m.label}: ${m.value}!` : '¡SISTEMA AL LÍMITE!';
+    return m ? `¡${m.label}: ${m.value}!` : fallback;
+  };
+  const metricSecond = (phase, fallback = '¡PELIGRO!') => {
+    const m = (phase.metrics && phase.metrics[1]) || (phase.metrics && phase.metrics[0]);
+    return m ? `${m.label}: ${m.value}` : fallback;
   };
 
-  // 11 pure high-retention scientific scenes (~110-124 words -> 38-43s at ElevenLabs speed 1.14, zero filler!)
+  // Topic-specific dynamic chat bubbles (zero hardcoded Ep.1 text!)
+  const introReaction = isSpace
+    ? '¡Estamos en el espacio!'
+    : isDisaster
+      ? '¡Sentís ese temblor?!'
+      : isOcean
+        ? '¡Mirá el nivel del agua!'
+        : isNature
+          ? '¿Dónde está todo?!'
+          : '¿En serio pasa eso?!';
+  const midReaction = isSpace
+    ? '¡Sin gravedad ni escape!'
+    : isDisaster
+      ? '¡TODO SALE VOLANDO!'
+      : isOcean
+        ? '¡VIENE UNA OLA GIGANTE!'
+        : isNature
+          ? '¡Colapsa el planeta!'
+          : '¡Esto empeora rápido!';
+  const climaxReaction = isSpace
+    ? '¡EL TIEMPO SE DETIENE!'
+    : isDisaster
+      ? '¡IMPACTO GLOBAL!'
+      : isOcean
+        ? '¡NIVEL CRÍTICO!'
+        : isNature
+          ? '¡SIN VUELTA ATRÁS!'
+          : '¡SISTEMA EN ROJO!';
+
+  const spaceAction = (env, fallback) => (env === 'roblox-space' ? 'floating' : fallback);
+  const camAltA = epIdx % 2 === 0 ? 'pan-right' : 'pan-left';
+  const camAltB = epIdx % 2 === 0 ? 'low-angle' : 'wide';
+  const camAltC = epIdx % 2 === 0 ? 'orbit-left' : 'orbit-right';
+
+  // 11 pure high-retention scientific scenes (~110-124 words -> 38-43s, zero filler!)
   const scenes = [
     // 0:00 EXACT QUESTION HOOK
     {
       id: 's01', beat: 'gancho', mood: 'curious', sfx: 'tick',
-      camera: 'closeup', env: w0,
+      camera: 'closeup', env: w0, prop: spaceProp,
       text: ep.question,
-      actors: [hero('shocked', 'jumping', [0, 0, 0], 0)],
-      chatBubble: { speaker: 'Blox_01', text: '¿En serio pasa eso?!', align: 'center', topPx: 350 },
+      actors: [hero('shocked', spaceAction(w0, 'jumping'), [0, 0, 0], 0)],
+      chatBubble: { speaker: 'Blox_01', text: introReaction, align: 'center', topPx: 350 },
       hud: makeHud(p0, 8),
     },
-    // FASE 1 (WORLD 0: House)
+    // FASE 1
     {
       id: 's02', beat: 'fase1', mood: 'curious', sfx: 'whoosh',
-      camera: 'wide', env: w0,
+      camera: camAltB, env: w0, prop: spaceProp,
       text: p0.lines[0],
       actors: [
-        hero('normal', 'walking', [-1.25, 0, 0.3], 0.22),
-        scientist('normal', 'pointing', [1.35, 0, -0.2], -0.28),
+        hero('normal', spaceAction(w0, 'walking'), [-1.2, 0, 0.3], 0.22),
+        scientist('normal', spaceAction(w0, 'pointing'), [1.35, 0, -0.2], -0.28),
       ],
-      chatBubble: { speaker: 'Dr. Blox', text: '¡Arranca la simulación!', align: 'right', topPx: 355 },
+      chatBubble: { speaker: isSpace ? 'Astro_Blox' : 'Dr. Blox', text: metricCallout(p0), align: 'right', topPx: 355 },
       hud: makeHud(p0, 18),
     },
     {
       id: 's03', beat: 'fase1', mood: 'curious', sfx: 'tick',
-      camera: 'pan-right', env: w0,
+      camera: camAltA, env: w0, prop: spaceProp,
       text: p0.lines[1],
-      actors: [hero('normal', 'jumping', [0, 0, 0.2], 0)],
-      chatBubble: { speaker: 'Blox_01', text: '¡Me siento imparable!', align: 'center', topPx: 350 },
+      actors: [hero('normal', spaceAction(w0, 'running'), [0, 0, 0.2], 0)],
+      chatBubble: { speaker: 'Blox_01', text: metricSecond(p0), align: 'center', topPx: 350 },
       hud: makeHud(p0, 28),
     },
-    // FASE 2 (WORLD 1: School)
+    // FASE 2
     {
       id: 's04', beat: 'fase2', mood: 'tension', sfx: 'heartbeat',
-      camera: 'wide', env: w1,
+      camera: 'wide', env: w1, prop: spaceProp,
       text: p1.lines[0],
       actors: [
-        hero('scared', 'walking', [-1.25, 0, 0.3], 0.2),
-        classmate('shocked', 'pointing', [1.35, 0, -0.15], -0.3),
+        hero('scared', spaceAction(w1, 'running'), [-1.2, 0, 0.3], 0.2),
+        classmate('shocked', spaceAction(w1, 'pointing'), [1.35, 0, -0.15], -0.3),
       ],
-      chatBubble: { speaker: 'Compañero', text: '¡Che, estás temblando!', align: 'right', topPx: 355 },
+      chatBubble: { speaker: 'Jugador_02', text: midReaction, align: 'right', topPx: 355, danger: true },
       hud: makeHud(p1, 42),
     },
     {
       id: 's05', beat: 'fase2', mood: 'tension', sfx: 'alarm',
-      camera: 'closeup', env: w1,
+      camera: 'closeup', env: w1, prop: spaceProp,
       text: p1.lines[1],
-      actors: [hero('shocked', 'panicking', [0, 0, 0.2], 0)],
-      chatBubble: { speaker: 'Blox_01', text: topMetric(p1), align: 'center', topPx: 350, danger: true },
+      actors: [hero('shocked', spaceAction(w1, 'panicking'), [0, 0, 0.2], 0)],
+      chatBubble: { speaker: 'Blox_01', text: metricCallout(p1), align: 'center', topPx: 350, danger: true },
       hud: makeHud(p1, 55),
     },
-    // FASE 3 (WORLD 2: City)
+    // FASE 3
     {
       id: 's06', beat: 'fase3', mood: 'tension', sfx: 'heartbeat',
-      camera: 'wide', env: w2,
+      camera: camAltC, env: w2, prop: spaceProp,
       text: p2.lines[0],
-      actors: [
-        hero('scared', 'running', [-1.25, 0, 0.5], 0.3),
-        monster('evil', 'walking', [1.35, 0, -0.7], -0.22),
-      ],
-      chatBubble: { speaker: 'Blox_01', text: '¿¡QUÉ ES ESO?!', align: 'left', topPx: 355, danger: true },
+      actors: isSpace || isOcean
+        ? [hero('scared', spaceAction(w2, 'panicking'), [0, 0, 0.4], 0)]
+        : [
+            hero('scared', 'running', [-1.2, 0, 0.5], 0.3),
+            monster('evil', 'walking', [1.35, 0, -0.7], -0.22),
+          ],
+      chatBubble: { speaker: 'Blox_01', text: metricCallout(p2), align: 'left', topPx: 355, danger: true },
       hud: makeHud(p2, 70),
     },
     {
       id: 's07', beat: 'fase3', mood: 'twist', sfx: 'alarm',
-      camera: 'camera-shake', env: w2,
+      camera: 'camera-shake', env: w2, prop: spaceProp,
       text: p2.lines[1],
       actors: [
-        hero('shocked', 'panicking', [-1.1, 0, 0.5], 0.15),
-        monster('monster', 'pointing', [1.25, 0, -0.5], -0.28),
+        hero('shocked', spaceAction(w2, 'panicking'), [-1.05, 0, 0.5], 0.15),
+        scientist('shocked', spaceAction(w2, 'panicking'), [1.3, 0, -0.4], -0.28),
       ],
-      chatBubble: { speaker: 'SISTEMA', text: topMetric(p2), align: 'center', topPx: 350, danger: true },
+      chatBubble: { speaker: 'ALERTA', text: metricSecond(p2), align: 'center', topPx: 350, danger: true },
       hud: makeHud(p2, 82),
     },
-    // FASE 4 (WORLD 3: Lab — CLÍMAX + DATO PERTURBADOR + LOOP)
+    // FASE 4 (CLÍMAX + DATO PERTURBADOR + LOOP)
     {
       id: 's08', beat: 'fase4', mood: 'twist', sfx: 'boom',
-      camera: 'wide', env: w3,
+      camera: 'low-angle', env: w3, prop: spaceProp,
       text: p3.lines[0],
       actors: [
-        hero('scared', 'panicking', [-1.2, 0, 0.4], 0.2),
-        scientist('shocked', 'panicking', [1.35, 0, -0.2], -0.3),
+        hero('scared', spaceAction(w3, 'panicking'), [-1.15, 0, 0.4], 0.2),
+        classmate('shocked', spaceAction(w3, 'panicking'), [1.35, 0, -0.2], -0.3),
       ],
-      chatBubble: { speaker: 'Dr. Blox', text: '¡BOTÓN DE EMERGENCIA!', align: 'right', topPx: 355, danger: true },
+      chatBubble: { speaker: 'SISTEMA', text: climaxReaction, align: 'right', topPx: 355, danger: true },
       hud: makeHud(p3, 94),
     },
     {
       id: 's09', beat: 'fase4', mood: 'twist', sfx: 'alarm',
-      camera: 'camera-shake', env: w3,
+      camera: 'camera-shake', env: w3, prop: spaceProp,
       text: p3.lines[1],
-      actors: [
-        hero('shocked', 'panicking', [-0.95, 0, 0.3], 0.12),
-        monster('monster', 'pointing', [1.3, 0, -0.9], -0.35),
-      ],
-      chatBubble: { speaker: 'ALERTA ROJA', text: topMetric(p3), align: 'center', topPx: 350, danger: true },
+      actors: [hero('shocked', spaceAction(w3, 'panicking'), [0, 0, 0.2], 0)],
+      chatBubble: { speaker: 'ALERTA ROJA', text: metricCallout(p3), align: 'center', topPx: 350, danger: true },
       hud: makeHud(p3, 100),
     },
     {
       id: 's10', beat: 'cierre', mood: 'twist', sfx: 'gasp',
-      camera: 'dramatic-zoom', env: w3,
+      camera: 'dramatic-zoom', env: w3, prop: spaceProp,
       text: `${ep.ctaQuestion} Comentá abajo.`,
-      actors: [hero('shocked', 'pointing', [0, 0, 0.2], 0)],
+      actors: [hero('shocked', spaceAction(w3, 'pointing'), [0, 0, 0.2], 0)],
       chatBubble: { speaker: 'Blox_01', text: ep.ctaQuestion, align: 'center', topPx: 345 },
       hud: makeHud(p3, 100),
     },
     {
       id: 's11', beat: 'cierre', mood: 'twist', sfx: 'tick',
-      camera: 'wide', env: w0,
+      camera: 'wide', env: w0, prop: spaceProp,
       text: 'Porque ahora ya sabés exactamente...',
-      actors: [hero('scared', 'idle', [0, 0, 0], 0)],
-      chatBubble: { speaker: 'Blox_01', text: 'Volver a empezar...', align: 'center', topPx: 355 },
+      actors: [hero('scared', spaceAction(w0, 'idle'), [0, 0, 0], 0)],
+      chatBubble: { speaker: 'Blox_01', text: ep.milestones?.[0] || 'Inicio...', align: 'center', topPx: 355 },
       hud: makeHud(p3, 100),
     },
   ];

@@ -2,14 +2,15 @@ name: Daily Shorts Auto-Publisher (RobloxDiario + SabiasQue + BrunoClips)
 
 on:
   schedule:
-    # 13:00 hs Argentina (UTC-3) -> RobloxDiario (channel=qps)
-    - cron: '0 16 * * *'
-    # 16:00 hs Argentina (UTC-3) -> SabiasQue (channel=sabiasque)
-    - cron: '0 19 * * *'
-    # 18:30 hs Argentina (UTC-3) -> BrunoClips (channel=bruno)
-    - cron: '30 21 * * *'
-    # Domingos 10:00 hs Argentina (13:00 UTC) -> Auto-optimización semanal por métricas reales
-    - cron: '0 13 * * 0'
+    # Off-minute crons avoid GitHub Actions :00 top-of-hour queue congestion
+    # 13:13 hs Argentina (16:13 UTC) -> RobloxDiario (channel=qps)
+    - cron: '13 16 * * *'
+    # 16:17 hs Argentina (19:17 UTC) -> SabiasQue (channel=sabiasque)
+    - cron: '17 19 * * *'
+    # 18:37 hs Argentina (21:37 UTC) -> BrunoClips (channel=bruno)
+    - cron: '37 21 * * *'
+    # Domingos 10:11 hs Argentina (13:11 UTC) -> Auto-optimización semanal por métricas reales
+    - cron: '11 13 * * 0'
   workflow_dispatch:
     inputs:
       channel:
@@ -41,7 +42,7 @@ concurrency:
 jobs:
   produce-and-publish:
     if: >-
-      (github.event_name == 'schedule' && github.event.schedule != '0 13 * * 0') ||
+      (github.event_name == 'schedule' && github.event.schedule != '11 13 * * 0') ||
       (github.event_name == 'workflow_dispatch' && inputs.channel != 'optimize')
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -55,9 +56,9 @@ jobs:
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "0 16 * * *" ]; then
+            if [ "${{ github.event.schedule }}" = "13 16 * * *" ]; then
               echo "channel=qps" >> "$GITHUB_OUTPUT"
-            elif [ "${{ github.event.schedule }}" = "0 19 * * *" ]; then
+            elif [ "${{ github.event.schedule }}" = "17 19 * * *" ]; then
               echo "channel=sabiasque" >> "$GITHUB_OUTPUT"
             else
               echo "channel=bruno" >> "$GITHUB_OUTPUT"
@@ -134,7 +135,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/campaign-state.json data/published-history.json data/qps-state.json data/published-history-qps.json data/sabiasque-state.json data/published-history-sabiasque.json || true
+          for f in data/campaign-state.json data/published-history.json data/qps-state.json data/published-history-qps.json data/sabiasque-state.json data/published-history-sabiasque.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(auto): update ${{ steps.cfg.outputs.channel }} state after publish [skip ci]"
             git pull --rebase origin main
@@ -145,7 +150,7 @@ jobs:
 
   optimize-weekly:
     if: >-
-      (github.event_name == 'schedule' && github.event.schedule == '0 13 * * 0') ||
+      (github.event_name == 'schedule' && github.event.schedule == '11 13 * * 0') ||
       (github.event_name == 'workflow_dispatch' && inputs.channel == 'optimize')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -203,7 +208,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/analytics-report.json data/season-roadmap.json data/qps-roadmap.json data/sabiasque-roadmap.json || true
+          for f in data/analytics-report.json data/season-roadmap.json data/qps-roadmap.json data/sabiasque-roadmap.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(optimize): weekly metrics analytics & upcoming script optimization [skip ci]"
             git pull --rebase origin main
