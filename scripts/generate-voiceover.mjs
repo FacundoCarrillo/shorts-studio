@@ -1,18 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import 'dotenv/config';
 import { EdgeTTS } from 'node-edge-tts';
 import { STORY } from '../src/story/current-story.mjs';
+import { validateStory } from './validate-story.mjs';
+import { loadCampaignState, parseChoiceArg, applyChoiceToCampaign } from './campaign-manager.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const AUDIO_DIR = path.join(ROOT, 'public', 'audio');
 const TEMP_DIR = path.join(ROOT, 'temp_tts');
 const DATA_DIR = path.join(ROOT, 'src', 'data');
-const FFMPEG = path.join(ROOT, 'node_modules', '@remotion', 'compositor-win32-x64-msvc', 'ffmpeg.exe');
+const REMOTION_FFMPEG = path.join(ROOT, 'node_modules', '@remotion', 'compositor-win32-x64-msvc', 'ffmpeg.exe');
+const FFMPEG = fs.existsSync(REMOTION_FFMPEG) ? REMOTION_FFMPEG : 'ffmpeg';
 
 const SAMPLE_RATE = 44100;
 const BYTES_PER_FRAME = 4; // 16-bit stereo
 const FPS = 30;
+const DEFAULT_ELEVENLABS_VOICE_ID = 'pNInz6obpgDQGcFmaJgB'; // Adam (fallback if voice ID omitted)
 
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
 fs.mkdirSync(TEMP_DIR, { recursive: true });
@@ -22,7 +27,7 @@ function normalizeToken(w) {
   return w.toLowerCase().replace(/[¡!¿?.,;:"]/g, '').trim();
 }
 
-// Re-attach clean Spanish punctuation onto EdgeTTS tokens without glued spaces
+// Re-attach clean Spanish punctuation onto TTS tokens without glued spaces
 function attachPunctuation(originalText, subTokens) {
   const rawTokens = originalText.trim().split(/\s+/).filter(Boolean);
   if (rawTokens.length === subTokens.length) {
@@ -44,6 +49,98 @@ function attachPunctuation(originalText, subTokens) {
     }
     return { ...t, word: String(t.part).trim() };
   });
+}
+
+// Convert ElevenLabs character-level alignment into word-level { part, start, end } (ms)
+function alignmentToWordSubs(alignment) {
+  if (!alignment || !Array.isArray(alignment.characters)) return [];
+  const chars = alignment.characters;
+  const starts = alignment.character_start_times_seconds || [];
+  const ends = alignment.character_end_times_seconds || [];
+
+  const words = [];
+  let buf = '';
+  let wStart = null;
+  let wEnd = null;
+
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (/\s/.test(ch)) {
+      if (buf.trim()) {
+        words.push({
+          part: buf.trim(),
+          start: Math.round((wStart ?? 0) * 1000),
+          end: Math.round((wEnd ?? wStart ?? 0) * 1000),
+        });
+      }
+      buf = '';
+      wStart = null;
+      wEnd = null;
+    } else {
+      if (wStart === null) wStart = Number(starts[i] ?? 0);
+      wEnd = Number(ends[i] ?? wStart);
+      buf += ch;
+    }
+  }
+  if (buf.trim()) {
+    words.push({
+      part: buf.trim(),
+      start: Math.round((wStart ?? 0) * 1000),
+      end: Math.round((wEnd ?? wStart ?? 0) * 1000),
+    });
+  }
+  return words;
+}
+
+async function synthesizeElevenLabs(text, voiceId, apiKey, mp3Path, subPath, speed = 1.02) {
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'xi-api-key': apiKey,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      text,
+      model_id: 'eleven_multilingual_v2',
+      voice_settings: {
+        stability: 0.44,
+        similarity_boost: 0.80,
+        style: 0.36,
+        use_speaker_boost: true,
+        speed,
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`ElevenLabs HTTP ${res.status}: ${errText.slice(0, 220)}`);
+  }
+
+  const data = await res.json();
+  if (!data.audio_base64) {
+    throw new Error('ElevenLabs response missing audio_base64');
+  }
+
+  fs.writeFileSync(mp3Path, Buffer.from(data.audio_base64, 'base64'));
+  const wordSubs = alignmentToWordSubs(data.alignment || data.normalized_alignment);
+  fs.writeFileSync(subPath, JSON.stringify(wordSubs, null, 2));
+}
+
+async function synthesizeEdgeTts(text, storyVoice, mp3Path) {
+  const name = (storyVoice && storyVoice.name) || 'es-AR-TomasNeural';
+  const tts = new EdgeTTS({
+    voice: name,
+    lang: name.split('-').slice(0, 2).join('-') || 'es-AR',
+    outputFormat: 'audio-24khz-96kbitrate-mono-mp3',
+    saveSubtitles: true,
+    rate: (storyVoice && storyVoice.rate) || '+10%',
+    pitch: (storyVoice && storyVoice.pitch) || '-2Hz',
+    timeout: 25000,
+  });
+  await tts.ttsPromise(text, mp3Path);
 }
 
 function readWavDataChunk(buf) {
@@ -80,16 +177,16 @@ function writeMasterWav(filePath, pcmBuffers) {
 }
 
 /**
- * Sample-accurate silence trimmer & internal >80ms pause compactor.
- * - Strips leading/trailing silence using 10ms RMS windows.
- * - Compresses any internal silent gap > 80ms down to 45ms.
- * - Returns compacted stereo PCM buffer + exact time remapper oldMs -> newMs.
+ * Sample-accurate silence trimmer & internal >60ms pause compactor.
+ * - Strips leading/trailing silence using 10ms RMS windows (keeps <= 10ms pre + 20ms post).
+ * - Compresses any internal silent gap > 60ms down to 30ms.
+ * - Keeps inter-phrase silence <= 50ms (< 60ms) for fast viral retention.
  */
 function compactSilencePcm(pcmBuffer, wordSubs) {
   const totalSamples = Math.floor(pcmBuffer.length / BYTES_PER_FRAME);
-  const winSamples = Math.floor(0.01 * SAMPLE_RATE); // 10ms window = 441 samples
+  const winSamples = Math.floor(0.01 * SAMPLE_RATE); // 10ms = 441 samples
   const numWins = Math.ceil(totalSamples / winSamples);
-  const RMS_THRESHOLD = 0.011; // ~ -39 dBFS
+  const RMS_THRESHOLD = 0.012;
 
   const activeWin = new Uint8Array(numWins);
   for (let w = 0; w < numWins; w++) {
@@ -110,17 +207,15 @@ function compactSilencePcm(pcmBuffer, wordSubs) {
   let lastActive = numWins - 1;
   while (lastActive > firstActive && !activeWin[lastActive]) lastActive--;
 
-  // Fallback to word boundaries if whole buffer was ultra-quiet
   if (firstActive >= lastActive && wordSubs.length > 0) {
-    firstActive = Math.max(0, Math.floor(wordSubs[0].start / 10) - 2);
-    lastActive = Math.min(numWins - 1, Math.ceil(wordSubs[wordSubs.length - 1].end / 10) + 2);
+    firstActive = Math.max(0, Math.floor(wordSubs[0].start / 10) - 1);
+    lastActive = Math.min(numWins - 1, Math.ceil(wordSubs[wordSubs.length - 1].end / 10) + 1);
   }
 
-  // Keep 20ms soft pre-roll and 30ms soft post-roll (inter-scene gap <= 50ms, strictly < 80ms!)
-  const startWin = Math.max(0, firstActive - 2);
-  const endWin = Math.min(numWins - 1, lastActive + 3);
+  const startWin = Math.max(0, firstActive - 1);
+  const endWin = Math.min(numWins - 1, lastActive + 2);
 
-  // Build kept window mask: compress internal silent runs > 8 windows (80ms) down to 4 windows (40ms)
+  // Compress internal silent gaps > 60ms (6 windows) down to 30ms (3 windows)
   const keepWin = new Uint8Array(numWins);
   let idx = startWin;
   while (idx <= endWin) {
@@ -130,12 +225,9 @@ function compactSilencePcm(pcmBuffer, wordSubs) {
     } else {
       let runEnd = idx;
       while (runEnd <= endWin && !activeWin[runEnd]) runEnd++;
-      const runLen = runEnd - idx; // each window = 10ms
-      if (runLen > 8) {
-        // Silence > 80ms! Keep first 20ms + last 20ms (40ms total) and remove the dead middle
+      if (runEnd - idx > 6) {
         keepWin[idx] = 1;
         keepWin[idx + 1] = 1;
-        keepWin[runEnd - 2] = 1;
         keepWin[runEnd - 1] = 1;
       } else {
         for (let k = idx; k < runEnd; k++) keepWin[k] = 1;
@@ -144,7 +236,6 @@ function compactSilencePcm(pcmBuffer, wordSubs) {
     }
   }
 
-  // Build cumulative sample map per window + compacted PCM
   const winNewSampleStart = new Int32Array(numWins + 1);
   const keptSlices = [];
   let accSamples = 0;
@@ -154,8 +245,7 @@ function compactSilencePcm(pcmBuffer, wordSubs) {
     if (keepWin[w]) {
       const s0 = w * winSamples;
       const s1 = Math.min(totalSamples, s0 + winSamples);
-      const slice = Buffer.from(pcmBuffer.subarray(s0 * BYTES_PER_FRAME, s1 * BYTES_PER_FRAME));
-      keptSlices.push(slice);
+      keptSlices.push(Buffer.from(pcmBuffer.subarray(s0 * BYTES_PER_FRAME, s1 * BYTES_PER_FRAME)));
       accSamples += (s1 - s0);
     }
   }
@@ -163,8 +253,7 @@ function compactSilencePcm(pcmBuffer, wordSubs) {
 
   const outPcm = Buffer.concat(keptSlices);
 
-  // Apply 10ms anti-click fade-in and fade-out at clip boundaries
-  const fadeSamples = Math.min(Math.floor(0.01 * SAMPLE_RATE), Math.floor(accSamples / 4));
+  const fadeSamples = Math.min(Math.floor(0.008 * SAMPLE_RATE), Math.floor(accSamples / 4));
   for (let i = 0; i < fadeSamples; i++) {
     const gIn = i / fadeSamples;
     const pIn = i * BYTES_PER_FRAME;
@@ -185,63 +274,188 @@ function compactSilencePcm(pcmBuffer, wordSubs) {
     return mappedSamples / SAMPLE_RATE;
   }
 
+  return { pcm: outPcm, samples: accSamples, mapMsToNewSec };
+}
+
+function normalizeSfxList(sfx) {
+  if (!sfx) return [];
+  if (Array.isArray(sfx)) return sfx.filter(Boolean);
+  return [sfx];
+}
+
+function defaultMoodForBeat(beat) {
+  if (beat === 'gancho' || beat === 'intro') return 'curious';
+  if (beat === 'giro' || beat === 'decision' || beat === 'climax') return 'twist';
+  return 'tension';
+}
+
+function buildPublishMeta(story, totalDurationSec) {
+  const DEFAULT_TAGS = ['#Shorts', '#ReglasDeSupervivencia', '#HistoriaInteractiva', '#Suspenso', '#Animacion2D'];
+  const pub = story.publish || {};
+
+  let youtubeTitle = String(pub.youtubeTitle || '').trim();
+  if (!youtubeTitle) {
+    youtubeTitle = `¿Qué hace Bruno? A o B · ${story.title} #Shorts`;
+  }
+  if (!/#Shorts\b/i.test(youtubeTitle)) {
+    youtubeTitle = `${youtubeTitle} #Shorts`;
+  }
+  if (youtubeTitle.length > 60) {
+    const suffix = ' #Shorts';
+    const stripped = youtubeTitle.replace(/\s*#Shorts\b/gi, '').trim();
+    youtubeTitle = `${stripped.slice(0, 60 - suffix.length - 1).trim()}…${suffix}`;
+  }
+
+  const socialCaption = String(
+    pub.socialCaption ||
+    `${story.title}. Comentá A o B para decidir cómo sigue la historia mañana.`
+  ).trim();
+
+  const rawTags = Array.isArray(pub.hashtags) && pub.hashtags.length > 0 ? pub.hashtags : DEFAULT_TAGS;
+  const normalizedTags = [];
+  for (const tag of [...rawTags, ...DEFAULT_TAGS]) {
+    const clean = `#${String(tag).trim().replace(/^#+/, '').replace(/\s+/g, '')}`;
+    if (clean.length > 1 && !normalizedTags.some((t) => t.toLowerCase() === clean.toLowerCase())) {
+      normalizedTags.push(clean);
+    }
+    if (normalizedTags.length === 5) break;
+  }
+
+  const channel = story.channel || (story.simulation ? 'qps' : 'bruno');
+  const videoPath = channel === 'qps' ? `out/qps/${story.slug}.mp4` : `out/${story.slug}.mp4`;
+
   return {
-    pcm: outPcm,
-    samples: accSamples,
-    mapMsToNewSec,
+    channel,
+    storySlug: story.slug,
+    storyTitle: story.title,
+    seasonId: story.seasonId || null,
+    seasonSlug: story.seasonSlug || null,
+    seasonTitle: story.seasonTitle || null,
+    episodeNumber: story.episodeNumber || null,
+    isSeasonFinale: Boolean(story.isSeasonFinale),
+    videoPath,
+    durationSec: totalDurationSec,
+    youtubeTitle,
+    socialCaption,
+    autoComment: pub.autoComment || null,
+    hashtags: normalizedTags,
+    choice: story.choice || null,
+    generatedAt: new Date().toISOString(),
   };
 }
 
 async function main() {
-  const tts = new EdgeTTS({
-    voice: 'es-AR-TomasNeural',
-    lang: 'es-AR',
-    outputFormat: 'audio-24khz-96kbitrate-mono-mp3',
-    saveSubtitles: true,
-    rate: '+18%',
-    pitch: '-2Hz',
-    timeout: 25000,
-  });
+  const channelFlag = process.argv.find((a) => a.startsWith('--channel='));
+  const channel = channelFlag
+    ? channelFlag.slice('--channel='.length).trim().toLowerCase()
+    : (STORY.channel || (STORY.simulation ? 'qps' : 'bruno'));
+  const isQps = channel === 'qps';
+  const elevenSpeed = isQps ? 1.14 : 1.02;
+
+  const cliChoice = parseChoiceArg();
+  const campaign = !isQps && cliChoice ? applyChoiceToCampaign(cliChoice, STORY) : loadCampaignState();
+  if (isQps) {
+    console.log(`Channel: ¿Qué Pasaría Si...? (qps) | Ep.${STORY.episodeNumber || 1} | ElevenLabs speed: ${elevenSpeed}`);
+  } else {
+    console.log(`Campaign: ${campaign.seriesTitle} | ${campaign.seasonId} "${campaign.seasonTitle}" | Ep.${campaign.episodeNumber} | prevChoice: ${campaign.previousChoice ?? 'none'}`);
+  }
+
+  const validation = validateStory(STORY);
+  validation.warnings.forEach((w) => console.warn(`[!] ${w}`));
+  if (!validation.ok) {
+    validation.errors.forEach((e) => console.error(`[X] ${e}`));
+    throw new Error('Story validation failed. Fix src/story/current-story.mjs before generating voiceover.');
+  }
+
+  const elevenLabsKey = (process.env.ELEVENLABS_API_KEY || '').trim();
+  let elevenVoiceId = (
+    process.env.ELEVENLABS_VOICE_ID ||
+    process.env.ELEVENLABS_VOICE_NARRATOR ||
+    DEFAULT_ELEVENLABS_VOICE_ID
+  ).trim();
+  let useElevenLabs = Boolean(elevenLabsKey);
+  const edgeVoiceName = (STORY.voice && STORY.voice.name) || 'es-AR-TomasNeural';
+
+  if (useElevenLabs && !elevenLabsKey.startsWith('sk_')) {
+    console.warn(
+      `[!] ELEVENLABS_API_KEY no empieza con "sk_" (parece ser un Key ID en vez del secreto). Usando respaldo automático node-edge-tts (${edgeVoiceName}).`
+    );
+    useElevenLabs = false;
+  }
+
+  console.log(
+    useElevenLabs
+      ? `TTS Engine: ElevenLabs (eleven_multilingual_v2 /with-timestamps | single voice: ${elevenVoiceId})`
+      : `TTS Engine: node-edge-tts fallback (${edgeVoiceName}; cargá una ELEVENLABS_API_KEY válida "sk_..." y ELEVENLABS_VOICE_ID en .env para activar ElevenLabs)`
+  );
 
   const pcmChunks = [];
   const timelineScenes = [];
   const wordTimestamps = [];
 
-  // Tiny 60ms initial pad (< 80ms)
-  let currentSamples = Math.floor(0.06 * SAMPLE_RATE);
+  // Tiny 40ms initial pad (< 60ms)
+  let currentSamples = Math.floor(0.04 * SAMPLE_RATE);
   pcmChunks.push(Buffer.alloc(currentSamples * BYTES_PER_FRAME));
 
   for (let i = 0; i < STORY.scenes.length; i++) {
     const scene = STORY.scenes[i];
-    const mp3Path = path.join(TEMP_DIR, `v2_${scene.id}.mp3`);
+    const mp3Path = path.join(TEMP_DIR, `${STORY.slug}_${scene.id}.mp3`);
     const subPath = `${mp3Path}.json`;
-    const wavPath = path.join(TEMP_DIR, `v2_${scene.id}.wav`);
+    const wavPath = path.join(TEMP_DIR, `${STORY.slug}_${scene.id}.wav`);
     const metaPath = `${mp3Path}.txt`;
-    const cacheKey = `${scene.text}|es-AR-TomasNeural|+18%|-2Hz`;
+
+    const cacheKey = useElevenLabs
+      ? `el-single-s${Math.round(elevenSpeed * 100)}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`
+      : `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
 
     const isCached =
       fs.existsSync(mp3Path) &&
       fs.existsSync(subPath) &&
+      fs.existsSync(metaPath) &&
       fs.statSync(mp3Path).size > 256 &&
-      (!fs.existsSync(metaPath) || fs.readFileSync(metaPath, 'utf8') === cacheKey);
+      fs.readFileSync(metaPath, 'utf8') === cacheKey;
 
     if (!isCached) {
       console.log(`Synthesizing [${scene.id}] (${i + 1}/${STORY.scenes.length}): "${scene.text}"`);
-      for (let attempt = 1; attempt <= 4; attempt++) {
+      for (let attempt = 1; attempt <= 6; attempt++) {
         try {
-          await tts.ttsPromise(scene.text, mp3Path);
+          if (useElevenLabs) {
+            await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, elevenSpeed);
+          } else {
+            await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
+          }
           fs.writeFileSync(metaPath, cacheKey);
-          await new Promise((r) => setTimeout(r, 380));
+          await new Promise((r) => setTimeout(r, useElevenLabs ? 220 : 750));
           break;
         } catch (err) {
-          if (attempt === 4) throw err;
-          const waitMs = attempt * 1800;
-          console.warn(`  Retry ${attempt}/3 on [${scene.id}] after ${waitMs}ms (${err.message})...`);
+          const isLibraryPaidOnly = useElevenLabs && /HTTP 402/.test(err.message) && /paid_plan_required|library voices/i.test(err.message);
+          if (isLibraryPaidOnly && elevenVoiceId !== DEFAULT_ELEVENLABS_VOICE_ID) {
+            console.warn(
+              `  [!] La voz "${elevenVoiceId}" es de la biblioteca comunitaria (requiere plan pago de ElevenLabs). Cambiando automáticamente a voz premade gratuita de ElevenLabs: Adam (${DEFAULT_ELEVENLABS_VOICE_ID})...`
+            );
+            elevenVoiceId = DEFAULT_ELEVENLABS_VOICE_ID;
+            await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, elevenSpeed);
+            const adamKey = `el-single-s${Math.round(elevenSpeed * 100)}|eleven_multilingual_v2|${elevenVoiceId}|${STORY.slug}|${scene.text}`;
+            fs.writeFileSync(metaPath, adamKey);
+            await new Promise((r) => setTimeout(r, 220));
+            break;
+          }
+          const isAuthError = useElevenLabs && /HTTP (400|401|403)/.test(err.message);
+          if (isAuthError) {
+            console.warn(`  [!] ElevenLabs rechazó la credencial (${err.message}). Cambiando automáticamente a node-edge-tts (${edgeVoiceName})...`);
+            useElevenLabs = false;
+            await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
+            const fallbackKey = `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
+            fs.writeFileSync(metaPath, fallbackKey);
+            break;
+          }
+          if (attempt === 6) throw err;
+          const waitMs = attempt * 2500;
+          console.warn(`  Retry ${attempt}/5 on [${scene.id}] after ${waitMs}ms (${err.message})...`);
           await new Promise((r) => setTimeout(r, waitMs));
         }
       }
     } else {
-      fs.writeFileSync(metaPath, cacheKey);
       console.log(`Cached [${scene.id}] (${i + 1}/${STORY.scenes.length})`);
     }
 
@@ -261,10 +475,22 @@ async function main() {
     const { pcm, samples, mapMsToNewSec } = compactSilencePcm(rawPcm, alignedSubs);
 
     const sceneStartSec = currentSamples / SAMPLE_RATE;
-    // Add 25ms micro-breath between scenes (total inter-block silence ~55ms, strictly <= 80ms!)
-    const tailGapSamples = i === STORY.scenes.length - 1
-      ? Math.floor(0.28 * SAMPLE_RATE)
-      : Math.floor(0.025 * SAMPLE_RATE);
+    // Inter-phrase silence strictly <= 50ms (< 60ms).
+    // On final scene with ChoiceOverlay (3.2s), keep a tight 1.0-1.8s freeze tail so viewers loop while voting!
+    const isLast = i === STORY.scenes.length - 1;
+    let tailGapSec = 0.02;
+    if (isLast) {
+      const currentTotalSec = (currentSamples + samples) / SAMPLE_RATE;
+      if (STORY.choice) {
+        tailGapSec = Math.max(1.0, Math.min(2.2, 38.5 - currentTotalSec));
+      } else if (isQps) {
+        // Tight seamless loop for QPS targeting 38.5–43.5s
+        tailGapSec = Math.max(0.25, Math.min(1.6, 39.2 - currentTotalSec));
+      } else {
+        tailGapSec = Math.max(0.5, Math.min(2.0, 38.5 - currentTotalSec));
+      }
+    }
+    const tailGapSamples = Math.floor(tailGapSec * SAMPLE_RATE);
 
     const sceneEndSec = (currentSamples + samples + tailGapSamples) / SAMPLE_RATE;
 
@@ -292,9 +518,15 @@ async function main() {
       index: i,
       id: scene.id,
       beat: scene.beat,
+      mood: scene.mood || defaultMoodForBeat(scene.beat),
       camera: scene.camera,
       env: scene.env,
-      prop: scene.prop,
+      prop: scene.prop || null,
+      props: scene.props || [],
+      hud: scene.hud || {},
+      chatBubble: scene.chatBubble || null,
+      worldRule: scene.worldRule || null,
+      sfx: normalizeSfxList(scene.sfx),
       text: scene.text,
       actors: scene.actors,
       startSec: Number(sceneStartSec.toFixed(3)),
@@ -309,12 +541,10 @@ async function main() {
     currentSamples += samples + tailGapSamples;
   }
 
-  // Ensure contiguous scene frame intervals with zero black frame gaps
   for (let i = 0; i < timelineScenes.length - 1; i++) {
     timelineScenes[i].endFrame = timelineScenes[i + 1].startFrame;
   }
 
-  // Prevent overlapping word frames so strictly 1 word renders on screen at any frame
   for (let i = 0; i < wordTimestamps.length - 1; i++) {
     if (wordTimestamps[i].endFrame > wordTimestamps[i + 1].startFrame) {
       wordTimestamps[i].endFrame = wordTimestamps[i + 1].startFrame;
@@ -328,15 +558,40 @@ async function main() {
   const totalFrames = Math.ceil(totalDurationSec * FPS);
   timelineScenes[timelineScenes.length - 1].endFrame = totalFrames;
 
+  const choiceDurationSec = STORY.choice ? Number(STORY.choice.durationSec || 3.2) : 0;
+  const choiceDurationFrames = Math.round(choiceDurationSec * FPS);
+  const choiceStartFrame = STORY.choice ? Math.max(0, totalFrames - choiceDurationFrames) : null;
+  const choiceStartSec = STORY.choice ? Number((choiceStartFrame / FPS).toFixed(3)) : null;
+
   const outVoicePath = path.join(AUDIO_DIR, 'voiceover.wav');
   writeMasterWav(outVoicePath, pcmChunks);
 
   const timeline = {
+    channel,
+    visualTheme: STORY.visualTheme || (isQps ? 'roblox' : '2.5d-bruno'),
+    worldRule: STORY.worldRule || null,
+    outputSubdir: isQps ? 'qps' : '',
     storySlug: STORY.slug,
     storyTitle: STORY.title,
-    voice: 'es-AR-TomasNeural',
-    rate: '+18%',
-    pitch: '-2Hz',
+    series: STORY.series || (isQps ? '¿Qué Pasaría Si...?' : campaign.seriesTitle),
+    seasonId: isQps ? null : (STORY.seasonId || campaign.seasonId),
+    seasonTitle: isQps ? null : (STORY.seasonTitle || campaign.seasonTitle),
+    episodeNumber: STORY.episodeNumber || (isQps ? 1 : campaign.episodeNumber),
+    previousChoice: isQps ? null : (campaign.previousChoice ?? null),
+    niche: STORY.niche || null,
+    protagonist: STORY.protagonist || 'bruno',
+    deal: STORY.deal || null,
+    simulation: STORY.simulation || null,
+    choice: STORY.choice
+      ? {
+          ...STORY.choice,
+          durationSec: choiceDurationSec,
+          startSec: choiceStartSec,
+          startFrame: choiceStartFrame,
+          durationInFrames: choiceDurationFrames,
+        }
+      : null,
+    ttsEngine: useElevenLabs ? 'elevenlabs' : 'edge-tts',
     fps: FPS,
     totalDurationSec,
     totalFrames,
@@ -349,10 +604,17 @@ async function main() {
   const timelinePath = path.join(DATA_DIR, 'timeline.json');
   fs.writeFileSync(timelinePath, JSON.stringify(timeline, null, 2));
 
-  console.log(`\nVoiceover v2 ready! Total: ${totalDurationSec}s (${totalFrames} frames @ ${FPS}fps)`);
-  console.log(`Scenes: ${timelineScenes.length} | Words: ${wordTimestamps.length}`);
+  const publishMeta = buildPublishMeta(STORY, totalDurationSec);
+  const publishMetaPath = path.join(DATA_DIR, 'publish-meta.json');
+  fs.writeFileSync(publishMetaPath, JSON.stringify(publishMeta, null, 2));
+
+  console.log(`\nVoiceover ready (${timeline.ttsEngine})! Total: ${totalDurationSec}s (${totalFrames} frames @ ${FPS}fps)`);
+  if (timeline.choice) {
+    console.log(`ChoiceOverlay active last ${choiceDurationSec}s -> frames ${choiceStartFrame}..${totalFrames} (${choiceStartSec}s..${totalDurationSec}s)`);
+  }
+  console.log(`Publish metadata written -> ${publishMetaPath} ("${publishMeta.youtubeTitle}" | ${publishMeta.youtubeTitle.length} chars)`);
   for (const s of timelineScenes) {
-    console.log(`  [${s.id}] frames ${s.startFrame}..${s.endFrame} (${s.durationSec}s) | ${s.camera} | ${s.env}`);
+    console.log(`  [${s.id}] ${s.startFrame}..${s.endFrame} (${s.durationSec}s) | ${s.camera} | ${s.env} | ${s.mood} | sfx:${s.sfx.join(',') || '-'}`);
   }
 }
 

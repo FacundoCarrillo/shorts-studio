@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "storySlug": "qps-01-sin-dormir-11-dias",
+      "storyTitle": "¿Qué pasaría en tu cuerpo si no dormís durante 11 días?",
+      "videoSha256": "4cebc4e8684a9d639b7b1a0a2d595ddbd058b09013ebba43b91a51f029e75675",
+      "youtubeTitle": "¿Qué pasa si no dormís por 11 días? #Shorts",
+      "firstPublishedAt": "2026-12-02T21:02:07.303Z",
+      "platforms": {
+        "youtube": {
+          "status": "published",
+          "channel": "youtube_api_v3",
+          "videoId": "IOJ_b3oFaPc",
+          "url": "https://youtube.com/shorts/IOJ_b3oFaPc",
+          "autoComment": {
+            "status": "posted",
+            "commentId": "UgyeYKH4ufIOZNtuv2R4AaABAg",
+            "text": "👇 ¿Cuántos días aguantarías vos? Comentá abajo qué simulación querés ver mañana."
+          },
+          "publishedAt": "2026-12-02T21:02:07.302Z"
+        }
+      },
+      "lastPublishedAt": "2026-12-02T21:02:07.303Z"
+    }
+  ]
+}

@@ -38,11 +38,11 @@ const CashStack = ({ x, y, layers = 5 }) => (
   </g>
 );
 
-const ContractPaper = ({ x, y, rot = -6, w = 270, h = 340, stampText = 'FIRMADO', voidStamp = false, stampProgress = 1 }) => {
+const ContractPaper = ({ x, y, rot = -6, scale = 1, w = 270, h = 340, stampText = 'FIRMADO', voidStamp = false, stampProgress = 1 }) => {
   const stampScale = interpolate(stampProgress, [0, 1], [2.2, 1]);
   const stampOpacity = interpolate(stampProgress, [0, 0.3, 1], [0, 1, 1]);
   return (
-    <g transform={`translate(${x}, ${y}) rotate(${rot})`}>
+    <g transform={`translate(${x}, ${y}) rotate(${rot}) scale(${scale})`}>
       <rect x="8" y="10" width={w} height={h} rx="6" fill="rgba(8,12,22,0.28)" />
       <rect x="0" y="0" width={w} height={h} rx="6" fill="#FFFBEA" stroke={INK} strokeWidth={STROKE} />
       <text x={w / 2} y="44" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="30" fill={INK}>CONTRATO</text>
@@ -68,8 +68,8 @@ const ContractPaper = ({ x, y, rot = -6, w = 270, h = 340, stampText = 'FIRMADO'
       </g>
       {voidStamp && (
         <g transform={`translate(${w / 2}, ${h / 2}) scale(${stampScale}) rotate(-18)`} opacity={stampOpacity}>
-          <rect x="-150" y="-38" width="300" height="76" rx="8" fill="rgba(255,255,255,0.75)" stroke={RED} strokeWidth="9" />
-          <text x="0" y="20" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="56" fill={RED}>ANULADO</text>
+          <rect x="-156" y="-38" width="312" height="76" rx="8" fill="rgba(255,255,255,0.85)" stroke={RED} strokeWidth="9" />
+          <text x="0" y="18" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="50" fill={RED}>ANULADO</text>
         </g>
       )}
     </g>
@@ -174,7 +174,7 @@ export const MoneyStageProps = ({ props = [], env, parallaxX = 0, localFrame = 0
           />
         )}
         {has('contract_fridge') && env === 'kitchen_hall' && (
-          <ContractPaper x={190 + px * 0.65} y={760} rot={4} w={150} h={190} stampProgress={1} />
+          <ContractPaper x={196 + px * 0.65} y={765} rot={4} scale={0.56} stampProgress={1} />
         )}
       </svg>
     );
@@ -203,7 +203,7 @@ export const MoneyStageProps = ({ props = [], env, parallaxX = 0, localFrame = 0
 };
 
 // ==================== HUD EN PANTALLA ====================
-const PhoneMockup = ({ mode, localFrame }) => {
+const PhoneMockup = ({ mode, localFrame, amount = 100000 }) => {
   const { fps } = useVideoConfig();
   const enter = spring({ fps, frame: localFrame, config: { damping: 14, stiffness: 170 } });
   const tx = interpolate(enter, [0, 1], [420, 0]);
@@ -283,7 +283,7 @@ const PhoneMockup = ({ mode, localFrame }) => {
         )}
         {(mode === 'phone_deposit' || mode === 'phone_unlocked') && (
           <div>
-            {notif('BANCO', `Depósito pendiente: ${formatUsd(100000)}`, GREEN, 0, 3)}
+            {notif('BANCO', `Depósito pendiente: ${formatUsd(amount)}`, GREEN, 0, 3)}
             {mode === 'phone_deposit' && (
               <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 8 }}>
                 {[0, 1, 2, 3].map((i) => (
@@ -303,7 +303,7 @@ const PhoneMockup = ({ mode, localFrame }) => {
 /**
  * Overlays de pantalla: cifra del trato, contador de días, cuenta regresiva y celular con notificaciones.
  */
-export const MoneyHud = ({ deal, hud = {}, props = [], localFrame = 0, durationInFrames = 66, sceneIndex = 0 }) => {
+export const MoneyHud = ({ deal, hud = {}, props = [], localFrame = 0, durationInFrames = 66, sceneIndex = 0, countdownState = null }) => {
   const { fps } = useVideoConfig();
   const amount = (deal && deal.amountUsd) || 0;
   const totalDays = (deal && deal.days) || 30;
@@ -362,8 +362,6 @@ export const MoneyHud = ({ deal, hud = {}, props = [], localFrame = 0, durationI
             WebkitTextStroke: '6px #000000',
             paintOrder: 'stroke fill',
             boxShadow: '0 8px 0 rgba(0,0,0,0.28)',
-            textDecoration: lost ? 'line-through' : 'none',
-            textDecorationThickness: 8,
           }}
         >
           {lost ? 'US$ 0' : formatUsd(amount)}
@@ -413,37 +411,54 @@ export const MoneyHud = ({ deal, hud = {}, props = [], localFrame = 0, durationI
         )}
       </div>
 
-      {/* Cuenta regresiva grande (clímax) */}
-      {Array.isArray(hud.countdown) && (
-        (() => {
-          const [from, to] = hud.countdown;
-          const sec = Math.ceil(interpolate(localFrame, [0, durationInFrames], [from, to], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
-          const pulse = 1 + 0.08 * Math.max(0, Math.sin(localFrame * 0.6));
-          return (
-            <div style={{ position: 'absolute', top: 92, right: 40, zIndex: 46 }}>
-              <div
-                style={{
-                  transform: `scale(${pulse})`,
-                  background: INK,
-                  border: `6px solid ${RED}`,
-                  borderRadius: 22,
-                  padding: '6px 22px',
-                  fontFamily: "'Consolas', 'Courier New', monospace",
-                  fontWeight: 900,
-                  fontSize: 84,
-                  color: RED,
-                  boxShadow: `0 0 34px ${RED}`,
-                }}
-              >
-                00:{String(Math.max(0, sec)).padStart(2, '0')}
-              </div>
+      {/* Cuenta regresiva grande (clímax y freeze del giro) */}
+      {(() => {
+        let range = null;
+        let frozen = false;
+        if (Array.isArray(hud.countdown)) {
+          range = hud.countdown;
+        } else if (countdownState) {
+          range = [countdownState.from, countdownState.to];
+          frozen = Boolean(countdownState.frozen);
+        } else if (typeof hud.countdownFrom === 'number') {
+          range = [hud.countdownFrom, Math.max(1, hud.countdownFrom - 4)];
+        } else if (hud.countdown === true) {
+          range = [6, 2];
+        } else if (hud.freeze === true) {
+          range = [2, 2];
+          frozen = true;
+        }
+        if (!range) return null;
+
+        const [from, to] = range;
+        const sec = frozen
+          ? Math.round(from)
+          : Math.ceil(interpolate(localFrame, [0, durationInFrames], [from, to], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+        const pulse = frozen ? 1 : 1 + 0.08 * Math.max(0, Math.sin(localFrame * 0.6));
+        return (
+          <div style={{ position: 'absolute', top: 92, right: 40, zIndex: 46 }}>
+            <div
+              style={{
+                transform: `scale(${pulse})`,
+                background: INK,
+                border: `6px solid ${frozen ? '#FFD166' : RED}`,
+                borderRadius: 22,
+                padding: '6px 22px',
+                fontFamily: "'Consolas', 'Courier New', monospace",
+                fontWeight: 900,
+                fontSize: 84,
+                color: frozen ? '#FFD166' : RED,
+                boxShadow: `0 0 34px ${frozen ? 'rgba(255,209,102,0.7)' : RED}`,
+              }}
+            >
+              00:{String(Math.max(0, sec)).padStart(2, '0')}
             </div>
-          );
-        })()
-      )}
+          </div>
+        );
+      })()}
 
       {/* Celular con notificaciones bancarias */}
-      {phoneMode && <PhoneMockup mode={phoneMode} localFrame={localFrame} />}
+      {phoneMode && <PhoneMockup mode={phoneMode} localFrame={localFrame} amount={amount} />}
 
       {/* Flash rojo en la pérdida final */}
       {lost && (

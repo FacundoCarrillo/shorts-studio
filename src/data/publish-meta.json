@@ -1,0 +1,31 @@
+{
+  "channel": "bruno",
+  "storySlug": "s01-ep01-el-turno-nocturno",
+  "storyTitle": "El Turno Nocturno — Episodio 1: Las 3 Reglas de las 2:03 AM",
+  "seasonId": "S01",
+  "seasonSlug": "el-turno-nocturno",
+  "seasonTitle": "El Turno Nocturno",
+  "episodeNumber": 1,
+  "isSeasonFinale": false,
+  "videoPath": "out/s01-ep01-el-turno-nocturno.mp4",
+  "durationSec": 36.88,
+  "youtubeTitle": "¿Qué hace Bruno a las 2:03 AM? Votá A o B #Shorts",
+  "socialCaption": "S01 Ep. 1 de El Turno Nocturno. Suena el teléfono rojo y golpean su puerta al mismo tiempo. ¿A (atender en silencio) o B (apagar todo y esconderse)? Mañana a las 19:00 animo la ganadora.",
+  "autoComment": null,
+  "hashtags": [
+    "#Shorts",
+    "#ReglasDeSupervivencia",
+    "#HistoriaInteractiva",
+    "#ElTurnoNocturno",
+    "#Animacion2D"
+  ],
+  "choice": {
+    "durationSec": 3.2,
+    "question": "¿QUÉ HACE BRUNO?",
+    "optionA": "Atender el teléfono en silencio",
+    "optionB": "Apagar todo y esconderse",
+    "riskyOption": "A",
+    "cta": "COMENTÁ A O B · MAÑANA 19:00 ANIMAMOS LA GANADORA"
+  },
+  "generatedAt": "2026-12-02T21:30:05.515Z"
+}

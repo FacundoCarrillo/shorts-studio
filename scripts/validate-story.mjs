@@ -1,24 +1,20 @@
 import { pathToFileURL } from 'node:url';
 
-// Reglas fijas del canal "Dilemas con plata y contratos imposibles".
+// Reglas estrictas de retención y ritmo: "Bruno vs. Reglas de Supervivencia"
 export const RULES = {
-  sceneCount: 22,
-  minWords: 135,
-  maxWords: 150,
-  maxWordsPerScene: 12,
+  minScenes: 16,
+  maxScenes: 18,
+  minWords: 85,
+  maxWords: 122,
+  maxWordsPerScene: 13,
+  minLocations: 3,
   protagonist: 'bruno',
-  beats: [
-    { beat: 'gancho', from: 1, to: 2 },
-    { beat: 'facil', from: 3, to: 7 },
-    { beat: 'escalada', from: 8, to: 15 },
-    { beat: 'climax', from: 16, to: 20 },
-    { beat: 'giro', from: 21, to: 22 },
-  ],
-  moneyProps: [
-    'cash_stacks', 'cash_rain', 'cash_fly_away',
-    'contract', 'contract_fridge', 'contract_void',
-    'phone_locked', 'phone_alerts', 'phone_deposit', 'phone_unlocked',
-    'wall_clock',
+  wideCameras: ['wide', 'pan-left', 'pan-right', 'low-angle', 'orbit-left', 'orbit-right'],
+  closeCameras: ['closeup', 'crash-zoom-in', 'camera-shake', 'dramatic-zoom'],
+  forbiddenOpeners: [
+    /^un\s+d[ií]a\b/i,
+    /^hab[ií]a\s+una\s+vez\b/i,
+    /^bruno\s+(estaba|acept[oó]|decidi[oó]|era)\b/i,
   ],
 };
 
@@ -26,73 +22,113 @@ export function countWords(text) {
   return String(text || '').trim().split(/\s+/).filter(Boolean).length;
 }
 
-const cueName = (c) => (typeof c === 'string' ? c : c && c.name);
-
 export function validateStory(story) {
   const errors = [];
   const warnings = [];
   const scenes = story.scenes || [];
 
-  if (scenes.length !== RULES.sceneCount) {
-    errors.push(`Debe tener ${RULES.sceneCount} micro-escenas (tiene ${scenes.length}).`);
+  const isQps = story.channel === 'qps' || Boolean(story.simulation);
+  const minScenes = isQps ? 10 : RULES.minScenes;
+  const maxScenes = RULES.maxScenes;
+  const minW = isQps ? 95 : RULES.minWords;
+  const maxW = isQps ? 138 : RULES.maxWords;
+
+  if (scenes.length < minScenes || scenes.length > maxScenes) {
+    errors.push(`Debe tener entre ${minScenes} y ${maxScenes} micro-escenas (tiene ${scenes.length}).`);
   }
 
   const totalWords = scenes.reduce((acc, s) => acc + countWords(s.text), 0);
-  if (totalWords < RULES.minWords || totalWords > RULES.maxWords) {
-    errors.push(`El guion debe tener ${RULES.minWords}-${RULES.maxWords} palabras (tiene ${totalWords}).`);
+  if (totalWords < minW || totalWords > maxW) {
+    errors.push(`El guion debe tener ${minW}-${maxW} palabras para durar 38-45s (tiene ${totalWords}).`);
+  }
+
+  // Mandatory 0:00 hook rule: no slow intros like "Un día Bruno..."
+  const firstText = String((scenes[0] && scenes[0].text) || '').trim();
+  for (const rx of RULES.forbiddenOpeners) {
+    if (rx.test(firstText)) {
+      errors.push(`Gancho 0:00 inválido ("${firstText}"): prohibido empezar con introducciones lentas; arrancá directo con la regla o peligro.`);
+    }
+  }
+
+  const locations = new Set(scenes.map((s) => s.env).filter(Boolean));
+  if (locations.size < RULES.minLocations) {
+    errors.push(`Cada video debe usar al menos ${RULES.minLocations} locaciones distintas (usa ${locations.size}: ${[...locations].join(', ')}).`);
+  }
+
+  const hasWide = scenes.some((s) => RULES.wideCameras.includes(s.camera));
+  const hasClose = scenes.some((s) => RULES.closeCameras.includes(s.camera));
+  if (!hasWide || !hasClose) {
+    errors.push('Debe alternar planos generales (wide/pan/low-angle) con primeros planos expresivos (closeup/camera-shake).');
   }
 
   scenes.forEach((s, i) => {
     const n = i + 1;
-    const expected = (RULES.beats.find((b) => n >= b.from && n <= b.to) || {}).beat;
-    if (s.beat !== expected) {
-      errors.push(`Escena ${n} (${s.id}) debe tener beat '${expected}' (tiene '${s.beat}').`);
-    }
     const w = countWords(s.text);
     if (w > RULES.maxWordsPerScene) {
-      warnings.push(`Escena ${n} (${s.id}) tiene ${w} palabras: puede superar los 2.5 s por corte.`);
+      warnings.push(`Escena ${n} (${s.id}) tiene ${w} palabras: puede superar ~2.5 s por corte.`);
     }
     (s.actors || []).forEach((a) => {
       if (a.role === 'dad') errors.push(`Escena ${n}: usar role 'bruno' (no 'dad').`);
     });
   });
 
-  if (!story.deal || !story.deal.amountUsd || !story.deal.rule) {
-    errors.push("Falta el objeto 'deal' con amountUsd y rule.");
-  }
-
-  const hookText = scenes.slice(0, 2).map((s) => s.text).join(' ');
-  if (!/d[oó]lar/i.test(hookText)) {
-    errors.push('El gancho (escenas 1-2) debe mencionar la cifra en dólares.');
-  }
-  const hookProps = scenes.slice(0, 2).flatMap((s) => s.props || []);
-  if (!hookProps.some((p) => RULES.moneyProps.includes(p))) {
-    errors.push('El gancho debe mostrar al menos un prop de dinero, contrato o celular.');
-  }
-
-  const brunoScenes = scenes.filter((s) => (s.actors || []).some((a) => a.role === RULES.protagonist)).length;
+  const isRoblox = story.visualTheme === 'roblox' || isQps;
+  const protagonistRole = isRoblox ? 'roblox_hero' : RULES.protagonist;
+  const brunoScenes = scenes.filter((s) =>
+    (s.actors || []).some((a) => a.role === protagonistRole || (isRoblox && a.role))
+  ).length;
   if (brunoScenes < Math.ceil(scenes.length * 0.6)) {
-    errors.push(`Bruno debe aparecer en al menos el 60% de las escenas (aparece en ${brunoScenes}).`);
+    errors.push(`${isRoblox ? 'El avatar Roblox' : 'Bruno'} debe aparecer en al menos el 60% de las escenas (aparece en ${brunoScenes}/${scenes.length}).`);
   }
 
-  const last = scenes[scenes.length - 1];
-  if (last && !(last.sfx || []).some((c) => cueName(c) === 'impact')) {
-    errors.push("La última escena del giro debe incluir el sfx 'impact'.");
-  }
-  const moneyCues = scenes.flatMap((s) => s.sfx || []).filter((c) => ['cash', 'coins'].includes(cueName(c))).length;
-  if (moneyCues === 0) {
-    errors.push("Incluí al menos un sfx 'cash' o 'coins' en los momentos de dinero.");
+  if (story.choice) {
+    if (!story.choice.question || !story.choice.optionA || !story.choice.optionB) {
+      errors.push("El objeto 'choice' debe incluir question, optionA y optionB.");
+    }
   }
 
-  return { ok: errors.length === 0, errors, warnings, stats: { scenes: scenes.length, totalWords, brunoScenes } };
+  if (story.publish) {
+    const { youtubeTitle, socialCaption, hashtags } = story.publish;
+    if (!youtubeTitle || youtubeTitle.length > 60) {
+      errors.push(`publish.youtubeTitle debe tener máximo 60 caracteres (tiene ${(youtubeTitle || '').length}).`);
+    }
+    if (youtubeTitle && !/#Shorts\b/i.test(youtubeTitle)) {
+      errors.push("publish.youtubeTitle debe incluir '#Shorts'.");
+    }
+    if (!socialCaption || !socialCaption.trim()) {
+      errors.push('publish.socialCaption no puede estar vacío.');
+    }
+    if (!Array.isArray(hashtags) || hashtags.length !== 5) {
+      errors.push(`publish.hashtags debe tener exactamente 5 etiquetas (tiene ${Array.isArray(hashtags) ? hashtags.length : 0}).`);
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    stats: {
+      scenes: scenes.length,
+      totalWords,
+      brunoScenes,
+      locations: [...locations],
+    },
+  };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { STORY } = await import('../src/story/current-story.mjs');
   const r = validateStory(STORY);
-  console.log(`Guion: "${STORY.title}" | escenas: ${r.stats.scenes} | palabras: ${r.stats.totalWords} | escenas con Bruno: ${r.stats.brunoScenes}`);
+  const isRoblox = STORY.visualTheme === 'roblox' || STORY.channel === 'qps';
+  console.log(
+    `Guion: "${STORY.title}" | tema: ${isRoblox ? 'roblox-3d' : '2.5d-bruno'} | escenas: ${r.stats.scenes} | palabras: ${r.stats.totalWords} | Protagonista: ${r.stats.brunoScenes}/${r.stats.scenes} | locaciones (${r.stats.locations.length}): ${r.stats.locations.join(', ')}`
+  );
   r.warnings.forEach((w) => console.warn(`  [!] ${w}`));
   r.errors.forEach((e) => console.error(`  [X] ${e}`));
   if (!r.ok) process.exit(1);
-  console.log('  [OK] Guion válido para el canal.');
+  console.log(
+    isRoblox
+      ? '  [OK] Guion válido para "¿Qué Pasaría Si...?" (Roblox 3D + 38-45s + gancho 0:00).'
+      : '  [OK] Guion válido para "Bruno vs. Reglas de Supervivencia" (38-45s + gancho 0:00).'
+  );
 }

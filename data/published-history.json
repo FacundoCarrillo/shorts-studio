@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "storySlug": "cien-mil-sin-celular",
+      "storyTitle": "Cien mil dólares por no desbloquear el celular",
+      "videoSha256": "1247adfeb51c24ecd74659efc7fbb5e34506797484c0b650c908b9522d4a5515",
+      "youtubeTitle": "¿Aguantarías 30 días sin celular por US$100K? #Shorts",
+      "firstPublishedAt": "2026-12-02T17:57:52.585Z",
+      "platforms": {
+        "youtube": {
+          "status": "published",
+          "channel": "youtube_api_v3",
+          "videoId": "DIByuCNG1BA",
+          "url": "https://youtube.com/shorts/DIByuCNG1BA",
+          "publishedAt": "2026-12-02T17:57:52.583Z"
+        }
+      },
+      "lastPublishedAt": "2026-12-02T17:57:52.585Z"
+    },
+    {
+      "storySlug": "s01-ep01-el-turno-nocturno",
+      "storyTitle": "El Turno Nocturno — Episodio 1: Las 3 Reglas de las 2:03 AM",
+      "videoSha256": "f6ee84b1a4858bd2073daecba4c9a01ff514e888c193dd39d39459e3a8462378",
+      "youtubeTitle": "¿Qué hace Bruno a las 2:03 AM? Votá A o B #Shorts",
+      "firstPublishedAt": "2026-12-02T21:31:48.981Z",
+      "platforms": {
+        "youtube": {
+          "status": "published",
+          "channel": "youtube_api_v3",
+          "videoId": "HQBTuB6cyZA",
+          "url": "https://youtube.com/shorts/HQBTuB6cyZA",
+          "autoComment": {
+            "status": "posted",
+            "commentId": "UgzQzFyDm5dJPcGZSxN4AaABAg",
+            "text": "👇 Comentá A o B. Mañana a las 19:00 animo la opción más votada."
+          },
+          "publishedAt": "2026-12-02T21:31:48.980Z"
+        }
+      },
+      "lastPublishedAt": "2026-12-02T21:31:48.981Z"
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "seriesTitle": "Bruno vs. Reglas de Supervivencia",
+  "totalDays": 30,
+  "episodesPerSeason": 6,
+  "seasons": [
+    {
+      "seasonId": "S01",
+      "slug": "el-turno-nocturno",
+      "title": "El Turno Nocturno",
+      "setting": "guardia en edificio vacío",
+      "locations": ["office", "apartment-hallway", "street-night", "car-interior"],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "Las 3 Reglas de las 2:03 AM",
+          "clockStart": "00:05",
+          "clockPeak": "02:03",
+          "hookRule": "Si a las dos suena el teléfono rojo, nunca hables.",
+          "context": "Bruno aceptó cuidar un edificio vacío hasta el amanecer.",
+          "rules": [
+            { "num": 1, "text": "No mires monitores tras las dos" },
+            { "num": 2, "text": "Teléfono rojo: atendé sin hablar" },
+            { "num": 3, "text": "Jamás abras la puerta" }
+          ],
+          "setupBeats": [
+            { "env": "street-night", "cam": "pan-right", "mood": "curious", "sfx": "whoosh", "text": "La paga era enorme, pero el encargado temblaba al entregarle las llaves.", "actors": [{ "role": "bruno", "x": 380, "emotion": "confused", "action": "walking" }, { "role": "manager", "x": 760, "emotion": "paranoid", "action": "holding_rules", "flip": true }] },
+            { "env": "apartment-hallway", "cam": "wide", "mood": "curious", "sfx": "tick", "text": "Le dejó una hoja arrugada con tres reglas imposibles de ignorar.", "actors": [{ "role": "bruno", "x": 520, "emotion": "confused", "action": "holding_rules" }] },
+            { "env": "office", "cam": "closeup", "mood": "tension", "sfx": "tick", "prop": "clock_0015", "rule": 1, "text": "Regla uno: nunca mires los monitores después de las dos.", "actors": [{ "role": "bruno", "x": 380, "emotion": "neutral", "action": "holding_rules" }] },
+            { "env": "office", "cam": "wide", "mood": "tension", "sfx": "gasp", "prop": "clock_0015", "rule": 2, "text": "Regla dos: si suena el teléfono rojo, atendé en completo silencio.", "actors": [{ "role": "bruno", "x": 420, "emotion": "confused", "action": "pointing" }] },
+            { "env": "office", "cam": "low-angle", "mood": "tension", "sfx": "knock", "prop": "clock_0015", "rule": 3, "text": "Regla tres: pase lo que pase, jamás abras la puerta.", "actors": [{ "role": "bruno", "x": 360, "emotion": "shocked", "action": "blocking" }] },
+            { "env": "office", "cam": "closeup", "mood": "curious", "sfx": "tick", "prop": "clock_0100", "text": "A la una, Bruno se rió tomando café en el puesto.", "actors": [{ "role": "bruno", "x": 410, "emotion": "smirk", "action": "coffee" }] },
+            { "env": "office", "cam": "wide", "mood": "tension", "sfx": "heartbeat", "prop": "lights_flicker", "text": "Pero a las dos en punto las luces parpadearon violentamente.", "actors": [{ "role": "bruno", "x": 360, "emotion": "confused", "action": "idle" }] },
+            { "env": "apartment-hallway", "cam": "pan-left", "mood": "tension", "sfx": "knock", "prop": "shadow_corridor", "text": "En el pasillo oscuro se escucharon pasos arrastrándose hacia él.", "actors": [{ "role": "shadow", "x": 540, "y": 1180, "scale": 0.78, "emotion": "neutral", "action": "walking" }] },
+            { "env": "office", "cam": "closeup", "mood": "tension", "sfx": "gasp", "prop": "cctv_figure", "text": "Miró una pantalla sin querer y vio una sombra quieta afuera.", "actors": [{ "role": "bruno", "x": 380, "emotion": "shocked", "action": "panicking" }] },
+            { "env": "office", "cam": "camera-shake", "mood": "twist", "sfx": "phone", "prop": "red_phone_ring", "text": "A las dos y tres, sonó el teléfono rojo sin parar.", "actors": [{ "role": "bruno", "x": 390, "emotion": "paranoid", "action": "pointing" }] },
+            { "env": "office", "cam": "wide", "mood": "twist", "sfx": "knock", "prop": "red_phone_and_knock", "text": "Al mismo segundo, golpearon su puerta con una furia inhumana.", "actors": [{ "role": "bruno", "x": 430, "emotion": "shocked", "action": "panicking" }] },
+            { "env": "office", "cam": "closeup", "mood": "twist", "sfx": "heartbeat", "prop": "red_phone_and_knock", "text": "Si atiende, lo escuchan; si ignora, rompe la segunda regla.", "actors": [{ "role": "bruno", "x": 440, "emotion": "paranoid", "action": "hiding" }] }
+          ],
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Atender el teléfono en silencio",
+            "optionB": "Apagar todo y esconderse",
+            "riskyOption": "A",
+            "titleHook": "¿Qué hace Bruno a las 2:03 AM? Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 2,
+          "title": "El Doble en el Pasillo",
+          "clockStart": "02:04",
+          "clockPeak": "02:19",
+          "hookRule": "Nunca respondas si escuchás tu propia voz del otro lado.",
+          "branchA": "Bruno atendió el teléfono rojo en silencio y oyó su propia respiración.",
+          "branchB": "Bruno apagó las luces y se escondió, pero los golpes pararon de golpe.",
+          "midDanger": "En la cámara dos apareció un tipo idéntico a Bruno caminando por el pasillo.",
+          "cliffhanger": "El doble sacó una copia exacta de las llaves del puesto de guardia.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Salir al pasillo con linterna",
+            "optionB": "Trabar la puerta con el escritorio",
+            "riskyOption": "A",
+            "titleHook": "¡Su doble tiene la llave! Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 3,
+          "title": "Apagón en el Piso 4",
+          "clockStart": "02:22",
+          "clockPeak": "02:47",
+          "hookRule": "Si el ascensor sube solo de madrugada, jamás mires adentro.",
+          "branchA": "Bruno salió al pasillo con linterna y el doble desapareció en el ascensor.",
+          "branchB": "Bruno trabó la puerta, pero todo el tablero eléctrico explotó en chispas.",
+          "midDanger": "El edificio quedó a oscuras y el ascensor arrancó solo rumbo al piso cuatro.",
+          "cliffhanger": "Al abrirse la puerta metálica, una linterna encendida apuntaba desde adentro.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Bajar a cortar la térmica",
+            "optionB": "Acercarse al ascensor abierto",
+            "riskyOption": "B",
+            "titleHook": "El ascensor subió solo a las 2:47 AM · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 4,
+          "title": "La Regla Número Cuatro",
+          "clockStart": "02:51",
+          "clockPeak": "03:12",
+          "hookRule": "Había una cuarta regla escondida detrás de la hoja.",
+          "branchA": "En el sótano de la térmica, Bruno encontró la libreta del guardia anterior.",
+          "branchB": "En el piso del ascensor, Bruno recogió la credencial ensangrentada del guardia anterior.",
+          "midDanger": "Decía: a las tres en punto, no confíes en el encargado si vuelve temprano.",
+          "cliffhanger": "Justo a las tres y doce, el encargado tocó la ventana sonriendo desde la calle.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Dejar entrar al encargado",
+            "optionB": "Correr a la comisaría",
+            "riskyOption": "A",
+            "titleHook": "La 4ta regla oculta a las 3:12 AM · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 5,
+          "title": "La Salida Abierta",
+          "clockStart": "03:20",
+          "clockPeak": "03:45",
+          "hookRule": "Si la puerta principal aparece abierta a las tres, es una trampa.",
+          "branchA": "Bruno dejó entrar al encargado, pero su sombra no se reflejaba en el vidrio.",
+          "branchB": "Bruno corrió hacia la salida, pero las calles de afuera estaban completamente mudas.",
+          "midDanger": "Su auto estaba encendido solo en la vereda y el teléfono rojo sonaba desde adentro del puesto.",
+          "cliffhanger": "Faltaban quince minutos para el amanecer y la puerta trasera empezó a cerrarse.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Subir al auto y escapar",
+            "optionB": "Volver y terminar el turno",
+            "riskyOption": "B",
+            "titleHook": "¿Escapa o termina el turno? Ep. 5 · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 6,
+          "isSeasonFinale": true,
+          "title": "El Verdadero Guardia (Final T1)",
+          "clockStart": "03:58",
+          "clockPeak": "06:00",
+          "hookRule": "El peligro nunca estuvo del otro lado de la puerta.",
+          "branchA": "Bruno arrancó el auto temblando, pero el GPS lo devolvió al mismo edificio al amanecer.",
+          "branchB": "Bruno resistió encerrado hasta las seis y el sol finalmente iluminó los monitores.",
+          "midDanger": "Al revisar la grabación de la madrugada, descubrió algo que le heló la sangre.",
+          "finaleTwist": "Las cámaras mostraban que la sombra nunca golpeó desde afuera: estuvo sentada detrás de Bruno toda la noche. Corrió sin parar hasta bajar al último subte.",
+          "titleHook": "FINAL T1: Lo que mostraban las cámaras #Shorts"
+        }
+      ]
+    },
+    {
+      "seasonId": "S02",
+      "slug": "el-ultimo-subte",
+      "title": "El Último Subte",
+      "setting": "estación subterránea a las 3 AM",
+      "locations": ["subway-station", "street-night", "office", "apartment-hallway"],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "El Tren Sin Conductor",
+          "clockStart": "03:00",
+          "clockPeak": "03:03",
+          "hookRule": "Jamás subas al último subte si la cabina viene vacía.",
+          "context": "Bruno bajó al andén desierto a las tres de la mañana para volver a casa.",
+          "rules": [
+            { "num": 1, "text": "No mires al conductor si pasa lento" },
+            { "num": 2, "text": "No bajes en estaciones sin nombre" },
+            { "num": 3, "text": "Si se apaga la luz, no respires fuerte" }
+          ],
+          "midDanger": "Un tren antiguo frenó frente a él sin maquinista y las puertas se abrieron solas.",
+          "cliffhanger": "Desde la escalera de la calle bajaba algo corriendo hacia el andén.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Subir al vagón vacío",
+            "optionB": "Correr por el túnel oscuro",
+            "riskyOption": "A",
+            "titleHook": "Subte a las 3 AM sin chofer · Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 2,
+          "title": "Estación Sin Nombre",
+          "clockStart": "03:07",
+          "clockPeak": "03:14",
+          "hookRule": "Si el cartel del andén está en blanco, no salgas del vagón.",
+          "branchA": "Bruno subió al vagón y el tren aceleró hacia un túnel que no figura en el mapa.",
+          "branchB": "Bruno corrió por las vías hasta caer en un andén olvidado lleno de azulejos rotos.",
+          "midDanger": "Los parlantes repitieron su nombre completo por toda la estación subterránea.",
+          "cliffhanger": "Una cabina de boletería encendió su luz roja y una mano le hizo señas.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Acercarse a la boletería",
+            "optionB": "Esconderse detrás del banco",
+            "riskyOption": "A",
+            "titleHook": "El parlante dijo su nombre a las 3:14 AM · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 3,
+          "title": "El Boleto de Vuelta",
+          "clockStart": "03:18",
+          "clockPeak": "03:26",
+          "hookRule": "Nunca aceptes un boleto de papel en una estación cerrada.",
+          "branchA": "En la ventanilla, una sombra le deslizó un boleto viejo fechado hoy.",
+          "branchB": "Detrás del banco encontró un boleto tirado con su nombre escrito a mano.",
+          "midDanger": "Los molinetes empezaron a girar solos como si entrara una multitud invisible.",
+          "cliffhanger": "El tren fantasma regresó pitando furioso desde el fondo del túnel.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Saltar el molinete hacia afuera",
+            "optionB": "Usar el boleto y subir al tren",
+            "riskyOption": "B",
+            "titleHook": "Los molinetes giraban solos · Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 4,
+          "title": "Apagón Bajo Tierra",
+          "clockStart": "03:30",
+          "clockPeak": "03:39",
+          "hookRule": "Cuando se apague la luz del vagón, no mires el reflejo del vidrio.",
+          "branchA": "Bruno cruzó el molinete pero las escaleras bajaban en círculo al mismo andén.",
+          "branchB": "Bruno pasó el boleto y el vagón se llenó de pasajeros inmóviles mirando al piso.",
+          "midDanger": "De golpe se cortó la luz y solo brillaban ojos blancos reflejados en la ventana.",
+          "cliffhanger": "La palanca de freno de emergencia brillaba en rojo a dos pasos.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Tirar del freno de emergencia",
+            "optionB": "Cerrar los ojos hasta la próxima parada",
+            "riskyOption": "A",
+            "titleHook": "Se cortó la luz en el subte · Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 5,
+          "title": "Puerta de Servicio",
+          "clockStart": "03:45",
+          "clockPeak": "03:54",
+          "hookRule": "Si el reloj del andén va hacia atrás, corré sin mirar.",
+          "branchA": "El freno detuvo el convoy con un estruendo frente a una puerta de mantenimiento.",
+          "branchB": "Al abrir los ojos, el tren estaba vacío frente a una escalera iluminada de verde.",
+          "midDanger": "El reloj digital saltó de las tres y cincuenta y cuatro a las tres y cincuenta y tres.",
+          "cliffhanger": "Alguien golpeaba el vidrio de la cabina desde adentro pidiendo ayuda.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Abrir la cabina para ayudar",
+            "optionB": "Subir corriendo a la calle",
+            "riskyOption": "A",
+            "titleHook": "El reloj retrocede en el subte · Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 6,
+          "isSeasonFinale": true,
+          "title": "Salida a las 03:00 (Final T2)",
+          "clockStart": "03:59",
+          "clockPeak": "04:00",
+          "hookRule": "Nadie sale gratis del último subte.",
+          "branchA": "Al abrir la cabina no había nadie, solo un espejo que lo empujó hacia la escalera.",
+          "branchB": "Bruno corrió escaleras arriba sin mirar atrás hasta sentir el aire helado de la calle.",
+          "midDanger": "Salió agitado a la avenida pensando que por fin había escapado del túnel.",
+          "finaleTwist": "Pero el boleto seguía en su bolsillo y el cartel de la esquina marcaba las 02:59 otra vez. Se refugió corriendo en un supermercado 24 horas.",
+          "titleHook": "FINAL T2: ¿Logró salir del subte? #Shorts"
+        }
+      ]
+    },
+    {
+      "seasonId": "S03",
+      "slug": "supermercado-24-horas",
+      "title": "Supermercado 24 Horas",
+      "setting": "cajero en turno madrugada",
+      "locations": ["supermarket", "office", "street-night", "car-interior"],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "El Billete Mojado",
+          "clockStart": "01:10",
+          "clockPeak": "02:30",
+          "hookRule": "Si un cliente paga con billetes helados, jamás le des vuelto.",
+          "context": "Bruno tomó el turno madrugada como cajero en un supermercado 24 horas.",
+          "rules": [
+            { "num": 1, "text": "No repongas el Pasillo 4 tras las 2 AM" },
+            { "num": 2, "text": "Si pagan con billetes mojados, no mires su cara" },
+            { "num": 3, "text": "Si suenan las heladeras, encerrate en depósito" }
+          ],
+          "midDanger": "A las dos y media, un cliente dejó un billete empapado sin levantar la cabeza.",
+          "cliffhanger": "La caja registradora se abrió sola marcando un vuelto imposible.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Mirarle la cara y rechazarlo",
+            "optionB": "Dejar el billete y correr al depósito",
+            "riskyOption": "A",
+            "titleHook": "Regla del súper 24h a las 2:30 AM · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 2,
+          "title": "El Pasillo 4 Cambió",
+          "clockStart": "02:36",
+          "clockPeak": "02:48",
+          "hookRule": "Si las góndolas del Pasillo 4 no tienen etiquetas, salí ya.",
+          "branchA": "Al levantar la vista, el cliente ya no estaba y todas las latas del Pasillo 4 cayeron.",
+          "branchB": "Desde el depósito vio en los monitores que el Pasillo 4 se alargaba sin fin.",
+          "midDanger": "Todas las cajas en los estantes estaban completamente en blanco y vibraban.",
+          "cliffhanger": "Desde adentro de la heladera de bebidas golpearon tres veces el vidrio.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Abrir la heladera del fondo",
+            "optionB": "Bajar la persiana metálica",
+            "riskyOption": "A",
+            "titleHook": "Golpean desde la heladera del súper · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 3,
+          "title": "El Cliente de las Cámaras",
+          "clockStart": "02:55",
+          "clockPeak": "03:08",
+          "hookRule": "Si ves al mismo cliente en cuatro pasillos a la vez, apagá el monitor.",
+          "branchA": "Abrió la heladera helada y solo encontró una nota que decía: seguí cobrando.",
+          "branchB": "Bajó la persiana pero la alarma de incendios empezó a sonar sin humo.",
+          "midDanger": "En las pantallas de seguridad, el cliente estaba quieto en los cuatro pasillos a la vez.",
+          "cliffhanger": "El escáner de la caja sonó solo marcando un código de barras inexistente.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Apagar los monitores y seguir",
+            "optionB": "Salir por la puerta trasera",
+            "riskyOption": "B",
+            "titleHook": "Está en los 4 pasillos a la vez · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 4,
+          "title": "Inventario Imposible",
+          "clockStart": "03:15",
+          "clockPeak": "03:29",
+          "hookRule": "Nunca leas en voz alta un precio que termina en tres ceros rojos.",
+          "branchA": "Al apagar los monitores, el carrito de compras rodó solo directo hacia su caja.",
+          "branchB": "La puerta trasera daba otra vez al Pasillo 4, exactamente en el mismo lugar.",
+          "midDanger": "La cinta transportadora avanzaba trayendo el mismo reloj roto de Bruno.",
+          "cliffhanger": "Por el parlante del local una voz pidió asistencia urgente en caja uno.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Contestar por el micrófono",
+            "optionB": "Esconderse detrás de las góndolas",
+            "riskyOption": "A",
+            "titleHook": "El parlante pidió ayuda en caja 1 · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 5,
+          "title": "Cierre de Caja",
+          "clockStart": "03:40",
+          "clockPeak": "04:55",
+          "hookRule": "Si falta un centavo al cierre, el turno no termina nunca.",
+          "branchA": "Al hablar por el micrófono, todas las luces del súper se pusieron rojas.",
+          "branchB": "Detrás de las góndolas escuchó pasos lentos empujando un carrito vacío.",
+          "midDanger": "Faltaban cinco minutos para las cinco y la registradora exigía cerrar la cuenta.",
+          "cliffhanger": "El billete helado del inicio seguía brillando sobre el mostrador.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Romper el billete helado",
+            "optionB": "Poner el billete en la caja",
+            "riskyOption": "A",
+            "titleHook": "¿Rompe el billete maldito? Ep. 5 · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 6,
+          "isSeasonFinale": true,
+          "title": "Góndola Vacía (Final T3)",
+          "clockStart": "05:00",
+          "clockPeak": "06:30",
+          "hookRule": "Nadie le creyó lo que pasó en el Pasillo 4.",
+          "branchA": "Al romper el billete, la persiana se levantó sola con la primera luz del día.",
+          "branchB": "Al cerrar la caja, el súper quedó en silencio absoluto y amaneció de golpe.",
+          "midDanger": "El gerente revisó las cámaras de toda la madrugada junto a Bruno.",
+          "finaleTwist": "En el video no había ningún cliente ni heladera golpeando: solo Bruno cobrándole a una góndola vacía durante cinco horas. Renunció y empezó de repartidor.",
+          "titleHook": "FINAL T3: Lo que grabó la cámara del súper #Shorts"
+        }
+      ]
+    },
+    {
+      "seasonId": "S04",
+      "slug": "el-edificio-sin-piso-13",
+      "title": "El Edificio Sin Piso 13",
+      "setting": "repartidor atrapado en torre de departamentos",
+      "locations": ["apartment-hallway", "street-night", "police-station", "office"],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "Pedido al 13B",
+          "clockStart": "00:40",
+          "clockPeak": "01:05",
+          "hookRule": "Si el ascensor se detiene en el piso 13, nunca bajes.",
+          "context": "Bruno aceptó entregar un pedido nocturno en una torre vieja de departamentos.",
+          "rules": [
+            { "num": 1, "text": "No entregues paquetes si el pasillo está mudo" },
+            { "num": 2, "text": "Nunca mires por la mirilla" },
+            { "num": 3, "text": "Si el piso repite número, bajá por escalera" }
+          ],
+          "midDanger": "El tablero saltaba del 12 al 14, pero el ascensor frenó en un piso marcado trece.",
+          "cliffhanger": "La puerta del departamento 13B estaba entreabierta con luz roja adentro.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Dejar el pedido en el 13B",
+            "optionB": "Bajar por las escaleras oscuras",
+            "riskyOption": "A",
+            "titleHook": "Frenó en el piso 13 que no existe · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 2,
+          "title": "Todas las Puertas Son 301",
+          "clockStart": "01:12",
+          "clockPeak": "01:24",
+          "hookRule": "Cuando todas las puertas tengan el mismo número, ya estás atrapado.",
+          "branchA": "Al dejar el paquete en el 13B, la puerta se cerró sola tragándose la mochila.",
+          "branchB": "Bajó tres pisos por las escaleras y terminó otra vez exactamente en el piso trece.",
+          "midDanger": "Cada puerta del pasillo tenía el mismo cartel dorado y las luces parpadeaban.",
+          "cliffhanger": "Desde la mirilla del 301 algo parpadeó mirando directamente a Bruno.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Tocar timbre para preguntar",
+            "optionB": "Correr hacia el cartel de salida",
+            "riskyOption": "A",
+            "titleHook": "Todas las puertas tienen el mismo número · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 3,
+          "title": "La Llamada a la Comisaría",
+          "clockStart": "01:30",
+          "clockPeak": "01:44",
+          "hookRule": "Nunca des tu ubicación exacta si la dirección no existe en el mapa.",
+          "branchA": "Al tocar timbre, sonó su propio celular con un número privado.",
+          "branchB": "El cartel de salida llevaba a una oficina vacía con un teléfono en el escritorio.",
+          "midDanger": "Llamó a la comisaría del barrio, pero el oficial se quedó helado al oír la dirección.",
+          "cliffhanger": "Le dijo que esa torre había sido demolida hacía diez años tras un incendio.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Romper la ventana hacia la calle",
+            "optionB": "Buscar el sótano del edificio",
+            "riskyOption": "B",
+            "titleHook": "La comisaría dijo que esa torre no existe · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 4,
+          "title": "El Paquete Late",
+          "clockStart": "01:52",
+          "clockPeak": "02:10",
+          "hookRule": "Si el paquete que llevás empieza a latir, soltalo antes de contar tres.",
+          "branchA": "Detrás de la ventana no había calle: solo otro pasillo igual al suyo.",
+          "branchB": "En el sótano encontró decenas de paquetes sin entregar con fechas de hace años.",
+          "midDanger": "La caja que tenía en la mano empezó a latir como un corazón acelerado.",
+          "cliffhanger": "La etiqueta tenía una firma que Bruno reconoció al instante: su propia letra.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Abrir la caja ahora mismo",
+            "optionB": "Tirarla y correr al ascensor",
+            "riskyOption": "A",
+            "titleHook": "El paquete tiene su propia firma · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 5,
+          "title": "El Botón de Planta Baja",
+          "clockStart": "02:18",
+          "clockPeak": "02:35",
+          "hookRule": "Si las puertas del ascensor se cierran solas, no metas la mano.",
+          "branchA": "De la caja salió humo frío y el tablero del ascensor encendió Planta Baja en verde.",
+          "branchB": "Tiró la caja y el pasillo entero empezó a apagarse puerta por puerta detrás suyo.",
+          "midDanger": "Las puertas del ascensor se estaban cerrando mientras una sombra corría por la alfombra.",
+          "cliffhanger": "La caja tirada en el suelo volvió a sonar con el timbre de un teléfono rojo.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Agarrar la caja antes de entrar",
+            "optionB": "Saltar adentro sin nada",
+            "riskyOption": "A",
+            "titleHook": "Última chance de salir del piso 13 · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 6,
+          "isSeasonFinale": true,
+          "title": "El Terreno Baldío (Final T4)",
+          "clockStart": "02:45",
+          "clockPeak": "05:30",
+          "hookRule": "Nadie puede entregar un paquete en un edificio que ya no existe.",
+          "branchA": "Apenas cruzó la puerta con la caja, el ascensor cayó directo a la vereda fría.",
+          "branchB": "Saltó adentro y al abrirse la puerta estaba tirado en medio de la vereda.",
+          "midDanger": "Cuando se dio vuelta con la policía, detrás de él solo había un terreno baldío.",
+          "finaleTwist": "En su bolsillo apareció una llave de auto con un ticket de la Ruta 9. Subió al coche y aceleró sin mirar atrás en plena madrugada.",
+          "titleHook": "FINAL T4: Detrás solo había un terreno vacío #Shorts"
+        }
+      ]
+    },
+    {
+      "seasonId": "S05",
+      "slug": "ruta-de-madrugada",
+      "title": "Ruta de Madrugada",
+      "setting": "viaje en auto por ruta desierta",
+      "locations": ["car-interior", "gas-station", "street-night", "police-station"],
+      "episodes": [
+        {
+          "ep": 1,
+          "title": "Luces Sin Auto",
+          "clockStart": "02:10",
+          "clockPeak": "02:25",
+          "hookRule": "Si en el espejo ves luces altas sin auto, nunca frenes.",
+          "context": "Bruno manejaba solo por la Ruta 9 desierta buscando salir de la ciudad.",
+          "rules": [
+            { "num": 1, "text": "No frenes si te hacen señas en la banquina" },
+            { "num": 2, "text": "En la estación de servicio, no mires al playero" },
+            { "num": 3, "text": "Si la radio repite tu nombre, apagala" }
+          ],
+          "midDanger": "El tanque cayó a reserva justo frente a una estación iluminada en medio de la nada.",
+          "cliffhanger": "Por el retrovisor, dos luces blancas se acercaban flotando sin carrocería.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Frenar a cargar nafta",
+            "optionB": "Acelerar con reserva en cero",
+            "riskyOption": "A",
+            "titleHook": "Luces sin auto en la Ruta 9 · Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 2,
+          "title": "El Playero Sin Sombra",
+          "clockStart": "02:32",
+          "clockPeak": "02:44",
+          "hookRule": "Si el playero no proyecta sombra bajo los focos, no bajes la ventanilla.",
+          "branchA": "Bruno frenó bajo el techo fluorescente y un playero inmóvil agarró la manguera.",
+          "branchB": "El motor se apagó solo a cien metros y el auto rodó hasta los surtidores.",
+          "midDanger": "Bajo la luz blanca brillante, el playero no proyectaba ninguna sombra en el asfalto.",
+          "cliffhanger": "Golpeó la ventanilla despacio señalando el asiento trasero de Bruno.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Mirar el asiento trasero",
+            "optionB": "Arrancar y salir a la ruta",
+            "riskyOption": "A",
+            "titleHook": "El playero señaló atrás suyo · Votá A o B #Shorts"
+          }
+        },
+        {
+          "ep": 3,
+          "title": "La Radio del Futuro",
+          "clockStart": "02:50",
+          "clockPeak": "03:06",
+          "hookRule": "Si la radio anuncia lo que vas a hacer, cambiá de camino ya.",
+          "branchA": "En el asiento trasero no había nadie, pero la puerta del acompañante estaba sin seguro.",
+          "branchB": "Arrancó quemando cubiertas, pero el tanque seguía marcando exactamente lleno.",
+          "midDanger": "La radio del tablero se prendió sola narrando cada giro diez segundos antes.",
+          "cliffhanger": "La voz anunció que en el kilómetro sesenta y seis había un patrullero esperándolo.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Frenar en el patrullero",
+            "optionB": "Desviar por el camino de tierra",
+            "riskyOption": "A",
+            "titleHook": "La radio predice sus movimientos · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 4,
+          "title": "Kilómetro 66 Otra Vez",
+          "clockStart": "03:14",
+          "clockPeak": "03:28",
+          "hookRule": "Si pasás dos veces por el mismo kilómetro, apagá las luces largas.",
+          "branchA": "El patrullero tenía las balizas prendidas, pero adentro no había ningún policía.",
+          "branchB": "El camino de tierra lo devolvió directo al asfalto frente al mismo cartel 66.",
+          "midDanger": "La radio del patrullero transmitía el sonido exacto del teléfono rojo de la primera noche.",
+          "cliffhanger": "Alguien caminaba por la banquina llevando una hoja arrugada en la mano.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Apagar luces y pasar lento",
+            "optionB": "Tocar bocina y acelerar",
+            "riskyOption": "B",
+            "titleHook": "Volvió al km 66 con balizas vacías · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 5,
+          "title": "El Peaje del Amanecer",
+          "clockStart": "03:45",
+          "clockPeak": "04:55",
+          "hookRule": "Para salir de la ruta tenés que pagar con algo que no sea plata.",
+          "branchA": "Al pasar a oscuras, la figura desapareció y delante brilló una cabina de peaje.",
+          "branchB": "Al acelerar, la ruta se volvió recta hasta una barrera roja con luz de amanecer.",
+          "midDanger": "La barrera no subía y en el tablero apareció el reloj marcando las dos y tres otra vez.",
+          "cliffhanger": "Tenía que elegir entre romper la barrera o bajarse a tocar el timbre de la cabina.",
+          "choice": {
+            "question": "¿QUÉ HACE BRUNO?",
+            "optionA": "Acelerar y romper la barrera",
+            "optionB": "Bajarse a la cabina del peaje",
+            "riskyOption": "A",
+            "titleHook": "Última decisión de los 30 días · A o B #Shorts"
+          }
+        },
+        {
+          "ep": 6,
+          "isSeasonFinale": true,
+          "title": "El Ciclo Completo (Gran Final T5)",
+          "clockStart": "05:05",
+          "clockPeak": "06:15",
+          "hookRule": "Las reglas nunca fueron para proteger a Bruno.",
+          "branchA": "Bruno rompió la barrera y el sol de la mañana explotó sobre el parabrisas.",
+          "branchB": "La cabina estaba vacía y la barrera se levantó sola mientras salía el sol.",
+          "midDanger": "Por fin respiró aliviado al ver la ciudad despierta y el tránsito normal.",
+          "finaleTwist": "Pero al acomodar el espejo retrovisor, vio una nueva hoja pegada en el asiento trasero: Reglas de Supervivencia, Nivel Dos. La pesadilla recién empieza.",
+          "titleHook": "GRAN FINAL T5: El secreto de las reglas #Shorts"
+        }
+      ]
+    }
+  ]
+}

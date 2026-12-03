@@ -1,0 +1,16 @@
+{
+  "channel": "qps",
+  "channelTitle": "¿Qué Pasaría Si...?",
+  "currentEpisodeIndex": 1,
+  "totalCompleted": 1,
+  "lastPublishedVideoId": "IOJ_b3oFaPc",
+  "history": [
+    {
+      "episodeNumber": 1,
+      "storySlug": "qps-01-sin-dormir-11-dias",
+      "videoId": "IOJ_b3oFaPc",
+      "publishedAt": "2026-12-02T21:02:07.304Z"
+    }
+  ],
+  "updatedAt": "2026-12-02T21:02:07.304Z"
+}

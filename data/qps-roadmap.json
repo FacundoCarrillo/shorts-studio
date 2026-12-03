@@ -1,0 +1,667 @@
+{
+  "channel": "qps",
+  "channelTitle": "¿Qué Pasaría Si...?",
+  "totalEpisodes": 30,
+  "episodes": [
+    {
+      "id": 1,
+      "slug": "qps-01-sin-dormir-11-dias",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría en tu cuerpo si no dormís durante 11 días?",
+      "youtubeTitle": "¿Qué pasa si no dormís por 11 días? #Shorts",
+      "ctaQuestion": "¿Cuántos días aguantarías vos?",
+      "milestones": ["HORA 0", "HORA 24", "DÍA 4", "DÍA 11"],
+      "locations": ["bedroom", "office", "street-night", "car-interior"],
+      "phases": [
+        {
+          "milestoneIndex": 0,
+          "progress": 10,
+          "env": "bedroom",
+          "metrics": [{ "label": "PULSO", "value": "74 BPM", "level": "ok" }, { "label": "ENERGÍA", "value": "95%", "level": "ok" }],
+          "lines": [
+            "A las 24 horas tu cerebro dispara adrenalina para compensar el cansancio.",
+            "Te sentís eufórico, pero tus reflejos ya equivalen a estar borracho."
+          ]
+        },
+        {
+          "milestoneIndex": 1,
+          "progress": 38,
+          "env": "office",
+          "metrics": [{ "label": "PULSO", "value": "118 BPM", "level": "warn" }, { "label": "CORTISOL", "value": "ALTO", "level": "warn" }],
+          "lines": [
+            "Al día dos tu sistema inmune cae y el cortisol dispara tu presión.",
+            "Tu mente apaga zonas enteras en microsueños de segundos con ojos abiertos."
+          ]
+        },
+        {
+          "milestoneIndex": 2,
+          "progress": 72,
+          "env": "street-night",
+          "metrics": [{ "label": "PULSO", "value": "148 BPM", "level": "danger" }, { "label": "TEMP", "value": "35.4°C", "level": "warn" }],
+          "lines": [
+            "En el día cuatro empiezan las alucinaciones reales y paranoia extrema.",
+            "Los objetos se deforman y tu memoria de corto plazo se borra."
+          ]
+        },
+        {
+          "milestoneIndex": 3,
+          "progress": 100,
+          "env": "car-interior",
+          "metrics": [{ "label": "PULSO", "value": "165 BPM", "level": "danger" }, { "label": "CEREBRO", "value": "CRÍTICO", "level": "danger" }],
+          "lines": [
+            "Al día once tu cerebro empieza a devorar sus propias conexiones.",
+            "El récord humano fue once días y dejó secuelas por meses."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "qps-02-tierra-deja-de-girar-5-segundos",
+      "category": "fisica",
+      "question": "¿Qué pasaría si la Tierra deja de girar por 5 segundos?",
+      "youtubeTitle": "¿Si la Tierra frena 5 segundos? #Shorts",
+      "ctaQuestion": "¿Sobrevivirías al segundo uno?",
+      "milestones": ["SEG 0", "SEG 1", "SEG 3", "SEG 5"],
+      "locations": ["street-night", "office", "car-interior", "supermarket"],
+      "phases": [
+        {
+          "milestoneIndex": 0,
+          "progress": 15,
+          "env": "street-night",
+          "metrics": [{ "label": "VELOCIDAD", "value": "1.670 KM/H", "level": "danger" }, { "label": "IMPACTO", "value": "INMINENTE", "level": "warn" }],
+          "lines": [
+            "El planeta frena en seco, pero la atmósfera sigue a mil seiscientos kilómetros por hora.",
+            "En el segundo uno, todo lo que no esté anclado sale disparado al este."
+          ]
+        },
+        {
+          "milestoneIndex": 1,
+          "progress": 45,
+          "env": "car-interior",
+          "metrics": [{ "label": "VIENTO", "value": "MACH 1.3", "level": "danger" }, { "label": "GRAVEDAD", "value": "INERCIA", "level": "danger" }],
+          "lines": [
+            "Autos, edificios y árboles vuelan como proyectiles a velocidad supersónica.",
+            "La fricción del viento incendia bosques enteros en cuestión de instantes."
+          ]
+        },
+        {
+          "milestoneIndex": 2,
+          "progress": 75,
+          "env": "office",
+          "metrics": [{ "label": "TSUNAMI", "value": "400 M", "level": "danger" }, { "label": "SISMOS", "value": "MAG 10", "level": "danger" }],
+          "lines": [
+            "Al segundo tres, los océanos se levantan formando megatsunamis gigantes.",
+            "La corteza terrestre se fractura liberando terremotos nunca registrados."
+          ]
+        },
+        {
+          "milestoneIndex": 3,
+          "progress": 100,
+          "env": "supermarket",
+          "metrics": [{ "label": "SOLO POLOS", "value": "A SALVO", "level": "warn" }, { "label": "DAÑO", "value": "GLOBAL", "level": "danger" }],
+          "lines": [
+            "Al segundo cinco solo sobreviviría quien esté justo en los polos.",
+            "Solo cinco segundos bastan para reiniciar la civilización humana."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "qps-03-caer-en-agujero-negro",
+      "category": "espacio",
+      "question": "¿Qué pasaría si caés dentro de un agujero negro?",
+      "youtubeTitle": "¿Qué pasa si caés en un agujero negro? #Shorts",
+      "ctaQuestion": "¿Te animarías a ver el horizonte?",
+      "milestones": ["KM 10.000", "HORIZONTE", "SEG 3", "NÚCLEO"],
+      "locations": ["street-night", "subway-station", "apartment-hallway", "office"],
+      "phases": [
+        {
+          "milestoneIndex": 0,
+          "progress": 15,
+          "env": "street-night",
+          "metrics": [{ "label": "GRAVEDAD", "value": "100.000 G", "level": "warn" }, { "label": "TIEMPO", "value": "LENTO", "level": "warn" }],
+          "lines": [
+            "Al acercarte, la luz de las estrellas se curva en un anillo cegador.",
+            "Para alguien que te mira desde lejos, tu reloj casi se detiene."
+          ]
+        },
+        {
+          "milestoneIndex": 1,
+          "progress": 45,
+          "env": "subway-station",
+          "metrics": [{ "label": "ESCAPE", "value": "0%", "level": "danger" }, { "label": "VELOCIDAD", "value": "LUZ", "level": "danger" }],
+          "lines": [
+            "Al cruzar el horizonte de eventos ni la luz puede volver atrás.",
+            "No sentís un muro, pero el universo entero queda comprimido arriba tuyo."
+          ]
+        },
+        {
+          "milestoneIndex": 2,
+          "progress": 78,
+          "env": "apartment-hallway",
+          "metrics": [{ "label": "TENSIÓN", "value": "EXTREMA", "level": "danger" }, { "label": "CUERPO", "value": "ESTIRADO", "level": "danger" }],
+          "lines": [
+            "La gravedad tira millones de veces más fuerte de tus pies que de tu cabeza.",
+            "Tu cuerpo se estira como un hilo fino en la llamada espaguetificación."
+          ]
+        },
+        {
+          "milestoneIndex": 3,
+          "progress": 100,
+          "env": "office",
+          "metrics": [{ "label": "DENSIDAD", "value": "INFINITA", "level": "danger" }, { "label": "TIEMPO", "value": "FIN", "level": "danger" }],
+          "lines": [
+            "En milisegundos tus átomos se aplastan en un punto de densidad infinita.",
+            "Para vos duró segundos; afuera ya pasaron miles de millones de años."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "qps-04-desaparecen-todos-los-insectos",
+      "category": "naturaleza",
+      "question": "¿Qué pasaría si desaparecen todos los insectos del planeta hoy?",
+      "youtubeTitle": "¿Si desaparecen todos los insectos hoy? #Shorts",
+      "ctaQuestion": "¿Seguirías queriendo eliminarlos?",
+      "milestones": ["DÍA 1", "MES 1", "AÑO 1", "AÑO 5"],
+      "locations": ["supermarket", "street-night", "house_front_street", "office"],
+      "phases": [
+        {
+          "milestoneIndex": 0,
+          "progress": 15,
+          "env": "house_front_street",
+          "metrics": [{ "label": "INSECTOS", "value": "0", "level": "warn" }, { "label": "SILENCIO", "value": "TOTAL", "level": "ok" }],
+          "lines": [
+            "El primer día festejás sin mosquitos ni cucarachas en casa.",
+            "Pero los bosques quedan en silencio porque aves y ranas pierden su alimento."
+          ]
+        },
+        {
+          "milestoneIndex": 1,
+          "progress": 45,
+          "env": "supermarket",
+          "metrics": [{ "label": "POLINIZACIÓN", "value": "0%", "level": "danger" }, { "label": "FRUTAS", "value": "-75%", "level": "warn" }],
+          "lines": [
+            "Al primer mes sin abejas ni mariposas, la polinización colapsa por completo.",
+            "Frutas, verduras y café desaparecen rápido de las góndolas."
+          ]
+        },
+        {
+          "milestoneIndex": 2,
+          "progress": 78,
+          "env": "street-night",
+          "metrics": [{ "label": "SUELO", "value": "TÓXICO", "level": "danger" }, { "label": "RESIDUOS", "value": "+400%", "level": "danger" }],
+          "lines": [
+            "En un año sin escarabajos ni hormigas, la materia orgánica no se descompone.",
+            "Los suelos se vuelven estériles y las plagas de hongos invaden campos."
+          ]
+        },
+        {
+          "milestoneIndex": 3,
+          "progress": 100,
+          "env": "office",
+          "metrics": [{ "label": "COSECHAS", "value": "-80%", "level": "danger" }, { "label": "COLAPSO", "value": "CRÍTICO", "level": "danger" }],
+          "lines": [
+            "A los cinco años la cadena alimentaria entera se derrumba sin remedio.",
+            "Los bichos que odiamos sostienen casi toda la vida en la Tierra."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "qps-05-solo-bebidas-energeticas-30-dias",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría si tomás solo bebidas energéticas por 30 días?",
+      "youtubeTitle": "¿Solo energizantes por 30 días? #Shorts",
+      "ctaQuestion": "¿Cuántos días aguantarías vos?",
+      "milestones": ["DÍA 1", "DÍA 7", "DÍA 18", "DÍA 30"],
+      "locations": ["supermarket", "office", "bedroom", "street-night"],
+      "phases": [
+        {
+          "milestoneIndex": 0,
+          "progress": 15,
+          "env": "supermarket",
+          "metrics": [{ "label": "PULSO", "value": "105 BPM", "level": "warn" }, { "label": "AZÚCAR", "value": "PICO", "level": "warn" }],
+          "lines": [
+            "El primer día sentís energía explosiva, pero tu corazón ya trabaja forzado.",
+            "Cada lata mete cafeína y azúcar equivalentes a varias tazas de café."
+          ]
+        },
+        {
+          "milestoneIndex": 1,
+          "progress": 42,
+          "env": "office",
+          "metrics": [{ "label": "PULSO", "value": "132 BPM", "level": "warn" }, { "label": "AGUA", "value": "BAJA", "level": "danger" }],
+          "lines": [
+            "En la primera semana sufrís deshidratación severa e insomnio constante.",
+            "Tus manos tiemblan y la ansiedad te acelera el pecho sin parar."
+          ]
+        },
+        {
+          "milestoneIndex": 2,
+          "progress": 75,
+          "env": "bedroom",
+          "metrics": [{ "label": "RIÑONES", "value": "AL LÍMITE", "level": "danger" }, { "label": "PRESIÓN", "value": "175/110", "level": "danger" }],
+          "lines": [
+            "Al día dieciocho tus riñones colapsan filtrando taurina y sodio extremo.",
+            "Aparecen arritmias peligrosas y dolores agudos en el pecho."
+          ]
+        },
+        {
+          "milestoneIndex": 3,
+          "progress": 100,
+          "env": "street-night",
+          "metrics": [{ "label": "PULSO", "value": "168 BPM", "level": "danger" }, { "label": "RIESGO", "value": "INFARTO", "level": "danger" }],
+          "lines": [
+            "Antes del día treinta el riesgo de falla cardíaca o convulsión es crítico.",
+            "Ningún cuerpo humano soporta un mes reemplazando agua por cafeína pura."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "qps-06-sin-tomar-agua-7-dias",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría en tu cuerpo si no tomás agua durante 7 días?",
+      "youtubeTitle": "¿Qué pasa si no tomás agua 7 días? #Shorts",
+      "ctaQuestion": "¿Cuánto tiempo aguantarías sin agua?",
+      "milestones": ["HORA 12", "DÍA 2", "DÍA 4", "DÍA 7"],
+      "locations": ["bedroom", "office", "street-night", "supermarket"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 15, "env": "office", "metrics": [{ "label": "AGUA", "value": "-3%", "level": "warn" }, { "label": "PULSO", "value": "94 BPM", "level": "ok" }], "lines": ["A las doce horas tu sangre se espesa y el cerebro dispara sed intensa.", "La concentración cae rápido y empieza un dolor de cabeza punzante."] },
+        { "milestoneIndex": 1, "progress": 45, "env": "street-night", "metrics": [{ "label": "AGUA", "value": "-7%", "level": "warn" }, { "label": "RIÑÓN", "value": "ALERTA", "level": "warn" }], "lines": ["Al día dos dejás de transpirar y tus riñones frenan la producción de orina.", "Tu temperatura sube porque el cuerpo ya no puede refrigerarse."] },
+        { "milestoneIndex": 2, "progress": 75, "env": "bedroom", "metrics": [{ "label": "TEMP", "value": "40.2°C", "level": "danger" }, { "label": "PULSO", "value": "152 BPM", "level": "danger" }], "lines": ["En el día cuatro el cerebro se encoge levemente causando delirios.", "Tu corazón late desbocado intentando bombear sangre densa."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "supermarket", "metrics": [{ "label": "ÓRGANOS", "value": "FALLO", "level": "danger" }, { "label": "LÍMITE", "value": "CRÍTICO", "level": "danger" }], "lines": ["Para el día siete los órganos vitales fallan en cadena sin agua.", "Podés vivir semanas sin comida, pero apenas unos días sin hidratarte."] }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "qps-07-sol-se-apaga-8-minutos",
+      "category": "espacio",
+      "question": "¿Qué pasaría si el Sol se apaga ahora mismo?",
+      "youtubeTitle": "¿Qué pasa si el Sol se apaga hoy? #Shorts",
+      "ctaQuestion": "¿Qué harías en esos 8 minutos?",
+      "milestones": ["MIN 0", "MIN 8", "DÍA 7", "AÑO 1"],
+      "locations": ["street-night", "car-interior", "office", "supermarket"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 15, "env": "car-interior", "metrics": [{ "label": "LUZ", "value": "NORMAL", "level": "ok" }, { "label": "AVISO", "value": "8 MIN", "level": "warn" }], "lines": ["Durante ocho minutos y veinte segundos nadie en la Tierra notaría nada.", "La última luz solar todavía estaría viajando por el espacio."] },
+        { "milestoneIndex": 1, "progress": 42, "env": "street-night", "metrics": [{ "label": "CIELO", "value": "NEGRO", "level": "danger" }, { "label": "ÓRBITA", "value": "ROTA", "level": "danger" }], "lines": ["De golpe el cielo se vuelve noche eterna y la Luna desaparece.", "Sin gravedad solar, la Tierra sale disparada en línea recta al vacío."] },
+        { "milestoneIndex": 2, "progress": 75, "env": "supermarket", "metrics": [{ "label": "TEMP", "value": "0°C", "level": "warn" }, { "label": "PLANTAS", "value": "MUERTAS", "level": "danger" }], "lines": ["En siete días la temperatura global cae bajo cero y la fotosíntesis muere.", "Los supermercados colapsan y la gente busca calor bajo tierra."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "TEMP", "value": "-73°C", "level": "danger" }, { "label": "OCÉANOS", "value": "HIELO", "level": "danger" }], "lines": ["Al año el planeta es una bola congelada a setenta grados bajo cero.", "Solo sobrevivirían microbios cerca de volcanes en el fondo del mar."] }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "qps-08-oxigeno-se-duplica-tierra",
+      "category": "naturaleza",
+      "question": "¿Qué pasaría si el oxígeno de la Tierra se duplica hoy?",
+      "youtubeTitle": "¿Si se duplica el oxígeno hoy? #Shorts",
+      "ctaQuestion": "¿Te animarías a ver insectos gigantes?",
+      "milestones": ["HORA 1", "DÍA 3", "MES 6", "AÑO 10"],
+      "locations": ["street-night", "office", "car-interior", "supermarket"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "office", "metrics": [{ "label": "OXÍGENO", "value": "42%", "level": "warn" }, { "label": "ENERGÍA", "value": "+140%", "level": "ok" }], "lines": ["En la primera hora sentirías una lucidez y resistencia física sobrehumanas.", "Tus músculos se cansarían mucho menos al recibir doble oxígeno."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "car-interior", "metrics": [{ "label": "FUEGO", "value": "EXPLOSIVO", "level": "danger" }, { "label": "RIESGO", "value": "EXTREMO", "level": "danger" }], "lines": ["Pero una chispa mínima desataría incendios imposibles de apagar.", "Hasta la madera mojada ardería como gasolina pura."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "supermarket", "metrics": [{ "label": "PULMONES", "value": "TOXICIDAD", "level": "danger" }, { "label": "OXIDACIÓN", "value": "RÁPIDA", "level": "warn" }], "lines": ["Con los meses el exceso de oxígeno dañaría tus pulmones y retina.", "El hierro se oxidaría mucho más rápido en autos y edificios."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "street-night", "metrics": [{ "label": "INSECTOS", "value": "GIGANTES", "level": "danger" }, { "label": "AIRE", "value": "DENSO", "level": "warn" }], "lines": ["En generaciones, arañas y libélulas crecerían al tamaño de pájaros.", "Hace trescientos millones de años la Tierra ya fue exactamente así."] }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "qps-09-gravedad-desaparece-10-segundos",
+      "category": "fisica",
+      "question": "¿Qué pasaría si la gravedad desaparece durante 10 segundos?",
+      "youtubeTitle": "¿Sin gravedad por 10 segundos? #Shorts",
+      "ctaQuestion": "¿Dónde preferirías estar en ese momento?",
+      "milestones": ["SEG 0", "SEG 2", "SEG 6", "SEG 10"],
+      "locations": ["street-night", "office", "car-interior", "apartment-hallway"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 15, "env": "office", "metrics": [{ "label": "GRAVEDAD", "value": "0 G", "level": "danger" }, { "label": "ALTURA", "value": "+3 M", "level": "warn" }], "lines": ["En el primer instante todo objeto suelto empieza a flotar hacia el techo.", "Si estás bajo techo te salvás, pero afuera ya estás despegando."] },
+        { "milestoneIndex": 1, "progress": 45, "env": "street-night", "metrics": [{ "label": "ALTURA", "value": "+80 M", "level": "danger" }, { "label": "AIRE", "value": "ESCAPA", "level": "danger" }], "lines": ["Por la rotación terrestre, autos y personas al aire libre suben decenas de metros.", "La atmósfera misma empieza a fugarse directo hacia el espacio."] },
+        { "milestoneIndex": 2, "progress": 75, "env": "car-interior", "metrics": [{ "label": "PRESIÓN", "value": "CAE", "level": "danger" }, { "label": "OÍDOS", "value": "DOLOR", "level": "danger" }], "lines": ["Al segundo seis la presión atmosférica cae rompiendo tímpanos y vidrios.", "El agua de mares y piletas sube convertida en masas flotantes."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "apartment-hallway", "metrics": [{ "label": "GRAVEDAD", "value": "1 G", "level": "danger" }, { "label": "CAÍDA", "value": "MORTAL", "level": "danger" }], "lines": ["Al segundo diez la gravedad vuelve y todo cae al suelo de golpe.", "Solo diez segundos sin peso cambiarían la faz del planeta."] }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "qps-10-sin-luz-solar-1-anio",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría en tu cuerpo si vivís 1 año sin luz solar?",
+      "youtubeTitle": "¿Qué pasa si vivís 1 año sin sol? #Shorts",
+      "ctaQuestion": "¿Aguantarías un año en oscuridad?",
+      "milestones": ["MES 1", "MES 4", "MES 8", "AÑO 1"],
+      "locations": ["apartment-hallway", "bedroom", "office", "subway-station"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "bedroom", "metrics": [{ "label": "VITAMINA D", "value": "BAJA", "level": "warn" }, { "label": "SUEÑO", "value": "ALTERADO", "level": "warn" }], "lines": ["El primer mes tu reloj biológico se desajusta y perdés el ritmo del sueño.", "La serotonina baja causando fatiga constante e irritabilidad."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "office", "metrics": [{ "label": "VITAMINA D", "value": "-70%", "level": "danger" }, { "label": "DEFENSAS", "value": "DÉBILES", "level": "warn" }], "lines": ["Al mes cuatro la falta de vitamina D frena la absorción de calcio.", "Tus músculos pierden fuerza y te enfermás con cualquier resfrío."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "subway-station", "metrics": [{ "label": "HUESOS", "value": "FRÁGILES", "level": "danger" }, { "label": "ÁNIMO", "value": "CRÍTICO", "level": "danger" }], "lines": ["Al octavo mes tus huesos se debilitan y la depresión se vuelve severa.", "Tu vista se vuelve hipersensible a cualquier brillo mínimo."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "apartment-hallway", "metrics": [{ "label": "PIEL", "value": "PÁLIDA", "level": "warn" }, { "label": "SALUD", "value": "RIESGO", "level": "danger" }], "lines": ["Al año tu cuerpo apenas resiste sin suplementos médicos estrictos.", "El sol es una droga biológica que tu cuerpo necesita todos los días."] }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "qps-11-solo-comida-rapida-60-dias",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría si comés solo comida rápida durante 60 días?",
+      "youtubeTitle": "¿Solo comida rápida por 60 días? #Shorts",
+      "ctaQuestion": "¿Cuántos días aguantarías este reto?",
+      "milestones": ["DÍA 1", "DÍA 15", "DÍA 35", "DÍA 60"],
+      "locations": ["supermarket", "office", "bedroom", "car-interior"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 15, "env": "supermarket", "metrics": [{ "label": "DOPAMINA", "value": "ALTA", "level": "ok" }, { "label": "SODIO", "value": "3X", "level": "warn" }], "lines": ["Los primeros días tu cerebro libera dopamina por exceso de grasa y sal.", "Pero retenés líquido y te sentís hinchado después de cada comida."] },
+        { "milestoneIndex": 1, "progress": 45, "env": "office", "metrics": [{ "label": "PESO", "value": "+6 KG", "level": "warn" }, { "label": "ENERGÍA", "value": "BAJA", "level": "warn" }], "lines": ["Al día quince subís varios kilos y sufrís bajones bruscos de azúcar.", "Tu flora intestinal pierde bacterias buenas y aparecen dolores estomacales."] },
+        { "milestoneIndex": 2, "progress": 75, "env": "bedroom", "metrics": [{ "label": "HÍGADO", "value": "GRASO", "level": "danger" }, { "label": "COLESTEROL", "value": "ALTO", "level": "danger" }], "lines": ["Al mes tus análisis muestran hígado graso y colesterol disparado.", "Dormís mal, roncás fuerte y te falta el aire al subir escaleras."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "car-interior", "metrics": [{ "label": "PRESIÓN", "value": "ALTA", "level": "danger" }, { "label": "ADICCIÓN", "value": "ACTIVA", "level": "danger" }], "lines": ["Al día sesenta tu cuerpo exige más ultraprocesados aunque te hagan mal.", "Bastan dos meses para acelerar años de desgaste cardiovascular."] }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "qps-12-nadar-fosa-marianas",
+      "category": "fisica",
+      "question": "¿Qué pasaría si nadás en el fondo de la Fosa de las Marianas?",
+      "youtubeTitle": "¿Si bajás a la Fosa de las Marianas? #Shorts",
+      "ctaQuestion": "¿Bajarías en un submarino ahí?",
+      "milestones": ["100 M", "1.000 M", "5.000 M", "11.000 M"],
+      "locations": ["street-night", "subway-station", "office", "apartment-hallway"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "street-night", "metrics": [{ "label": "PRESIÓN", "value": "11 ATM", "level": "warn" }, { "label": "LUZ", "value": "TENUE", "level": "ok" }], "lines": ["A cien metros la presión ya es once veces mayor que en la superficie.", "Tus pulmones se comprimen a una fracción de su tamaño normal."] },
+        { "milestoneIndex": 1, "progress": 45, "env": "subway-station", "metrics": [{ "label": "PRESIÓN", "value": "100 ATM", "level": "danger" }, { "label": "LUZ", "value": "0%", "level": "danger" }], "lines": ["A mil metros entrás en oscuridad absoluta y el agua roza los dos grados.", "Cualquier cavidad con aire en tu cuerpo colapsaría al instante."] },
+        { "milestoneIndex": 2, "progress": 75, "env": "apartment-hallway", "metrics": [{ "label": "PRESIÓN", "value": "500 ATM", "level": "danger" }, { "label": "PESO", "value": "EXTREMO", "level": "danger" }], "lines": ["A cinco mil metros la fuerza equivale a cincuenta aviones sobre vos.", "Hasta el acero común se dobla si tiene una mínima grieta."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "PRESIÓN", "value": "1.100 ATM", "level": "danger" }, { "label": "VIDA", "value": "ABISAL", "level": "warn" }], "lines": ["A once mil metros no quedarías ni un segundo intacto sin titanio.", "Aun así, existen peces translúcidos que viven tranquilos ahí abajo."] }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "qps-13-luna-desaparece-hoy",
+      "category": "espacio",
+      "question": "¿Qué pasaría si la Luna desaparece esta noche?",
+      "youtubeTitle": "¿Qué pasa si la Luna desaparece hoy? #Shorts",
+      "ctaQuestion": "¿Notarías primero las noches o el clima?",
+      "milestones": ["NOCHE 1", "MES 1", "AÑO 1", "SIGLO 1"],
+      "locations": ["street-night", "gas-station", "car-interior", "office"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 15, "env": "street-night", "metrics": [{ "label": "NOCHE", "value": "OSCURA", "level": "warn" }, { "label": "MAREAS", "value": "-75%", "level": "warn" }], "lines": ["La primera noche el cielo queda mucho más oscuro y brillan miles de estrellas.", "Las mareas oceánicas caen un setenta y cinco por ciento casi al instante."] },
+        { "milestoneIndex": 1, "progress": 45, "env": "gas-station", "metrics": [{ "label": "ECOSISTEMA", "value": "CAOS", "level": "danger" }, { "label": "VIENTO", "value": "+150%", "level": "warn" }], "lines": ["Al primer mes miles de especies marinas que dependen de la marea mueren.", "Los vientos se vuelven mucho más violentos al faltar el freno lunar."] },
+        { "milestoneIndex": 2, "progress": 75, "env": "car-interior", "metrics": [{ "label": "DÍA", "value": "MÁS CORTO", "level": "warn" }, { "label": "CLIMA", "value": "EXTREMO", "level": "danger" }], "lines": ["Con el tiempo la rotación terrestre acelera acortando la duración del día.", "Sin el equilibrio lunar, el eje del planeta empieza a tambalear."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "ESTACIONES", "value": "CAÓTICAS", "level": "danger" }, { "label": "POLOS", "value": "CAMBIAN", "level": "danger" }], "lines": ["En siglos pasaríamos de hielo tropical a desiertos ardientes en polos.", "La Luna es el estabilizador silencioso que hace habitable la Tierra."] }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "qps-14-sin-hablar-1-anio",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría si no hablás ni una palabra durante 1 año?",
+      "youtubeTitle": "¿Sin hablar ni una palabra 1 año? #Shorts",
+      "ctaQuestion": "¿Cuánto tiempo durarías en silencio?",
+      "milestones": ["DÍA 3", "MES 1", "MES 6", "AÑO 1"],
+      "locations": ["bedroom", "office", "supermarket", "apartment-hallway"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "supermarket", "metrics": [{ "label": "VOZ", "value": "MUDA", "level": "ok" }, { "label": "ESTRÉS", "value": "BAJA", "level": "ok" }], "lines": ["Los primeros tres días te cuesta horrores frenar el impulso de responder.", "Tus cuerdas vocales descansan y tu oído se vuelve mucho más atento."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "office", "metrics": [{ "label": "MÚSCULO", "value": "DÉBIL", "level": "warn" }, { "label": "MENTE", "value": "ACTIVA", "level": "warn" }], "lines": ["Al mes los músculos finos de tu laringe empiezan a perder tono.", "Tu diálogo interno se vuelve tan fuerte que casi lo sentís real."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "apartment-hallway", "metrics": [{ "label": "ATROFIA", "value": "LEVE", "level": "warn" }, { "label": "HABLA", "value": "TORPE", "level": "danger" }], "lines": ["A los seis meses el cerebro reduce las rutas rápidas hacia el habla.", "Si intentaras susurrar, tu voz saldría rasposa y sin control."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "bedroom", "metrics": [{ "label": "RECUPERAR", "value": "SEMANAS", "level": "warn" }, { "label": "TONO", "value": "CAMBIADO", "level": "warn" }], "lines": ["Al año necesitarías semanas de terapia para recuperar fluidez normal.", "Tu voz es un músculo: si no la usás, tu propio cuerpo la olvida."] }
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "qps-15-fiebre-42-grados",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría en tu cuerpo si tu temperatura llega a 42°C?",
+      "youtubeTitle": "¿Qué pasa si tu fiebre llega a 42°C? #Shorts",
+      "ctaQuestion": "¿Cuál fue la fiebre más alta que tuviste?",
+      "milestones": ["38.5°C", "40°C", "41°C", "42°C"],
+      "locations": ["bedroom", "office", "street-night", "car-interior"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "bedroom", "metrics": [{ "label": "TEMP", "value": "38.5°C", "level": "ok" }, { "label": "DEFENSAS", "value": "ACTIVAS", "level": "ok" }], "lines": ["A treinta y ocho y medio tu cuerpo usa el calor como arma contra virus.", "Tiritás fuerte porque el cerebro quiere subir aún más el termostato."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "office", "metrics": [{ "label": "TEMP", "value": "40.0°C", "level": "warn" }, { "label": "PULSO", "value": "135 BPM", "level": "warn" }], "lines": ["Al llegar a cuarenta grados el pulso se dispara y sentís confusión.", "El sudor ya no alcanza para enfriar el núcleo de tus órganos."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "car-interior", "metrics": [{ "label": "TEMP", "value": "41.0°C", "level": "danger" }, { "label": "CEREBRO", "value": "DELIRIO", "level": "danger" }], "lines": ["A cuarenta y uno empiezan alucinaciones severas y riesgo de convulsión.", "Las proteínas celulares comienzan a deformarse por exceso de calor."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "street-night", "metrics": [{ "label": "TEMP", "value": "42.0°C", "level": "danger" }, { "label": "ESTADO", "value": "EMERGENCIA", "level": "danger" }], "lines": ["A cuarenta y dos grados el daño neuronal puede volverse irreversible.", "Solo cinco grados separan un cuerpo sano de una emergencia mortal."] }
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "qps-16-todos-humanos-saltan-a-la-vez",
+      "category": "fisica",
+      "question": "¿Qué pasaría si todos los humanos saltan al mismo tiempo?",
+      "youtubeTitle": "¿Si toda la humanidad salta a la vez? #Shorts",
+      "ctaQuestion": "¿Creías que moveríamos la Tierra?",
+      "milestones": ["SEG 0", "IMPACTO", "SEG 5", "HORA 1"],
+      "locations": ["street-night", "subway-station", "office", "car-interior"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "street-night", "metrics": [{ "label": "PERSONAS", "value": "8.000 M", "level": "ok" }, { "label": "MASA", "value": "500 M TON", "level": "warn" }], "lines": ["Si juntamos a ocho mil millones de personas entrarían en una sola ciudad.", "Al saltar todos a la vez liberan una energía brutal al caer."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "subway-station", "metrics": [{ "label": "SONIDO", "value": "200 DB", "level": "danger" }, { "label": "SISMO", "value": "MAG 6.5", "level": "danger" }], "lines": ["El golpe genera un estruendo de doscientos decibeles que revienta vidrios.", "Una onda sísmica local sacude calles, puentes y líneas de subte."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "office", "metrics": [{ "label": "ÓRBITA", "value": "0.0000%", "level": "ok" }, { "label": "TIERRA", "value": "INTACTA", "level": "ok" }], "lines": ["Sin embargo, la Tierra apenas se movería menos que el ancho de un átomo.", "Nuestra masa total es insignificante comparada con el planeta."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "car-interior", "metrics": [{ "label": "CAOS", "value": "TOTAL", "level": "danger" }, { "label": "TRÁNSITO", "value": "BLOQUEADO", "level": "danger" }], "lines": ["El verdadero desastre sería después: ocho mil millones atrapados sin salida.", "Faltarían agua, rutas y transporte para volver a casa en meses."] }
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "qps-17-internet-muere-30-dias",
+      "category": "experimento",
+      "question": "¿Qué pasaría si el internet se apaga en todo el mundo por 30 días?",
+      "youtubeTitle": "¿Sin internet en el mundo 30 días? #Shorts",
+      "ctaQuestion": "¿Qué es lo primero que harías?",
+      "milestones": ["HORA 1", "DÍA 2", "DÍA 10", "DÍA 30"],
+      "locations": ["office", "supermarket", "street-night", "police-station"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "office", "metrics": [{ "label": "RED", "value": "OFFLINE", "level": "danger" }, { "label": "PAGOS", "value": "CAÍDOS", "level": "warn" }], "lines": ["En la primera hora caen tarjetas, bancos, GPS y aplicaciones de mensajería.", "Nadie puede pagar nada si no tiene billetes físicos en el bolsillo."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "supermarket", "metrics": [{ "label": "STOCK", "value": "BAJO", "level": "warn" }, { "label": "VUELOS", "value": "CANCELADOS", "level": "danger" }], "lines": ["Al día dos los supermercados se vacían porque no funcionan los pedidos.", "Miles de vuelos quedan en tierra sin coordinación logística."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "police-station", "metrics": [{ "label": "ENERGÍA", "value": "INESTABLE", "level": "danger" }, { "label": "EFECTIVO", "value": "REY", "level": "warn" }], "lines": ["Al día diez hospitales y redes eléctricas operan en modo manual de emergencia.", "El papel, la radio FM y el efectivo vuelven a controlar la ciudad."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "street-night", "metrics": [{ "label": "PÉRDIDA", "value": "TRILLONES", "level": "danger" }, { "label": "VIDA", "value": "REAL", "level": "ok" }], "lines": ["Al mes la economía global retrocede décadas, pero la gente vuelve a hablarse.", "Un solo apagón muestra lo frágil que es nuestra vida digital."] }
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "qps-18-caminar-en-venus-1-segundo",
+      "category": "espacio",
+      "question": "¿Qué pasaría si caminás en Venus durante 1 segundo?",
+      "youtubeTitle": "¿1 segundo caminando en Venus? #Shorts",
+      "ctaQuestion": "¿Sabías que Venus es peor que Mercurio?",
+      "milestones": ["MS 0", "MS 200", "MS 600", "SEG 1"],
+      "locations": ["gas-station", "street-night", "office", "car-interior"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "gas-station", "metrics": [{ "label": "TEMP", "value": "465°C", "level": "danger" }, { "label": "PRESIÓN", "value": "92 ATM", "level": "danger" }], "lines": ["Apenas pisás Venus te golpea un horno a cuatrocientos sesenta grados.", "Es más caliente que Mercurio capaz de derretir plomo sólido."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "street-night", "metrics": [{ "label": "AIRE", "value": "CO2 + ÁCIDO", "level": "danger" }, { "label": "PESO", "value": "APLASTANTE", "level": "danger" }], "lines": ["La atmósfera pesa noventa veces más que la Tierra, como estar bajo un mar.", "Las nubes amarillas llueven ácido sulfúrico corrosivo sin parar."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "car-interior", "metrics": [{ "label": "TRAJE", "value": "FUNDIDO", "level": "danger" }, { "label": "VISIÓN", "value": "NARANJA", "level": "warn" }], "lines": ["Un traje espacial normal se aplasta y se incendia antes de medio segundo.", "Solo sondas soviéticas blindadas resistieron ahí poco más de una hora."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "TIEMPO", "value": "1 SEG", "level": "danger" }, { "label": "SUPERVIVENCIA", "value": "0%", "level": "danger" }], "lines": ["Antes de completar el primer segundo ya no quedaría rastro tuyo.", "Venus es el gemelo de la Tierra convertido en infierno físico."] }
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "qps-19-dejar-de-parpadear-24-horas",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría si dejás de parpadear durante 24 horas?",
+      "youtubeTitle": "¿Qué pasa si no parpadeás 24 horas? #Shorts",
+      "ctaQuestion": "¿Cuántos segundos aguantás sin parpadear?",
+      "milestones": ["MIN 1", "MIN 30", "HORA 6", "HORA 24"],
+      "locations": ["office", "bedroom", "street-night", "apartment-hallway"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "office", "metrics": [{ "label": "LÁGRIMA", "value": "SECA", "level": "warn" }, { "label": "ARDOR", "value": "LEVE", "level": "ok" }], "lines": ["Al primer minuto la película lagrimal se evapora y sentís arena en los ojos.", "Tu cerebro manda reflejos furiosos intentando bajar los párpados."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "bedroom", "metrics": [{ "label": "CÓRNEA", "value": "IRRITADA", "level": "warn" }, { "label": "VISIÓN", "value": "BORROSA", "level": "warn" }], "lines": ["A la media hora la córnea se inflama y ves halos borrosos en las luces.", "Tus ojos se ponen rojos dilatando vasos para pedir oxígeno."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "apartment-hallway", "metrics": [{ "label": "DAÑO", "value": "ÚLCERAS", "level": "danger" }, { "label": "DOLOR", "value": "AGUDO", "level": "danger" }], "lines": ["A las seis horas el tejido seco se agrieta formando microúlceras.", "Cada corriente de aire se siente como agujas sobre la pupila."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "street-night", "metrics": [{ "label": "VISIÓN", "value": "EN RIESGO", "level": "danger" }, { "label": "PARPADEOS", "value": "15.000/DÍA", "level": "ok" }], "lines": ["En veinticuatro horas podrías sufrir infecciones graves y pérdida visual.", "Parpadeamos quince mil veces al día sin notarlo para salvar la vista."] }
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "qps-20-oceanos-se-secan-hoy",
+      "category": "naturaleza",
+      "question": "¿Qué pasaría si todos los océanos se secan de golpe?",
+      "youtubeTitle": "¿Si los océanos se secan hoy? #Shorts",
+      "ctaQuestion": "¿Cuánto tiempo sobreviviría la humanidad?",
+      "milestones": ["DÍA 1", "MES 1", "AÑO 1", "AÑO 5"],
+      "locations": ["street-night", "gas-station", "supermarket", "office"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "street-night", "metrics": [{ "label": "AGUA MAR", "value": "0%", "level": "danger" }, { "label": "LLUVIA", "value": "PARA", "level": "danger" }], "lines": ["El primer día aparecen cordilleras gigantes y millones de barcos en tierra.", "Sin evaporación marina, el ciclo global de lluvias se corta de raíz."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "gas-station", "metrics": [{ "label": "TEMP", "value": "+15°C", "level": "danger" }, { "label": "OXÍGENO", "value": "BAJA", "level": "warn" }], "lines": ["Al mes la Tierra se recalienta porque el mar absorbía casi todo el calor.", "Perdemos más de la mitad del oxígeno que producía el plancton marino."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "supermarket", "metrics": [{ "label": "SEQUÍA", "value": "TOTAL", "level": "danger" }, { "label": "INCENDIOS", "value": "GLOBALES", "level": "danger" }], "lines": ["En un año ríos y lagos se evaporan convirtiendo bosques en desiertos.", "Las tormentas de polvo seco oscurecen el cielo de todos los continentes."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "TIERRA", "value": "DESIERTO", "level": "danger" }, { "label": "VIDA", "value": "EXTINTA", "level": "danger" }], "lines": ["En cinco años la Tierra se parecería demasiado a Marte.", "Sin océanos, el planeta azul no dura ni una década con vida."] }
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "qps-21-llueve-40-dias-sin-parar",
+      "category": "naturaleza",
+      "question": "¿Qué pasaría si llueve fuerte en todo el planeta por 40 días?",
+      "youtubeTitle": "¿Si llueve sin parar 40 días? #Shorts",
+      "ctaQuestion": "¿En qué piso preferirías vivir?",
+      "milestones": ["DÍA 1", "DÍA 7", "DÍA 20", "DÍA 40"],
+      "locations": ["street-night", "subway-station", "car-interior", "apartment-hallway"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "street-night", "metrics": [{ "label": "LLUVIA", "value": "CONTINUA", "level": "warn" }, { "label": "CALLES", "value": "ANEGADAS", "level": "warn" }], "lines": ["En las primeras horas los desagües colapsan y los subtes se inundan.", "El tránsito queda paralizado en casi todas las grandes ciudades."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "subway-station", "metrics": [{ "label": "RÍOS", "value": "DESBORDE", "level": "danger" }, { "label": "LUZ", "value": "CORTADA", "level": "danger" }], "lines": ["Al día siete los ríos desbordan tragándose barrios y rutas enteras.", "Las centrales eléctricas caen dejando millones de casas a oscuras."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "apartment-hallway", "metrics": [{ "label": "SUELO", "value": "BARRO", "level": "danger" }, { "label": "COSECHAS", "value": "PERDIDAS", "level": "danger" }], "lines": ["Al día veinte el suelo saturado provoca deslaves en montañas y edificios.", "Casi todas las cosechas se pudren bajo el agua sin sol."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "car-interior", "metrics": [{ "label": "NIVEL MAR", "value": "+2 M", "level": "danger" }, { "label": "CIUDADES", "value": "BAJO AGUA", "level": "danger" }], "lines": ["Al día cuarenta el mapa costero cambia y solo zonas altas resisten.", "El agua que nos da vida se vuelve imparable cuando no frena."] }
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "qps-22-tierra-gira-doble-rapido",
+      "category": "fisica",
+      "question": "¿Qué pasaría si la Tierra gira el doble de rápido?",
+      "youtubeTitle": "¿Si la Tierra gira el doble de rápido? #Shorts",
+      "ctaQuestion": "¿Te gustaría vivir días de 12 horas?",
+      "milestones": ["HORA 1", "DÍA 1", "MES 1", "AÑO 1"],
+      "locations": ["office", "street-night", "car-interior", "supermarket"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "office", "metrics": [{ "label": "DÍA", "value": "12 HORAS", "level": "warn" }, { "label": "PESO", "value": "-1%", "level": "ok" }], "lines": ["El día pasaría a durar solo doce horas: seis de luz y seis de noche.", "Además pesarías un poco menos en el ecuador por fuerza centrífuga."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "street-night", "metrics": [{ "label": "ECUADOR", "value": "INUNDADO", "level": "danger" }, { "label": "OCÉANO", "value": "+100 M", "level": "danger" }], "lines": ["El agua de los océanos migraría hacia el ecuador inundando países enteros.", "Ciudades tropicales quedarían cien metros bajo el mar."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "car-interior", "metrics": [{ "label": "HURACÁN", "value": "CAT 6", "level": "danger" }, { "label": "SATÉLITES", "value": "DESFASE", "level": "warn" }], "lines": ["Los huracanes girarían con violencia extrema y el GPS dejaría de coincidir.", "Tu reloj biológico colapsaría sin poder dormir ciclos normales."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "supermarket", "metrics": [{ "label": "CLIMA", "value": "EXTREMO", "level": "danger" }, { "label": "AÑO", "value": "730 DÍAS", "level": "warn" }], "lines": ["Un año tendría setecientos treinta días ultracortos y tormentas eternas.", "Nuestra calma diaria depende de girar exactamente a esta velocidad."] }
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "qps-23-perder-sentido-del-dolor",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría si dejás de sentir dolor para siempre?",
+      "youtubeTitle": "¿Si nunca más sintieras dolor? #Shorts",
+      "ctaQuestion": "¿Lo verías como superpoder o maldición?",
+      "milestones": ["DÍA 1", "MES 1", "AÑO 1", "AÑO 5"],
+      "locations": ["bedroom", "supermarket", "street-night", "office"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "supermarket", "metrics": [{ "label": "DOLOR", "value": "0%", "level": "ok" }, { "label": "ALARMA", "value": "APAGADA", "level": "warn" }], "lines": ["El primer día te sentís invencible: golpes y entrenamientos no duelen nada.", "Pero te quemás tomando café hirviendo sin darte cuenta."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "street-night", "metrics": [{ "label": "LESIONES", "value": "OCULTAS", "level": "warn" }, { "label": "HUESOS", "value": "RIESGO", "level": "danger" }], "lines": ["Al mes caminás con un tobillo fracturado empeorando la herida cada paso.", "Al dormir no cambiás de postura y tus articulaciones se desgastan."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "office", "metrics": [{ "label": "INFECCIÓN", "value": "SILENCIOSA", "level": "danger" }, { "label": "APÉNDICE", "value": "PELIGRO", "level": "danger" }], "lines": ["Al año podrías tener una apendicitis mortal sin notar un solo síntoma.", "Revisarte el cuerpo frente al espejo se vuelve rutina de supervivencia."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "bedroom", "metrics": [{ "label": "ESPERANZA", "value": "CORTA", "level": "danger" }, { "label": "VERDAD", "value": "TE SALVA", "level": "ok" }], "lines": ["Quienes nacen sin dolor rara vez pasan la juventud sin heridas graves.", "El dolor no es un castigo: es el guardaespaldas más fiel del cuerpo."] }
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "qps-24-congelar-cuerpo-100-anios",
+      "category": "experimento",
+      "question": "¿Qué pasaría si congelan tu cuerpo durante 100 años?",
+      "youtubeTitle": "¿Si congelan tu cuerpo 100 años? #Shorts",
+      "ctaQuestion": "¿Despertarías en el año 2126?",
+      "milestones": ["MIN 1", "HORA 1", "AÑO 50", "AÑO 100"],
+      "locations": ["office", "bedroom", "street-night", "subway-station"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "office", "metrics": [{ "label": "TEMP", "value": "-196°C", "level": "danger" }, { "label": "HIELO", "value": "CRISTALES", "level": "danger" }], "lines": ["Si te congelan directo, el agua dentro de tus células forma cristales filosos.", "Esos cristales rompen membranas y destruyen tejidos al instante."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "bedroom", "metrics": [{ "label": "SANGRE", "value": "VITRIFICADA", "level": "warn" }, { "label": "PULSO", "value": "0 BPM", "level": "danger" }], "lines": ["Por eso la criónica reemplaza tu sangre por químicos anticongelantes.", "Tu cuerpo queda vitrificado como vidrio sólido sin descomponerse."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "subway-station", "metrics": [{ "label": "TIEMPO", "value": "50 AÑOS", "level": "warn" }, { "label": "ENERGÍA", "value": "NITRÓGENO", "level": "ok" }], "lines": ["Durante décadas dependés de que nunca se corte el nitrógeno líquido.", "El mundo entero cambia mientras tu reloj biológico sigue en pausa."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "street-night", "metrics": [{ "label": "RETORNO", "value": "INCIERTO", "level": "warn" }, { "label": "CIENCIA", "value": "PENDIENTE", "level": "warn" }], "lines": ["Al año cien hoy todavía no existe tecnología para descongelarte vivo.", "Quienes lo pagan apuestan todo a que el futuro invente la cura."] }
+      ]
+    },
+    {
+      "id": 25,
+      "slug": "qps-25-caer-sin-paracaidas",
+      "category": "fisica",
+      "question": "¿Qué pasaría si caés desde un avión sin paracaídas?",
+      "youtubeTitle": "¿Si caés de un avión sin paracaídas? #Shorts",
+      "ctaQuestion": "¿Sabías que alguien sobrevivió a esto?",
+      "milestones": ["SEG 0", "SEG 12", "SEG 60", "IMPACTO"],
+      "locations": ["street-night", "gas-station", "car-interior", "office"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "street-night", "metrics": [{ "label": "ALTURA", "value": "4.000 M", "level": "danger" }, { "label": "VELOCIDAD", "value": "120 KM/H", "level": "warn" }], "lines": ["En los primeros segundos el viento te ruge en los oídos y perdés orientación.", "Tu cuerpo acelera rápido hasta chocar contra la resistencia del aire."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "gas-station", "metrics": [{ "label": "VELOCIDAD", "value": "200 KM/H", "level": "danger" }, { "label": "AIRE", "value": "HELADO", "level": "warn" }], "lines": ["A los doce segundos alcanzás velocidad terminal: doscientos kilómetros por hora.", "Abrí brazos y piernas en equis para frenar todo lo que puedas."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "car-interior", "metrics": [{ "label": "ALTURA", "value": "500 M", "level": "danger" }, { "label": "OBJETIVO", "value": "ÁRBOLES", "level": "warn" }], "lines": ["Jamás busques agua: a esa velocidad el agua es dura como cemento.", "Tu única chance real son ramas densas, nieve profunda o un techo blando."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "RÉCORD", "value": "10.000 M", "level": "ok" }, { "label": "CHANCE", "value": "0.01%", "level": "danger" }], "lines": ["Aunque parece imposible, una azafata sobrevivió a diez mil metros en 1972.", "Incluso en caída libre, saber dónde apuntar cambia el destino."] }
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "qps-26-corazon-late-doble-rapido",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría si tu corazón late el doble de rápido todo el día?",
+      "youtubeTitle": "¿Si tu corazón late el doble siempre? #Shorts",
+      "ctaQuestion": "¿Alguna vez sentiste taquicardia fuerte?",
+      "milestones": ["MIN 5", "HORA 2", "DÍA 1", "DÍA 5"],
+      "locations": ["office", "bedroom", "street-night", "car-interior"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "office", "metrics": [{ "label": "PULSO", "value": "150 BPM", "level": "warn" }, { "label": "SUDOR", "value": "ALTO", "level": "warn" }], "lines": ["Estando quieto en tu silla, tu pecho golpearía como si corrieras una maratón.", "Empezás a transpirar frío y sentís falta de aire al hablar."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "street-night", "metrics": [{ "label": "OXÍGENO", "value": "BAJA", "level": "danger" }, { "label": "MAREO", "value": "FUERTE", "level": "warn" }], "lines": ["A las dos horas el corazón late tan rápido que no llega a llenarse de sangre.", "Paradójicamente, menos sangre oxigenada llega a tu cerebro y te mareás."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "bedroom", "metrics": [{ "label": "MÚSCULO", "value": "AGOTADO", "level": "danger" }, { "label": "PRESIÓN", "value": "CAE", "level": "danger" }], "lines": ["Al cumplir un día entero el músculo cardíaco entra en agotamiento extremo.", "Tu presión arterial se desploma y el cansancio no te deja pararte."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "car-interior", "metrics": [{ "label": "RIESGO", "value": "COLAPSO", "level": "danger" }, { "label": "LATIDOS", "value": "200.000/DÍA", "level": "danger" }], "lines": ["En pocos días sin atención médica el corazón entra en insuficiencia grave.", "El ritmo tranquilo en reposo es lo que mantiene vivo ese motor cien años."] }
+      ]
+    },
+    {
+      "id": 27,
+      "slug": "qps-27-comer-10-veces-mas-sal",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría si comés 10 veces más sal de lo normal por una semana?",
+      "youtubeTitle": "¿10 veces más sal por 7 días? #Shorts",
+      "ctaQuestion": "¿Le ponés mucha sal a la comida?",
+      "milestones": ["HORA 2", "DÍA 2", "DÍA 5", "DÍA 7"],
+      "locations": ["supermarket", "bedroom", "office", "street-night"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "supermarket", "metrics": [{ "label": "SODIO", "value": "50 G/DÍA", "level": "danger" }, { "label": "SED", "value": "EXTREMA", "level": "warn" }], "lines": ["A las dos horas tus células pierden agua por ósmosis y te mata la sed.", "Tu boca se seca y los dedos se hinchan reteniendo líquido."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "office", "metrics": [{ "label": "PRESIÓN", "value": "180/115", "level": "danger" }, { "label": "PULSO", "value": "124 BPM", "level": "warn" }], "lines": ["Al segundo día tu volumen sanguíneo crece disparando la presión arterial.", "Sentís latidos fuertes en las sienes y visión ligeramente nublada."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "bedroom", "metrics": [{ "label": "RIÑONES", "value": "SATURADOS", "level": "danger" }, { "label": "CEREBRO", "value": "CONFUSIÓN", "level": "danger" }], "lines": ["Al día cinco tus riñones no alcanzan a filtrar tanto sodio en sangre.", "La hipernatremia empieza a afectar tus neuronas causando confusión."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "street-night", "metrics": [{ "label": "RIESGO", "value": "ACV", "level": "danger" }, { "label": "LÍMITE", "value": "5 G/DÍA", "level": "ok" }], "lines": ["Antes de la semana el riesgo de derrame o edema cerebral es altísimo.", "Un mineral cotidiano en exceso se transforma rápido en veneno."] }
+      ]
+    },
+    {
+      "id": 28,
+      "slug": "qps-28-sin-banarse-1-anio",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría en tu piel si no te bañás durante 1 año?",
+      "youtubeTitle": "¿Qué pasa si no te bañás 1 año? #Shorts",
+      "ctaQuestion": "¿Cuál fue tu récord sin bañarte?",
+      "milestones": ["DÍA 3", "MES 1", "MES 6", "AÑO 1"],
+      "locations": ["bedroom", "apartment-hallway", "subway-station", "office"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "bedroom", "metrics": [{ "label": "BACTERIAS", "value": "10X", "level": "warn" }, { "label": "OLOR", "value": "FUERTE", "level": "warn" }], "lines": ["Al tercer día las bacterias descomponen tu sudor multiplicando el mal olor.", "El sebo natural empieza a acumularse en cara, cuero cabelludo y espalda."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "subway-station", "metrics": [{ "label": "POROS", "value": "TAPADOS", "level": "warn" }, { "label": "PICAZÓN", "value": "ALTA", "level": "warn" }], "lines": ["Al mes las células muertas se mezclan con grasa formando capas gruesas.", "Aparecen picazón intensa, granos e infecciones leves en pliegues."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "apartment-hallway", "metrics": [{ "label": "HONGOS", "value": "ACTIVOS", "level": "danger" }, { "label": "PIEL", "value": "INFLAMADA", "level": "danger" }], "lines": ["A los seis meses hongos y dermatitis invaden pies, axilas y cuero cabelludo.", "Una mínima raspadura se infecta diez veces más fácil."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "CAPA", "value": "DERMATITIS", "level": "danger" }, { "label": "SALUD", "value": "ALTO RIESGO", "level": "danger" }], "lines": ["Al año tu piel sufre costras oscuras y riesgo constante de infección grave.", "Ducharse no es solo estética: es tu primera barrera médica."] }
+      ]
+    },
+    {
+      "id": 29,
+      "slug": "qps-29-estrella-explota-cerca-tierra",
+      "category": "espacio",
+      "question": "¿Qué pasaría si una estrella explota en supernova cerca de la Tierra?",
+      "youtubeTitle": "¿Si una supernova explota cerca? #Shorts",
+      "ctaQuestion": "¿Saldrías a mirar el cielo brillante?",
+      "milestones": ["SEG 1", "HORA 1", "DÍA 7", "MES 6"],
+      "locations": ["street-night", "gas-station", "office", "car-interior"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "street-night", "metrics": [{ "label": "BRILLO", "value": "2 SOLES", "level": "warn" }, { "label": "RAYOS", "value": "GAMMA", "level": "danger" }], "lines": ["De golpe aparece una segunda luz en el cielo más brillante que la Luna.", "Sin sonido alguno, una ola invisible de rayos gamma golpea la atmósfera."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "gas-station", "metrics": [{ "label": "OZONO", "value": "-50%", "level": "danger" }, { "label": "AURORAS", "value": "GLOBALES", "level": "warn" }], "lines": ["En horas las auroras cubren todo el planeta mientras la capa de ozono se rompe.", "Los satélites en órbita se fríen cortando comunicaciones globales."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "car-interior", "metrics": [{ "label": "UV", "value": "EXTREMO", "level": "danger" }, { "label": "CIELO", "value": "MARRÓN", "level": "danger" }], "lines": ["En días la radiación ultravioleta quema piel y plantas en pocos minutos.", "Los óxidos de nitrógeno tiñen el cielo de un tono marrón sombrío."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "office", "metrics": [{ "label": "CLIMA", "value": "ENFRÍA", "level": "danger" }, { "label": "REFUGIO", "value": "SUBSUELO", "level": "warn" }], "lines": ["Por meses el planeta se enfría y la vida debe refugiarse bajo techo.", "Por suerte hoy ninguna estrella capaz de explotar está lo bastante cerca."] }
+      ]
+    },
+    {
+      "id": 30,
+      "slug": "qps-30-vivir-a-cero-grados-sin-abrigo",
+      "category": "cuerpo-humano",
+      "question": "¿Qué pasaría en tu cuerpo si pasás la noche a 0°C sin abrigo?",
+      "youtubeTitle": "¿Una noche a 0°C sin abrigo? #Shorts",
+      "ctaQuestion": "¿Sabías por qué la gente se saca la ropa al final?",
+      "milestones": ["MIN 15", "HORA 1", "HORA 3", "HORA 6"],
+      "locations": ["street-night", "gas-station", "car-interior", "apartment-hallway"],
+      "phases": [
+        { "milestoneIndex": 0, "progress": 18, "env": "street-night", "metrics": [{ "label": "TEMP", "value": "36.2°C", "level": "ok" }, { "label": "MANOS", "value": "FRÍAS", "level": "warn" }], "lines": ["A los quince minutos tus vasos se cierran llevando sangre al pecho.", "Empezás a tiritar fuerte para fabricar calor quemando energía rápido."] },
+        { "milestoneIndex": 1, "progress": 48, "env": "gas-station", "metrics": [{ "label": "TEMP", "value": "34.5°C", "level": "warn" }, { "label": "HABLA", "value": "LENTA", "level": "warn" }], "lines": ["A la hora entrás en hipotermia: tus dedos no responden y hablás trabado.", "El cansancio te empuja con fuerza a sentarte en el suelo."] },
+        { "milestoneIndex": 2, "progress": 78, "env": "car-interior", "metrics": [{ "label": "TEMP", "value": "31.0°C", "level": "danger" }, { "label": "PULSO", "value": "45 BPM", "level": "danger" }], "lines": ["A las tres horas dejás de tiritar, una señal muy peligrosa.", "Al dilatarse los vasos por fallo nervioso, sentís un falso golpe de calor."] },
+        { "milestoneIndex": 3, "progress": 100, "env": "apartment-hallway", "metrics": [{ "label": "TEMP", "value": "28.0°C", "level": "danger" }, { "label": "CORAZÓN", "value": "CRÍTICO", "level": "danger" }], "lines": ["Por eso víctimas de hipotermia extrema llegan a quitarse la ropa al final.", "El frío engaña al cerebro antes de apagar el corazón."] }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,32 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const BROWSER = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const OUT_MP4 = path.join(ROOT, 'out', 'estacionamiento-diplomatico-25d.mp4');
+const WIN_EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const browserExecutable =
+  process.env.REMOTION_BROWSER_EXECUTABLE ||
+  (process.platform === 'win32' && fs.existsSync(WIN_EDGE) ? WIN_EDGE : undefined);
+const TIMELINE_PATH = path.join(ROOT, 'src', 'data', 'timeline.json');
+const timeline = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf8'));
+const slug = timeline.storySlug || 'short-video';
+const subdir = timeline.outputSubdir || (timeline.channel === 'qps' ? 'qps' : '');
+const OUT_DIR = subdir ? path.join(ROOT, 'out', subdir) : path.join(ROOT, 'out');
+fs.mkdirSync(OUT_DIR, { recursive: true });
+const OUT_MP4 = path.join(OUT_DIR, `${slug}.mp4`);
+
+const isRoblox = timeline.visualTheme === 'roblox' || timeline.channel === 'qps';
+const glBackend =
+  process.env.REMOTION_GL ||
+  (isRoblox ? (process.platform === 'linux' ? 'swiftshader' : 'angle') : undefined);
+const chromiumOptions = glBackend ? { gl: glBackend } : undefined;
+const concurrency = Number(process.env.REMOTION_CONCURRENCY || 2);
 
 async function main() {
-  console.log('1/3 Empaquetando proyecto Remotion v2 (sin caché pesada)...');
+  console.log(
+    `1/3 Empaquetando proyecto Remotion (${isRoblox ? 'Roblox 3D WebGL' : 'Bruno 2.5D'}${glBackend ? ` | gl=${glBackend}` : ''} | ${process.platform})...`
+  );
   const bundleLocation = await bundle({
     entryPoint: path.join(ROOT, 'src', 'index.jsx'),
     publicDir: path.join(ROOT, 'public'),
@@ -18,7 +37,8 @@ async function main() {
   const composition = await selectComposition({
     serveUrl: bundleLocation,
     id: 'ShortVideo',
-    browserExecutable: BROWSER,
+    ...(browserExecutable ? { browserExecutable } : {}),
+    ...(chromiumOptions ? { chromiumOptions } : {}),
   });
 
   console.log(`3/3 Renderizando ${composition.durationInFrames} cuadros (${(composition.durationInFrames / composition.fps).toFixed(2)}s) -> ${OUT_MP4}`);
@@ -30,8 +50,9 @@ async function main() {
     codec: 'h264',
     pixelFormat: 'yuv420p',
     outputLocation: OUT_MP4,
-    browserExecutable: BROWSER,
-    concurrency: 2,
+    ...(browserExecutable ? { browserExecutable } : {}),
+    ...(chromiumOptions ? { chromiumOptions } : {}),
+    concurrency,
     onProgress: ({ renderedFrames, encodedFrames, progress }) => {
       const pct = Math.floor(progress * 100);
       if (pct >= lastLoggedPct + 5 || renderedFrames === composition.durationInFrames) {

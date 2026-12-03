@@ -50,6 +50,20 @@ const ROLE_STYLES = {
     shoes: '#1D242B',
     pressBadge: true,
   },
+  manager: {
+    torso: '#3D5A80',
+    torsoShadow: '#293D57',
+    pants: '#1D2D44',
+    shoes: '#111318',
+    tie: '#98C1D9',
+  },
+  shadow: {
+    torso: '#0B0D14',
+    torsoShadow: '#05060A',
+    pants: '#0B0D14',
+    shoes: '#05060A',
+    shadowEntity: true,
+  },
 };
 
 export const Character25D = ({
@@ -61,8 +75,10 @@ export const Character25D = ({
   action = 'idle',
   flip = false,
   actorIndex = 0,
+  frozenFrame = null,
 }) => {
-  const frame = useCurrentFrame();
+  const currentFrame = useCurrentFrame();
+  const frame = frozenFrame !== null ? frozenFrame : currentFrame;
   const style = ROLE_STYLES[role] || ROLE_STYLES.bruno;
   const isBruno = role === 'bruno' || role === 'dad';
   const phase = actorIndex * 1.9;
@@ -141,9 +157,22 @@ export const Character25D = ({
     const cheer = Math.sin(frame * 0.5) * 14;
     leftShoulder = 140 + cheer;
     rightShoulder = -140 - cheer;
-  } else if (action === 'coffee' || action === 'mic' || action === 'phone') {
+  } else if (action === 'coffee' || action === 'mic' || action === 'phone' || action === 'holding_rules') {
     rightShoulder = -58;
     rightElbow = -62;
+  } else if (action === 'flashlight') {
+    rightShoulder = -88 + Math.sin(frame * 0.25) * 6;
+    rightElbow = -10;
+    leftShoulder = 24;
+  } else if (action === 'hiding') {
+    leftHip = -26;
+    rightHip = 26;
+    leftKnee = 45;
+    rightKnee = -45;
+    leftShoulder = 135;
+    leftElbow = 55;
+    rightShoulder = -135;
+    rightElbow = -55;
   } else if (action === 'signing') {
     rightShoulder = -78 + Math.sin(frame * 0.9) * 8;
     rightElbow = -30 + Math.cos(frame * 0.9) * 6;
@@ -474,29 +503,39 @@ export const Character25D = ({
 
           {/* ==================== ROUND WHITE CEL-SHADED HEAD (4px Black Outline) ==================== */}
           <g transform="translate(180, 128)">
-            {/* Base White Round Head */}
-            <circle cx="0" cy="0" r="72" fill="#FFFFFF" stroke={INK} strokeWidth={STROKE} />
-            {/* 2.5D Cel-Shaded Crescent Shadow on Left Side */}
-            <path
-              d="M-48,-52 A70,70 0 0,0 -42,56 A62,68 0 0,1 -48,-52 Z"
-              fill="#DCE4EE"
-            />
-
-            {/* THIEF BALACLAVA (Pasamontañas negro con abertura de ojos y boca) */}
-            {style.balaclava && (
+            {style.shadowEntity ? (
               <g>
-                <circle cx="0" cy="0" r="72" fill="#1C1F2A" stroke={INK} strokeWidth={STROKE} />
-                {/* Top knit rib */}
-                <ellipse cx="0" cy="-72" rx="16" ry="9" fill="#1C1F2A" stroke={INK} strokeWidth={STROKE} />
-                {/* Eye Mask Cutout */}
-                <rect x="-52" y="-36" width="104" height="46" rx="22" fill="#FFFFFF" stroke={INK} strokeWidth={STROKE} />
-                {/* Mouth Cutout */}
-                <ellipse cx="2" cy="29" rx="28" ry="20" fill="#FFFFFF" stroke={INK} strokeWidth={STROKE} />
+                <circle cx="0" cy="0" r="72" fill="#0B0D14" stroke="#000000" strokeWidth={STROKE} />
+                <ellipse cx="-24" cy="-8" rx="11" ry="7" fill="#FFFFFF" />
+                <ellipse cx="24" cy="-8" rx="11" ry="7" fill="#FFFFFF" />
               </g>
-            )}
+            ) : (
+              <>
+                {/* Base White Round Head */}
+                <circle cx="0" cy="0" r="72" fill="#FFFFFF" stroke={INK} strokeWidth={STROKE} />
+                {/* 2.5D Cel-Shaded Crescent Shadow on Left Side */}
+                <path
+                  d="M-48,-52 A70,70 0 0,0 -42,56 A62,68 0 0,1 -48,-52 Z"
+                  fill="#DCE4EE"
+                />
 
-            {/* Dynamic Facial Expression */}
-            {renderFace()}
+                {/* THIEF BALACLAVA (Pasamontañas negro con abertura de ojos y boca) */}
+                {style.balaclava && (
+                  <g>
+                    <circle cx="0" cy="0" r="72" fill="#1C1F2A" stroke={INK} strokeWidth={STROKE} />
+                    {/* Top knit rib */}
+                    <ellipse cx="0" cy="-72" rx="16" ry="9" fill="#1C1F2A" stroke={INK} strokeWidth={STROKE} />
+                    {/* Eye Mask Cutout */}
+                    <rect x="-52" y="-36" width="104" height="46" rx="22" fill="#FFFFFF" stroke={INK} strokeWidth={STROKE} />
+                    {/* Mouth Cutout */}
+                    <ellipse cx="2" cy="29" rx="28" ry="20" fill="#FFFFFF" stroke={INK} strokeWidth={STROKE} />
+                  </g>
+                )}
+
+                {/* Dynamic Facial Expression */}
+                {renderFace()}
+              </>
+            )}
 
             {/* BRUNO — MECHÓN FIJO (no modificar entre videos) */}
             {isBruno && (
@@ -585,6 +624,22 @@ export const Character25D = ({
                   <g transform="translate(-4, 50)">
                     <line x1="0" y1="0" x2="10" y2="44" stroke="#1D3557" strokeWidth="7" strokeLinecap="round" />
                     <line x1="0" y1="0" x2="10" y2="44" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+                  </g>
+                )}
+                {action === 'holding_rules' && (
+                  <g transform="translate(-26, 36) rotate(-8)">
+                    <rect x="0" y="0" width="54" height="68" rx="4" fill="#FFFBEA" stroke={INK} strokeWidth="3.5" />
+                    <line x1="10" y1="16" x2="44" y2="16" stroke="#E63946" strokeWidth="5" strokeLinecap="round" />
+                    <line x1="10" y1="30" x2="42" y2="30" stroke="#475569" strokeWidth="3.5" strokeLinecap="round" />
+                    <line x1="10" y1="42" x2="38" y2="42" stroke="#475569" strokeWidth="3.5" strokeLinecap="round" />
+                    <line x1="10" y1="54" x2="42" y2="54" stroke="#475569" strokeWidth="3.5" strokeLinecap="round" />
+                  </g>
+                )}
+                {action === 'flashlight' && (
+                  <g transform="translate(-8, 48)">
+                    <polygon points="10,28 190,-55 190,115" fill="rgba(255, 243, 176, 0.34)" />
+                    <rect x="-12" y="12" width="38" height="22" rx="5" fill="#334155" stroke={INK} strokeWidth="3.5" />
+                    <rect x="22" y="8" width="14" height="30" rx="4" fill="#FFD166" stroke={INK} strokeWidth="3.5" />
                   </g>
                 )}
                 {action === 'stamping' && (

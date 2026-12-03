@@ -1,212 +1,442 @@
-// Canal: "Dilemas con plata y contratos imposibles" — Protagonista fijo: Bruno.
-// Estructura obligatoria: 22 micro-escenas, 135-150 palabras.
-//   1-2 gancho | 3-7 facil | 8-15 escalada | 16-20 climax | 21-22 giro
-// Validar con: node scripts/validate-story.mjs
+// Generado automáticamente por scripts/write-episode.mjs
+// Serie: Bruno vs. Reglas de Supervivencia | S01 "El Turno Nocturno" | Episodio 1/6
+// Decisión previa aplicada: ninguna (inicio de temporada)
 
 export const STORY = {
-  slug: 'cien-mil-sin-celular',
-  title: 'Cien mil dólares por no desbloquear el celular',
-  niche: 'Dilemas con plata y contratos imposibles',
-  protagonist: 'bruno',
-  deal: {
-    amountUsd: 100000,
-    amountLabel: 'US$ 100.000',
-    days: 30,
-    rule: 'No desbloquear el celular durante 30 días',
-    penalty: 'Si lo desbloquea una sola vez, pierde todo',
+  "channel": "bruno",
+  "series": "Bruno vs. Reglas de Supervivencia",
+  "seasonId": "S01",
+  "seasonSlug": "el-turno-nocturno",
+  "seasonTitle": "El Turno Nocturno",
+  "niche": "Bruno vs. Reglas de Supervivencia",
+  "protagonist": "bruno",
+  "voice": {
+    "name": "es-AR-TomasNeural",
+    "rate": "+10%",
+    "pitch": "-2Hz"
   },
-  voice: { name: 'es-AR-TomasNeural', rate: '+18%', pitch: '-2Hz' },
-  scenes: [
-    // ==================== 1-2 GANCHO ====================
+  "slug": "s01-ep01-el-turno-nocturno",
+  "title": "El Turno Nocturno — Episodio 1: Las 3 Reglas de las 2:03 AM",
+  "episodeNumber": 1,
+  "isSeasonFinale": false,
+  "previousChoice": null,
+  "choice": {
+    "durationSec": 3.2,
+    "question": "¿QUÉ HACE BRUNO?",
+    "optionA": "Atender el teléfono en silencio",
+    "optionB": "Apagar todo y esconderse",
+    "riskyOption": "A",
+    "cta": "COMENTÁ A O B · MAÑANA 19:00 ANIMAMOS LA GANADORA"
+  },
+  "publish": {
+    "youtubeTitle": "¿Qué hace Bruno a las 2:03 AM? Votá A o B #Shorts",
+    "socialCaption": "S01 Ep. 1 de El Turno Nocturno. Suena el teléfono rojo y golpean su puerta al mismo tiempo. ¿A (atender en silencio) o B (apagar todo y esconderse)? Mañana a las 19:00 animo la ganadora.",
+    "hashtags": [
+      "#Shorts",
+      "#ReglasDeSupervivencia",
+      "#HistoriaInteractiva",
+      "#ElTurnoNocturno",
+      "#Animacion2D"
+    ]
+  },
+  "scenes": [
     {
-      id: 's01', beat: 'gancho', camera: 'crash-zoom-in', env: 'living_room',
-      text: 'A Bruno le ofrecieron cien mil dólares.',
-      actors: [
-        { role: 'bruno', x: 380, y: 1215, scale: 1.0, emotion: 'shocked', action: 'idle' },
-        { role: 'banker', x: 800, y: 1215, scale: 0.96, emotion: 'smirk', action: 'pointing', flip: true },
+      "id": "s01",
+      "beat": "gancho",
+      "mood": "tension",
+      "sfx": "phone",
+      "camera": "closeup",
+      "env": "office",
+      "prop": "red_phone_ring",
+      "text": "Si suena el teléfono rojo, jamás hables.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 430,
+          "y": 1230,
+          "scale": 1.02,
+          "emotion": "shocked",
+          "action": "idle"
+        }
       ],
-      props: ['cash_stacks', 'cash_rain'], hud: {}, sfx: ['cash'],
+      "hud": {
+        "clock": "02:03",
+        "clockAlert": true
+      }
     },
     {
-      id: 's02', beat: 'gancho', camera: 'low-angle', env: 'ministry_office',
-      text: 'Treinta días sin desbloquear el celular, o lo perdía todo.',
-      actors: [
-        { role: 'banker', x: 540, y: 1220, scale: 1.02, emotion: 'smirk', action: 'pointing' },
+      "id": "s02",
+      "beat": "gancho",
+      "mood": "curious",
+      "sfx": "tick",
+      "camera": "wide",
+      "env": "car-interior",
+      "text": "Bruno llegó de noche a cuidar un edificio.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 365,
+          "y": 1295,
+          "scale": 1.05,
+          "emotion": "neutral",
+          "action": "idle"
+        }
       ],
-      props: ['contract', 'phone_locked'], hud: {}, sfx: [],
-    },
-
-    // ==================== 3-7 FASE FÁCIL ====================
-    {
-      id: 's03', beat: 'facil', camera: 'crash-zoom-in', env: 'ministry_office',
-      text: 'Firmó sin leer la letra chica.',
-      actors: [
-        { role: 'bruno', x: 620, y: 1220, scale: 1.02, emotion: 'smirk', action: 'signing' },
-      ],
-      props: ['contract'], hud: {}, sfx: [],
-    },
-    {
-      id: 's04', beat: 'facil', camera: 'pan-right', env: 'living_room',
-      text: 'Pensó que era la plata más fácil.',
-      actors: [
-        { role: 'bruno', x: 540, y: 1215, scale: 1.02, emotion: 'happy', action: 'celebrating' },
-      ],
-      props: ['cash_stacks'], hud: {}, sfx: ['coins'],
+      "hud": {
+        "clock": "23:54"
+      }
     },
     {
-      id: 's05', beat: 'facil', camera: 'pan-left', env: 'bedroom',
-      text: 'Guardó el celular en un cajón y festejó.',
-      actors: [
-        { role: 'bruno', x: 640, y: 1215, scale: 1.0, emotion: 'happy', action: 'celebrating' },
+      "id": "s03",
+      "beat": "reglas",
+      "mood": "curious",
+      "sfx": "whoosh",
+      "camera": "pan-right",
+      "env": "street-night",
+      "text": "Pagaban fortuna, pero el encargado temblaba.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 380,
+          "y": 1245,
+          "scale": 0.98,
+          "emotion": "confused",
+          "action": "walking"
+        },
+        {
+          "role": "manager",
+          "x": 760,
+          "y": 1245,
+          "scale": 0.98,
+          "emotion": "paranoid",
+          "action": "holding_rules",
+          "flip": true
+        }
       ],
-      props: ['drawer_phone'], hud: { day: 1 }, sfx: [],
+      "hud": {
+        "clock": "23:58"
+      }
     },
     {
-      id: 's06', beat: 'facil', camera: 'low-angle', env: 'living_room',
-      text: 'Día tres. Ni lo extrañaba.',
-      actors: [
-        { role: 'bruno', x: 540, y: 1215, scale: 1.0, emotion: 'smirk', action: 'coffee' },
+      "id": "s04",
+      "beat": "reglas",
+      "mood": "curious",
+      "sfx": "tick",
+      "camera": "wide",
+      "env": "apartment-hallway",
+      "text": "En el pasillo le entregó tres reglas.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 360,
+          "y": 1240,
+          "scale": 0.98,
+          "emotion": "confused",
+          "action": "holding_rules"
+        },
+        {
+          "role": "manager",
+          "x": 740,
+          "y": 1240,
+          "scale": 0.98,
+          "emotion": "shocked",
+          "action": "pointing",
+          "flip": true
+        }
       ],
-      props: ['wall_clock'], hud: { day: 3 }, sfx: [],
+      "hud": {
+        "clock": "00:02"
+      }
     },
     {
-      id: 's07', beat: 'facil', camera: 'crash-zoom-in', env: 'living_room',
-      text: 'Se imaginaba nadando en billetes.',
-      actors: [
-        { role: 'bruno', x: 540, y: 1215, scale: 1.02, emotion: 'happy', action: 'celebrating' },
+      "id": "s05",
+      "beat": "reglas",
+      "mood": "tension",
+      "sfx": "tick",
+      "camera": "closeup",
+      "env": "office",
+      "prop": "clock_0015",
+      "text": "Uno: no mires monitores tras las dos.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 400,
+          "y": 1230,
+          "scale": 1,
+          "emotion": "neutral",
+          "action": "holding_rules"
+        }
       ],
-      props: ['cash_rain', 'cash_stacks'], hud: { day: 3 }, sfx: ['cash'],
-    },
-
-    // ==================== 8-15 ESCALADA PSICOLÓGICA ====================
-    {
-      id: 's08', beat: 'escalada', camera: 'camera-shake', env: 'bedroom',
-      text: 'Día siete. El cajón vibraba sin parar.',
-      actors: [
-        { role: 'bruno', x: 640, y: 1215, scale: 1.0, emotion: 'confused', action: 'idle' },
-      ],
-      props: ['drawer_buzzing'], hud: { day: 7 }, sfx: [],
-    },
-    {
-      id: 's09', beat: 'escalada', camera: 'crash-zoom-in', env: 'bedroom',
-      text: 'Le llegaban alertas del banco sin abrir.',
-      actors: [
-        { role: 'bruno', x: 380, y: 1215, scale: 1.0, emotion: 'shocked', action: 'panicking' },
-      ],
-      props: ['phone_alerts'], hud: { day: 7 }, sfx: ['coins'],
-    },
-    {
-      id: 's10', beat: 'escalada', camera: 'pan-right', env: 'bedroom',
-      text: 'Día doce. Ojeras enormes, cero sueño.',
-      actors: [
-        { role: 'bruno', x: 640, y: 1215, scale: 1.0, emotion: 'exhausted', action: 'idle' },
-      ],
-      props: ['wall_clock', 'drawer_buzzing'], hud: { day: 12 }, sfx: [],
+      "hud": {
+        "clock": "00:15",
+        "ruleNumber": 1,
+        "ruleText": "No mires monitores tras las 2:00"
+      }
     },
     {
-      id: 's11', beat: 'escalada', camera: 'low-angle', env: 'ministry_office',
-      text: 'Su jefe lo echó por no contestar.',
-      actors: [
-        { role: 'bruno', x: 330, y: 1220, scale: 0.98, emotion: 'exhausted', action: 'idle' },
-        { role: 'boss', x: 720, y: 1220, scale: 1.0, emotion: 'angry', action: 'pointing', flip: true },
+      "id": "s06",
+      "beat": "reglas",
+      "mood": "tension",
+      "sfx": "gasp",
+      "camera": "wide",
+      "env": "office",
+      "prop": "clock_0015",
+      "text": "Dos: el teléfono rojo se atiende mudo.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 410,
+          "y": 1230,
+          "scale": 1,
+          "emotion": "confused",
+          "action": "pointing"
+        }
       ],
-      props: [], hud: { day: 12 }, sfx: [],
+      "hud": {
+        "clock": "00:16",
+        "ruleNumber": 2,
+        "ruleText": "Teléfono rojo: atendé en silencio"
+      }
     },
     {
-      id: 's12', beat: 'escalada', camera: 'camera-shake', env: 'house_front_street',
-      text: 'Un vecino lo denunció por espía.',
-      actors: [
-        { role: 'bruno', x: 340, y: 1240, scale: 0.98, emotion: 'paranoid', action: 'panicking' },
-        { role: 'police', x: 740, y: 1240, scale: 0.98, emotion: 'angry', action: 'pointing', flip: true },
+      "id": "s07",
+      "beat": "reglas",
+      "mood": "tension",
+      "sfx": "knock",
+      "camera": "low-angle",
+      "env": "office",
+      "prop": "clock_0015",
+      "text": "Tres: pase lo que pase, no abras.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 370,
+          "y": 1230,
+          "scale": 1,
+          "emotion": "shocked",
+          "action": "blocking"
+        }
       ],
-      props: [], hud: { day: 14 }, sfx: [],
+      "hud": {
+        "clock": "00:17",
+        "ruleNumber": 3,
+        "ruleText": "Jamás abras la puerta"
+      }
     },
     {
-      id: 's13', beat: 'escalada', camera: 'crash-zoom-in', env: 'bedroom',
-      text: 'Tapó el cajón con cinta.',
-      actors: [
-        { role: 'bruno', x: 640, y: 1215, scale: 1.0, emotion: 'paranoid', action: 'idle' },
+      "id": "s08",
+      "beat": "escalada",
+      "mood": "curious",
+      "sfx": "tick",
+      "camera": "closeup",
+      "env": "office",
+      "prop": "clock_0100",
+      "text": "A la una, Bruno se rió tomando café.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 410,
+          "y": 1230,
+          "scale": 1,
+          "emotion": "smirk",
+          "action": "coffee"
+        }
       ],
-      props: ['drawer_taped'], hud: { day: 16 }, sfx: [],
+      "hud": {
+        "clock": "01:00"
+      }
     },
     {
-      id: 's14', beat: 'escalada', camera: 'pan-left', env: 'bedroom',
-      text: 'Día veinte. Oía vibraciones hasta durmiendo.',
-      actors: [
-        { role: 'bruno', x: 640, y: 1215, scale: 1.0, emotion: 'paranoid', action: 'idle' },
+      "id": "s09",
+      "beat": "escalada",
+      "mood": "tension",
+      "sfx": "heartbeat",
+      "camera": "wide",
+      "env": "office",
+      "prop": "lights_flicker",
+      "text": "A las dos, las luces fallaron.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 370,
+          "y": 1230,
+          "scale": 0.98,
+          "emotion": "confused",
+          "action": "idle"
+        }
       ],
-      props: ['drawer_taped', 'wall_clock'], hud: { day: 20 }, sfx: [],
+      "hud": {
+        "clock": "02:00",
+        "clockAlert": true
+      }
     },
     {
-      id: 's15', beat: 'escalada', camera: 'crash-zoom-in', env: 'kitchen_hall',
-      text: 'Le hablaba al contrato de la heladera.',
-      actors: [
-        { role: 'bruno', x: 580, y: 1230, scale: 1.0, emotion: 'paranoid', action: 'pointing', flip: true },
+      "id": "s10",
+      "beat": "escalada",
+      "mood": "tension",
+      "sfx": "knock",
+      "camera": "pan-left",
+      "env": "apartment-hallway",
+      "prop": "shadow_corridor",
+      "text": "En el pasillo oscuro se oyeron pasos.",
+      "actors": [
+        {
+          "role": "shadow",
+          "x": 540,
+          "y": 1180,
+          "scale": 0.78,
+          "emotion": "neutral",
+          "action": "walking"
+        }
       ],
-      props: ['contract_fridge'], hud: { day: 22 }, sfx: [],
-    },
-
-    // ==================== 16-20 CLÍMAX ====================
-    {
-      id: 's16', beat: 'climax', camera: 'camera-shake', env: 'living_room',
-      text: 'Día veintinueve. Un ladrón le robó el celular.',
-      actors: [
-        { role: 'bruno', x: 330, y: 1215, scale: 1.0, emotion: 'shocked', action: 'panicking' },
-        { role: 'thief', x: 740, y: 1215, scale: 0.98, emotion: 'smirk', action: 'stealing' },
-      ],
-      props: [], hud: { day: 29 }, sfx: [],
-    },
-    {
-      id: 's17', beat: 'climax', camera: 'pan-right', env: 'house_front_street',
-      text: 'Lo persiguió en pantuflas por la cuadra.',
-      actors: [
-        { role: 'bruno', x: 360, y: 1240, scale: 1.0, emotion: 'angry', action: 'walking' },
-        { role: 'thief', x: 800, y: 1240, scale: 0.98, emotion: 'shocked', action: 'stealing' },
-      ],
-      props: [], hud: { day: 29 }, sfx: [],
+      "hud": {
+        "clock": "02:01",
+        "clockAlert": true
+      }
     },
     {
-      id: 's18', beat: 'climax', camera: 'low-angle', env: 'house_front_street',
-      text: 'Lo recuperó antes de que lo prendiera.',
-      actors: [
-        { role: 'bruno', x: 470, y: 1240, scale: 1.02, emotion: 'smirk', action: 'phone' },
-        { role: 'thief', x: 830, y: 1240, scale: 0.96, emotion: 'exhausted', action: 'idle', flip: true },
+      "id": "s11",
+      "beat": "escalada",
+      "mood": "tension",
+      "sfx": "gasp",
+      "camera": "closeup",
+      "env": "office",
+      "prop": "cctv_figure",
+      "text": "En cámara había una sombra afuera.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 390,
+          "y": 1230,
+          "scale": 1.02,
+          "emotion": "shocked",
+          "action": "panicking"
+        }
       ],
-      props: [], hud: { day: 29 }, sfx: [],
+      "hud": {
+        "clock": "02:02",
+        "clockAlert": true
+      }
     },
     {
-      id: 's19', beat: 'climax', camera: 'crash-zoom-in', env: 'living_room',
-      text: 'Faltando diez segundos, sonó una alerta del banco.',
-      actors: [
-        { role: 'bruno', x: 380, y: 1215, scale: 1.0, emotion: 'shocked', action: 'phone' },
+      "id": "s12",
+      "beat": "climax",
+      "mood": "twist",
+      "sfx": "phone",
+      "camera": "camera-shake",
+      "env": "office",
+      "prop": "red_phone_ring",
+      "text": "Dos y tres: sonó el teléfono rojo.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 390,
+          "y": 1230,
+          "scale": 1,
+          "emotion": "paranoid",
+          "action": "pointing"
+        }
       ],
-      props: ['phone_deposit'], hud: { day: 30, countdownFrom: 10 }, sfx: ['cash'],
+      "hud": {
+        "clock": "02:03",
+        "clockAlert": true
+      }
     },
     {
-      id: 's20', beat: 'climax', camera: 'camera-shake', env: 'living_room',
-      text: 'Para cobrar, debía confirmar un código.',
-      actors: [
-        { role: 'bruno', x: 380, y: 1215, scale: 1.0, emotion: 'paranoid', action: 'phone' },
+      "id": "s13",
+      "beat": "climax",
+      "mood": "twist",
+      "sfx": "knock",
+      "camera": "wide",
+      "env": "office",
+      "prop": "red_phone_and_knock",
+      "text": "Y golpearon su puerta con furia.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 430,
+          "y": 1230,
+          "scale": 0.98,
+          "emotion": "shocked",
+          "action": "panicking"
+        }
       ],
-      props: ['phone_deposit'], hud: { day: 30, countdown: true }, sfx: [],
+      "hud": {
+        "clock": "02:03",
+        "clockAlert": true
+      }
     },
-
-    // ==================== 21-22 GIRO FINAL ====================
     {
-      id: 's21', beat: 'giro', camera: 'crash-zoom-in', env: 'living_room',
-      text: 'Bruno desbloqueó el celular por reflejo.',
-      actors: [
-        { role: 'bruno', x: 380, y: 1215, scale: 1.02, emotion: 'neutral', action: 'phone' },
+      "id": "s14",
+      "beat": "climax",
+      "mood": "twist",
+      "sfx": "heartbeat",
+      "camera": "closeup",
+      "env": "office",
+      "prop": "red_phone_and_knock",
+      "text": "Si atiende, lo oyen; si no, pierde.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 440,
+          "y": 1230,
+          "scale": 1.02,
+          "emotion": "paranoid",
+          "action": "hiding"
+        }
       ],
-      props: ['phone_unlocked'], hud: { day: 30, freeze: true }, sfx: [],
+      "hud": {
+        "clock": "02:03",
+        "clockAlert": true
+      }
     },
     {
-      id: 's22', beat: 'giro', camera: 'camera-shake', env: 'living_room',
-      text: 'Contrato anulado. Perdió todo a segundos del final.',
-      actors: [
-        { role: 'bruno', x: 360, y: 1215, scale: 1.02, emotion: 'shocked', action: 'panicking' },
+      "id": "s15",
+      "beat": "decision",
+      "mood": "twist",
+      "sfx": "phone",
+      "camera": "closeup",
+      "env": "office",
+      "prop": "red_phone_and_knock",
+      "text": "¿Atender mudo o apagar todo y esconderse?",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 450,
+          "y": 1230,
+          "scale": 1.02,
+          "emotion": "shocked",
+          "action": "panicking"
+        }
       ],
-      props: ['contract_void', 'cash_fly_away'], hud: { day: 30, lost: true }, sfx: ['impact'],
+      "hud": {
+        "clock": "02:03",
+        "clockAlert": true
+      }
     },
-  ],
+    {
+      "id": "s16",
+      "beat": "decision",
+      "mood": "twist",
+      "sfx": "tick",
+      "camera": "closeup",
+      "env": "office",
+      "prop": "red_phone_and_knock",
+      "text": "¿A o B? Te leo abajo.",
+      "actors": [
+        {
+          "role": "bruno",
+          "x": 450,
+          "y": 1230,
+          "scale": 1.02,
+          "emotion": "shocked",
+          "action": "panicking"
+        }
+      ],
+      "hud": {
+        "clock": "02:03",
+        "clockAlert": true
+      }
+    }
+  ]
 };

@@ -4,16 +4,36 @@
   "private": true,
   "description": "Estudio automatizado de YouTube Shorts / Reels / TikTok (9:16)",
   "scripts": {
-    "render": "node --max-semi-space-size=4 scripts/render-video.mjs"
+    "validate": "node scripts/validate-story.mjs",
+    "fetch-votes": "node scripts/fetch-winning-choice.mjs",
+    "write-episode": "node scripts/write-episode.mjs",
+    "compile-season": "node scripts/compile-season.mjs",
+    "audio": "node scripts/run-pipeline.mjs --only=audio",
+    "render": "node --max-semi-space-size=4 scripts/render-video.mjs",
+    "qa": "node scripts/qa-check.mjs",
+    "publish": "node scripts/publish-social.mjs",
+    "publish:dry": "node scripts/publish-social.mjs --dry-run",
+    "pipeline": "node scripts/run-pipeline.mjs --dry-run",
+    "pipeline:live": "node scripts/run-pipeline.mjs --live",
+    "daily-auto": "node scripts/daily-auto.mjs",
+    "daily-auto:qps": "node scripts/daily-auto.mjs --channel=qps",
+    "install-scheduler": "node scripts/install-windows-task.mjs",
+    "install-scheduler:qps": "node scripts/install-windows-task.mjs --channel=qps"
   },
   "dependencies": {
+    "@react-three/fiber": "^8.18.0",
     "@remotion/cli": "^4.0.242",
     "@remotion/renderer": "^4.0.242",
+    "@remotion/three": "^4.0.548",
+    "@types/three": "^0.187.0",
+    "dotenv": "^18.0.10",
     "ffmpeg-static": "^5.2.0",
+    "googleapis": "^190.0.0",
     "node-edge-tts": "^1.2.9",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.242",
+    "three": "^0.187.0",
     "ws": "^8.18.0"
   }
 }

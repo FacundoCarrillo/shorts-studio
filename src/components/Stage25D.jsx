@@ -6,7 +6,7 @@ const STROKE = 4.5;
 
 /**
  * Dynamic 2.5D Camera Controller using Remotion interpolate & spring.
- * Supports: 'pan-left', 'pan-right', 'crash-zoom-in', 'low-angle', 'camera-shake'
+ * Supports: 'wide', 'closeup', 'pan-left', 'pan-right', 'crash-zoom-in', 'low-angle', 'camera-shake'
  */
 export const CameraRig = ({
   camera = 'pan-right',
@@ -38,7 +38,21 @@ export const CameraRig = ({
   let originY = 960;
   let parallaxX = 0;
 
-  if (camera === 'pan-left') {
+  if (camera === 'wide') {
+    scale = interpolate(progress, [0, 1], [1.0, 1.05]);
+    parallaxX = interpolate(progress, [0, 1], [-18, 18]);
+  } else if (camera === 'closeup') {
+    const push = spring({
+      fps,
+      frame: localFrame,
+      config: { damping: 16, stiffness: 160, mass: 0.75 },
+    });
+    scale = interpolate(push, [0, 1], [1.42, 1.56]) + interpolate(progress, [0, 1], [0, 0.08]);
+    originX = focusX;
+    originY = focusY - 125;
+    ty = 45;
+    parallaxX = (540 - focusX) * 0.06;
+  } else if (camera === 'pan-left') {
     tx = interpolate(progress, [0, 1], [62, -62]);
     scale = interpolate(progress, [0, 1], [1.09, 1.13]);
     parallaxX = interpolate(progress, [0, 1], [-36, 36]);
@@ -590,8 +604,8 @@ const HouseFrontStreetScene = ({ parallaxX, prop, localFrame }) => {
       {/* Perspective Asphalt Street */}
       <rect x="-120" y="1334" width="1320" height="620" fill={isNightRain ? '#1B263B' : '#343A40'} stroke={INK} strokeWidth={STROKE} />
 
-      {/* THE PAINTED PARKING BOX ("VIP-00X") IN 3D STREET PERSPECTIVE */}
-      {prop !== 'stolen_outline' && (
+      {/* THE PAINTED PARKING BOX ("VIP-00X") ONLY FOR LEGACY PARKING PROPS; OTHERWISE CLEAN STREET LANE DASHES */}
+      {['vip_box', 'velvet_barriers', 'glass_dome', 'rain_washout'].includes(prop) ? (
         <g opacity={isNightRain ? Math.max(0.14, 1 - localFrame / 42) : 1}>
           <polygon
             points={`${285 + parallaxX * 0.85},1375 ${795 + parallaxX * 0.85},1375 ${910 + parallaxX * 1.05},1685 ${170 + parallaxX * 1.05},1685`}
@@ -612,6 +626,20 @@ const HouseFrontStreetScene = ({ parallaxX, prop, localFrame }) => {
           >
             VIP-00X
           </text>
+        </g>
+      ) : prop !== 'stolen_outline' && (
+        <g opacity="0.65">
+          {[140, 440, 740, 1040].map((dx, i) => (
+            <rect
+              key={i}
+              x={dx + parallaxX * 0.95 - 70}
+              y="1560"
+              width="140"
+              height="24"
+              rx="6"
+              fill="#FFD166"
+            />
+          ))}
         </g>
       )}
 
@@ -697,15 +725,750 @@ const HouseFrontStreetScene = ({ parallaxX, prop, localFrame }) => {
   );
 };
 
+// ==================== NEW SCENE 6: STREET NIGHT (Calle nocturna con faroles) ====================
+const StreetNightScene = ({ parallaxX, localFrame }) => {
+  const vx = 540 + parallaxX * 0.45;
+  const flicker = ((localFrame % 37) === 11 || (localFrame % 37) === 12) ? 0.52 : 1;
+  const sidewalkCols = [-680, -400, -140, 120, 380, 640, 900, 1180, 1460];
+
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#050914" />
+          <stop offset="55%" stopColor="#101D38" />
+          <stop offset="100%" stopColor="#1D2D50" />
+        </linearGradient>
+        <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFE066" stopOpacity="0.48" />
+          <stop offset="100%" stopColor="#FFE066" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      <rect x="-140" y="0" width="1360" height="1140" fill="url(#nightSky)" />
+
+      {/* Crescent Moon & Stars */}
+      <g transform={`translate(${parallaxX * 0.12}, 0)`}>
+        <circle cx="850" cy="210" r="56" fill="#FEF3C7" stroke={INK} strokeWidth={STROKE} />
+        <circle cx="874" cy="196" r="46" fill="#0B1328" />
+        {[[140, 150], [290, 95], [470, 175], [640, 120], [970, 290], [210, 270]].map(([sx, sy], i) => (
+          <circle key={i} cx={sx} cy={sy} r={i % 2 === 0 ? 4.5 : 3} fill="#E2E8F0" opacity="0.85" />
+        ))}
+      </g>
+
+      {/* Distant City Skyline Silhouette */}
+      <g transform={`translate(${parallaxX * 0.25}, 0)`}>
+        {[
+          [0, 510, 190, 620],
+          [175, 420, 210, 710],
+          [370, 330, 310, 800],
+          [665, 455, 220, 675],
+          [870, 390, 240, 740],
+        ].map(([bx, by, bw, bh], idx) => (
+          <g key={idx}>
+            <rect x={bx} y={by} width={bw} height={bh} fill={idx === 2 ? '#1B2436' : '#111827'} stroke={INK} strokeWidth={STROKE} />
+            {/* Select lit windows */}
+            {[0, 1, 2, 3].map((row) =>
+              [0, 1].map((col) => {
+                const lit = (idx + row + col) % 3 === 0;
+                return (
+                  <rect
+                    key={`${row}-${col}`}
+                    x={bx + 28 + col * (bw * 0.44)}
+                    y={by + 42 + row * 95}
+                    width={46}
+                    height={56}
+                    rx="4"
+                    fill={lit ? '#FDE68A' : '#0B101B'}
+                    stroke={INK}
+                    strokeWidth="3"
+                    opacity={lit ? 0.85 : 0.9}
+                  />
+                );
+              })
+            )}
+          </g>
+        ))}
+        {/* Main Building Entrance Awning & Glowing Lobby */}
+        <rect x="445" y="795" width="160" height="295" rx="6" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+        <rect x="468" y="820" width="114" height="240" fill="#FDE68A" opacity="0.55" stroke={INK} strokeWidth="3.5" />
+        <rect x="425" y="750" width="200" height="48" rx="6" fill="#991B1B" stroke={INK} strokeWidth={STROKE} />
+        <text x="525" y="784" textAnchor="middle" fill="#FFFFFF" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="24">
+          EDIFICIO 13
+        </text>
+      </g>
+
+      {/* Sidewalk + Curb + Dark Asphalt Road */}
+      <rect x="-140" y="1085" width="1360" height="235" fill="#475569" stroke={INK} strokeWidth={STROKE} />
+      {sidewalkCols.map((xb, idx) => {
+        const xt = vx + (xb - vx) * 0.56;
+        return <line key={idx} x1={xt} y1="1085" x2={xb} y2="1320" stroke={INK} strokeWidth="3" opacity="0.6" />;
+      })}
+      <rect x="-140" y="1320" width="1360" height="32" fill="#334155" stroke={INK} strokeWidth={STROKE} />
+      <rect x="-140" y="1352" width="1360" height="600" fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+
+      {/* Road dashes + wet reflections */}
+      {[120, 420, 720, 1020].map((dx, i) => (
+        <rect key={i} x={dx + parallaxX * 0.9 - 65} y="1560" width="130" height="20" rx="5" fill="#FBBF24" opacity="0.55" />
+      ))}
+
+      {/* Streetlamps (Faroles) with Volumetric Glow Cones */}
+      {[185, 895].map((lx, idx) => (
+        <g key={lx} transform={`translate(${lx + parallaxX * 0.68}, 420)`} opacity={idx === 1 ? flicker : 1}>
+          {/* Volumetric light cone */}
+          <polygon points="0,35 -185,840 185,840" fill="url(#lampCone)" />
+          {/* Cast iron post */}
+          <rect x="-12" y="20" width="24" height="675" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+          <rect x="-26" y="665" width="52" height="40" rx="6" fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+          {/* Glowing lantern head */}
+          <ellipse cx="0" cy="18" rx="44" ry="22" fill="#FEF08A" stroke={INK} strokeWidth={STROKE} />
+          <path d="M-48,8 Q0,-26 48,8 Z" fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+// ==================== NEW SCENE 7: APARTMENT HALLWAY (Pasillo con puertas y luz parpadeante) ====================
+const ApartmentHallwayScene = ({ parallaxX, prop, localFrame }) => {
+  const shift = parallaxX * 0.45;
+  // Eerie fluorescent ceiling flicker
+  const flickerDip = ((localFrame % 23) === 7 || (localFrame % 23) === 8 || (localFrame % 41) === 19) ? 0.38 : 1;
+  const fl = 355 + shift;
+  const fr = 725 + shift;
+  const ft = 420;
+  const fb = 1090;
+
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        <linearGradient id="hallGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#CCFBF1" stopOpacity={0.34 * flickerDip} />
+          <stop offset="100%" stopColor="#0F172A" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      {/* Ceiling in 1-point perspective */}
+      <polygon points={`-140,0 1220,0 ${fr},${ft} ${fl},${ft}`} fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+      {/* Left perspective corridor wall */}
+      <polygon points={`-140,0 ${fl},${ft} ${fl},${fb} -140,1520`} fill="#334155" stroke={INK} strokeWidth={STROKE} />
+      {/* Right perspective corridor wall */}
+      <polygon points={`${fr},${ft} 1220,0 1220,1520 ${fr},${fb}`} fill="#283548" stroke={INK} strokeWidth={STROKE} />
+      {/* Floor */}
+      <polygon points={`-140,1520 ${fl},${fb} ${fr},${fb} 1220,1520 1220,1960 -140,1960`} fill="#475569" stroke={INK} strokeWidth={STROKE} />
+
+      {/* Red Vintage Hallway Carpet Runner */}
+      <polygon
+        points={`${fl + 60},${fb} ${fr - 60},${fb} ${980 + shift * 1.4},1960 ${100 + shift * 1.4},1960`}
+        fill="#7F1D1D"
+        stroke={INK}
+        strokeWidth={STROKE}
+      />
+      <polygon
+        points={`${fl + 85},${fb} ${fr - 85},${fb} ${910 + shift * 1.4},1960 ${170 + shift * 1.4},1960`}
+        fill="#991B1B"
+        opacity="0.7"
+      />
+
+      {/* Far End Wall & Dark Doorway */}
+      <rect x={fl} y={ft} width={fr - fl} height={fb - ft} fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+      <rect x={fl + 105} y={ft + 210} width="160" height={fb - (ft + 210)} fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+      {/* Green EXIT sign */}
+      <rect x={fl + 130} y={ft + 90} width="110" height="44" rx="6" fill="#064E3B" stroke={INK} strokeWidth="3.5" />
+      <text x={fl + 185} y={ft + 120} textAnchor="middle" fill="#4ADE80" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="22">
+        SALIDA
+      </text>
+
+      {/* Perspective Apartment Doors (Left & Right walls) */}
+      {/* Left front door 301 */}
+      <polygon points={`${40 + shift * 0.7},420 ${210 + shift * 0.8},540 ${210 + shift * 0.8},1245 ${40 + shift * 0.7},1380`} fill="#7C2D12" stroke={INK} strokeWidth={STROKE} />
+      <circle cx={180 + shift * 0.78} cy="920" r="10" fill="#FBBF24" stroke={INK} strokeWidth="3" />
+      <text x={125 + shift * 0.75} y="650" fill="#FDE68A" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="34">301</text>
+
+      {/* Left deeper door 303 */}
+      <polygon points={`${260 + shift * 0.9},575 ${335 + shift * 0.95},630 ${335 + shift * 0.95},1120 ${260 + shift * 0.9},1195`} fill="#6B2710" stroke={INK} strokeWidth={STROKE} />
+
+      {/* Right front door 302 */}
+      <polygon points={`${1040 + shift * 0.7},420 ${870 + shift * 0.8},540 ${870 + shift * 0.8},1245 ${1040 + shift * 0.7},1380`} fill="#7C2D12" stroke={INK} strokeWidth={STROKE} />
+      <circle cx={900 + shift * 0.78} cy="920" r="10" fill="#FBBF24" stroke={INK} strokeWidth="3" />
+      <text x={925 + shift * 0.75} y="650" fill="#FDE68A" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="34">302</text>
+
+      {/* Right deeper door 304 */}
+      <polygon points={`${820 + shift * 0.9},575 ${745 + shift * 0.95},630 ${745 + shift * 0.95},1120 ${820 + shift * 0.9},1195`} fill="#6B2710" stroke={INK} strokeWidth={STROKE} />
+
+      {/* Flickering Overhead Fluorescent Ceiling Fixtures */}
+      {[
+        { y: 120, w: 300, h: 24 },
+        { y: 270, w: 200, h: 18 },
+        { y: 375, w: 125, h: 12 },
+      ].map((f, idx) => (
+        <g key={idx} opacity={idx === 1 ? flickerDip : 0.9}>
+          <rect x={540 + shift * (0.4 + idx * 0.2) - f.w / 2} y={f.y} width={f.w} height={f.h} rx="5" fill="#E0F2FE" stroke={INK} strokeWidth="3.5" />
+        </g>
+      ))}
+
+      {/* Volumetric Fluorescent Light Wash */}
+      <polygon points={`220,145 860,145 ${fr + 260},1600 ${fl - 260},1600`} fill="url(#hallGlow)" />
+
+      {/* Eerie dark figure lurking at the far end if prop === 'shadow_corridor' */}
+      {prop === 'shadow_corridor' && (
+        <g transform={`translate(${fl + 185}, ${fb - 140})`}>
+          <ellipse cx="0" cy="128" rx="44" ry="11" fill="rgba(0,0,0,0.6)" />
+          <path d="M-28,0 Q0,-10 28,0 L34,125 L-34,125 Z" fill="#05060A" />
+          <circle cx="0" cy="-42" r="32" fill="#05060A" />
+          <circle cx="-11" cy="-46" r="4.5" fill="#FFFFFF" />
+          <circle cx="11" cy="-46" r="4.5" fill="#FFFFFF" />
+        </g>
+      )}
+
+      {/* Darkened flicker overlay */}
+      {flickerDip < 0.5 && <rect x="0" y="0" width="1080" height="1920" fill="rgba(4,7,14,0.45)" />}
+    </svg>
+  );
+};
+
+// ==================== NEW SCENE 8: OFFICE (Puesto de vigilancia con monitores y teléfono rojo) ====================
+const SecurityOfficeScene = ({ parallaxX, prop, localFrame }) => {
+  const vx = 540 + parallaxX * 0.5;
+  const lightsFlicker = prop === 'lights_flicker' && ((localFrame % 17) === 4 || (localFrame % 17) === 5);
+  const phoneRinging = prop === 'red_phone_ring' || prop === 'red_phone_and_knock';
+  const doorKnocking = prop === 'door_knock' || prop === 'red_phone_and_knock';
+  const showCctvFigure = prop === 'cctv_figure' || prop === 'red_phone_ring' || prop === 'red_phone_and_knock';
+  const clockText =
+    prop === 'clock_0100' ? '01:00'
+      : prop === 'lights_flicker' || prop === 'cctv_figure' ? '02:00'
+        : prop === 'red_phone_ring' || prop === 'red_phone_and_knock' || prop === 'door_knock' ? '02:03'
+          : '00:15';
+
+  const phoneShake = phoneRinging ? Math.sin(localFrame * 3.4) * 7 : 0;
+  const doorShake = doorKnocking ? Math.sin(localFrame * 2.8) * 5 : 0;
+
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        <linearGradient id="officeLamp" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#99F6E4" stopOpacity={lightsFlicker ? 0.08 : 0.26} />
+          <stop offset="100%" stopColor="#0F172A" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      <CeramicTileFloor vx={vx} />
+      <RoomWallsShell wallBack="#1E293B" wallSide="#111827" ceilingColor="#0F172A" baseboardColor="#334155" shiftX={parallaxX} />
+
+      {/* Dark floor tint for night-shift mood */}
+      <rect x="-120" y="1140" width="1320" height="820" fill="rgba(8, 15, 30, 0.55)" />
+
+      {/* Heavy Reinforced Security Door on Back-Left */}
+      <g transform={`translate(${175 + parallaxX * 0.48 + doorShake}, 460)`}>
+        <rect x="-12" y="-12" width="214" height="692" rx="6" fill="#475569" stroke={INK} strokeWidth={STROKE} />
+        <rect x="0" y="0" width="190" height="680" fill="#334155" stroke={INK} strokeWidth={STROKE} />
+        {/* Frosted security glass window */}
+        <rect x="28" y="42" width="134" height="195" rx="6" fill={doorKnocking ? '#3F1D2B' : '#0F172A'} stroke={INK} strokeWidth={STROKE} />
+        {doorKnocking && (
+          <g>
+            {/* Dark silhouette pressed against frosted glass */}
+            <circle cx="95" cy="128" r="38" fill="#05060A" opacity="0.88" />
+            <path d="M46,236 Q95,168 144,236 Z" fill="#05060A" opacity="0.88" />
+            <circle cx="82" cy="122" r="5" fill="#EF4444" />
+            <circle cx="108" cy="122" r="5" fill="#EF4444" />
+          </g>
+        )}
+        {/* Steel handle + deadbolt */}
+        <rect x="144" y="340" width="28" height="14" rx="4" fill="#CBD5E1" stroke={INK} strokeWidth="3.5" />
+        <circle cx="156" cy="306" r="10" fill="#FBBF24" stroke={INK} strokeWidth="3" />
+        {/* Red knock impact waves */}
+        {doorKnocking && [0, 1, 2].map((i) => {
+          const p = (localFrame * 0.14 + i * 0.33) % 1;
+          return (
+            <circle
+              key={i}
+              cx="95"
+              cy="280"
+              r={45 + p * 120}
+              fill="none"
+              stroke="#EF4444"
+              strokeWidth="7"
+              opacity={1 - p}
+            />
+          );
+        })}
+      </g>
+
+      {/* Wall Digital Security Clock + Pinned "3 REGLAS" Sheet */}
+      <g transform={`translate(${435 + parallaxX * 0.45}, 295)`}>
+        <rect x="0" y="0" width="215" height="84" rx="12" fill="#050811" stroke={INK} strokeWidth={STROKE} />
+        <text
+          x="107"
+          y="60"
+          textAnchor="middle"
+          fill="#EF4444"
+          fontFamily="'Consolas', 'Courier New', monospace"
+          fontWeight="900"
+          fontSize="52"
+        >
+          {clockText}
+        </text>
+      </g>
+
+      {/* Pinned 3 RULES sheet on back-right wall */}
+      <g transform={`translate(${715 + parallaxX * 0.45}, 325) rotate(3)`}>
+        <rect x="0" y="0" width="165" height="215" rx="6" fill="#FEF3C7" stroke={INK} strokeWidth={STROKE} />
+        <circle cx="82" cy="14" r="9" fill="#EF4444" stroke={INK} strokeWidth="3" />
+        <text x="82" y="54" textAnchor="middle" fill="#DC2626" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="22">
+          3 REGLAS
+        </text>
+        {[84, 122, 160].map((ly, i) => (
+          <g key={ly}>
+            <circle cx="24" cy={ly - 4} r="7" fill="#DC2626" />
+            <line x1="40" y1={ly - 4} x2="144" y2={ly - 4} stroke="#1E293B" strokeWidth="6" strokeLinecap="round" />
+            <line x1="40" y1={ly + 10} x2={118 + (i % 2) * 18} y2={ly + 10} stroke="#64748B" strokeWidth="4" strokeLinecap="round" />
+          </g>
+        ))}
+      </g>
+
+      {/* CCTV Monitor Bank on Back-Right Desk */}
+      <g transform={`translate(${405 + parallaxX * 0.65}, 620)`}>
+        {/* 2x2 Glowing Security Monitors */}
+        {[
+          { x: 0, y: 0, label: 'CAM 01', alert: false },
+          { x: 240, y: 0, label: 'CAM 02', alert: showCctvFigure },
+          { x: 0, y: 165, label: 'CAM 03', alert: false },
+          { x: 240, y: 165, label: 'PASILLO', alert: showCctvFigure },
+        ].map((m, idx) => (
+          <g key={idx} transform={`translate(${m.x}, ${m.y})`}>
+            <rect x="0" y="0" width="222" height="148" rx="10" fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+            <rect x="14" y="14" width="194" height="120" rx="4" fill={m.alert ? '#3B0A16' : '#082F2E'} stroke={INK} strokeWidth="3" />
+            {/* Scanlines */}
+            {[34, 58, 82, 106].map((sy) => (
+              <line key={sy} x1="16" y1={sy} x2="206" y2={sy} stroke={m.alert ? '#EF4444' : '#2DD4BF'} strokeWidth="2" opacity="0.22" />
+            ))}
+            {m.alert && (
+              <g transform="translate(111, 86)">
+                <circle cx="0" cy="-22" r="18" fill="#05060A" />
+                <path d="M-24,44 Q0,-4 24,44 Z" fill="#05060A" />
+                <circle cx="-6" cy="-24" r="3" fill="#FFFFFF" />
+                <circle cx="6" cy="-24" r="3" fill="#FFFFFF" />
+              </g>
+            )}
+            <text x="24" y="34" fill={m.alert ? '#FCA5A5' : '#5EEAD4'} fontFamily="'Consolas', monospace" fontWeight="900" fontSize="16">
+              {m.label}
+            </text>
+            <circle cx="192" cy="28" r="5" fill={m.alert ? '#EF4444' : '#22C55E'} opacity={(localFrame % 20) < 12 ? 1 : 0.25} />
+          </g>
+        ))}
+      </g>
+
+      {/* Security Console Desk + ICONIC RED PHONE */}
+      <g transform={`translate(${355 + parallaxX * 0.75}, 965)`}>
+        <ellipse cx="290" cy="260" rx="310" ry="34" fill="rgba(0,0,0,0.45)" />
+        <polygon points="20,0 560,0 595,62 -15,62" fill="#334155" stroke={INK} strokeWidth={STROKE} />
+        <rect x="0" y="62" width="580" height="185" rx="8" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+
+        {/* THE RED PHONE (Teléfono rojo) */}
+        <g transform={`translate(${435 + phoneShake}, -34)`}>
+          {phoneRinging && [0, 1, 2].map((i) => {
+            const p = (localFrame * 0.16 + i * 0.33) % 1;
+            return (
+              <path
+                key={i}
+                d={`M${-24 - p * 34},-8 q-12,18 0,36 M${114 + p * 34},-8 q12,18 0,36`}
+                fill="none"
+                stroke="#EF4444"
+                strokeWidth="6"
+                strokeLinecap="round"
+                opacity={1 - p}
+              />
+            );
+          })}
+          {/* Phone base */}
+          <path d="M8,46 L18,10 L74,10 L84,46 Z" fill="#DC2626" stroke={INK} strokeWidth={STROKE} strokeLinejoin="round" />
+          {/* Rotary dial */}
+          <circle cx="46" cy="30" r="13" fill="#FEF2F2" stroke={INK} strokeWidth="3" />
+          {/* Phone handset */}
+          <path
+            d={`M-6,12 Q46,-16 98,12 L94,24 Q46,4 -2,24 Z`}
+            fill="#EF4444"
+            stroke={INK}
+            strokeWidth={STROKE}
+            transform={phoneRinging ? `translate(0, ${-6 - Math.abs(Math.sin(localFrame * 2.2)) * 8}) rotate(${Math.sin(localFrame * 3.1) * 9} 46 10)` : ''}
+          />
+        </g>
+      </g>
+
+      {/* Overhead Lamp Beam */}
+      <polygon points="360,0 720,0 980,1520 100,1520" fill="url(#officeLamp)" />
+      {lightsFlicker && <rect x="0" y="0" width="1080" height="1920" fill="rgba(4,7,14,0.55)" />}
+    </svg>
+  );
+};
+
+// ==================== NEW SCENE 9: POLICE STATION (Comisaría 2.5D) ====================
+const PoliceStationScene = ({ parallaxX, localFrame }) => {
+  const vx = 540 + parallaxX * 0.5;
+  const redBlue = Math.sin(localFrame * 0.45) > 0;
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <CeramicTileFloor vx={vx} />
+      <RoomWallsShell wallBack="#CBD5E1" wallSide="#94A3B8" ceilingColor="#E2E8F0" baseboardColor="#334155" shiftX={parallaxX} />
+
+      {/* Precinct Sign */}
+      <g transform={`translate(${355 + parallaxX * 0.45}, 275)`}>
+        <rect x="0" y="0" width="370" height="76" rx="10" fill="#1D3557" stroke={INK} strokeWidth={STROKE} />
+        <text x="185" y="51" textAnchor="middle" fill="#FFD166" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="38">
+          COMISARÍA
+        </text>
+      </g>
+
+      {/* Holding Cell Bars on Back-Left */}
+      <g transform={`translate(${180 + parallaxX * 0.5}, 420)`}>
+        <rect x="0" y="0" width="230" height="680" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+        {[34, 72, 110, 148, 186].map((bx) => (
+          <rect key={bx} x={bx} y="0" width="14" height="680" fill="#94A3B8" stroke={INK} strokeWidth="3.5" />
+        ))}
+        <rect x="0" y="210" width="230" height="22" fill="#64748B" stroke={INK} strokeWidth={STROKE} />
+      </g>
+
+      {/* Precinct Window with Cruiser Glow */}
+      <g transform={`translate(${660 + parallaxX * 0.45}, 400)`}>
+        <rect x="0" y="0" width="225" height="260" rx="8" fill={redBlue ? '#FCA5A5' : '#93C5FD'} stroke={INK} strokeWidth={STROKE} />
+        <line x1="112" y1="0" x2="112" y2="260" stroke={INK} strokeWidth={STROKE} />
+        <line x1="0" y1="130" x2="225" y2="130" stroke={INK} strokeWidth={STROKE} />
+      </g>
+
+      {/* Police Reception Desk */}
+      <g transform={`translate(${415 + parallaxX * 0.72}, 1015)`}>
+        <ellipse cx="235" cy="230" rx="260" ry="30" fill="rgba(0,0,0,0.28)" />
+        <polygon points="16,0 454,0 480,55 -10,55" fill="#475569" stroke={INK} strokeWidth={STROKE} />
+        <rect x="0" y="55" width="470" height="165" rx="6" fill="#1D3557" stroke={INK} strokeWidth={STROKE} />
+      </g>
+    </svg>
+  );
+};
+
+// ==================== NEW SCENE 10: SUPERMARKET (Góndolas en perspectiva 2.5D) ====================
+const SupermarketScene = ({ parallaxX }) => {
+  const vx = 540 + parallaxX * 0.45;
+  const shift = parallaxX * 0.45;
+  const shelfColors = ['#EF4444', '#F59E0B', '#3B82F6', '#10B981', '#EC4899', '#FBBF24'];
+
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <CeramicTileFloor vx={vx} />
+      {/* Bright Ceiling */}
+      <polygon points={`-140,0 1220,0 ${760 + shift},340 ${320 + shift},340`} fill="#F8FAFC" stroke={INK} strokeWidth={STROKE} />
+      {/* Back Freezer Wall */}
+      <rect x={320 + shift} y="340" width="440" height="800" fill="#E0F2FE" stroke={INK} strokeWidth={STROKE} />
+      {[0, 1, 2].map((c) => (
+        <rect key={c} x={345 + shift + c * 135} y="440" width="118" height="630" rx="8" fill="#BAE6FD" stroke={INK} strokeWidth={STROKE} />
+      ))}
+
+      {/* Hanging Aisle Sign */}
+      <g transform={`translate(${435 + shift}, 185)`}>
+        <line x1="40" y1="-185" x2="40" y2="0" stroke={INK} strokeWidth="5" />
+        <line x1="170" y1="-185" x2="170" y2="0" stroke={INK} strokeWidth="5" />
+        <rect x="0" y="0" width="210" height="68" rx="10" fill="#16A34A" stroke={INK} strokeWidth={STROKE} />
+        <text x="105" y="45" textAnchor="middle" fill="#FFFFFF" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="30">
+          PASILLO 4
+        </text>
+      </g>
+
+      {/* Left Perspective Gondola */}
+      <polygon points={`-120,240 ${340 + shift},450 ${340 + shift},1180 -120,1480`} fill="#E2E8F0" stroke={INK} strokeWidth={STROKE} />
+      {[0, 1, 2, 3].map((row) => {
+        const yL = 420 + row * 235;
+        const yR = 570 + row * 145;
+        return (
+          <g key={`l-${row}`}>
+            <line x1="-120" y1={yL} x2={340 + shift} y2={yR} stroke={INK} strokeWidth="6" />
+            {[0, 1, 2, 3].map((col) => {
+              const t = 0.14 + col * 0.22;
+              const bx = -120 + (340 + shift + 120) * t;
+              const by = yL + (yR - yL) * t;
+              const h = 105 * (1 - t * 0.45);
+              const w = 66 * (1 - t * 0.45);
+              return (
+                <rect
+                  key={col}
+                  x={bx}
+                  y={by - h}
+                  width={w}
+                  height={h}
+                  rx="5"
+                  fill={shelfColors[(row + col) % shelfColors.length]}
+                  stroke={INK}
+                  strokeWidth="3.5"
+                />
+              );
+            })}
+          </g>
+        );
+      })}
+
+      {/* Right Perspective Gondola */}
+      <polygon points={`1200,240 ${740 + shift},450 ${740 + shift},1180 1200,1480`} fill="#CBD5E1" stroke={INK} strokeWidth={STROKE} />
+      {[0, 1, 2, 3].map((row) => {
+        const yR = 420 + row * 235;
+        const yL = 570 + row * 145;
+        return (
+          <g key={`r-${row}`}>
+            <line x1="1200" y1={yR} x2={740 + shift} y2={yL} stroke={INK} strokeWidth="6" />
+            {[0, 1, 2, 3].map((col) => {
+              const t = 0.14 + col * 0.22;
+              const bx = 1200 - (1200 - (740 + shift)) * t;
+              const by = yR + (yL - yR) * t;
+              const h = 105 * (1 - t * 0.45);
+              const w = 66 * (1 - t * 0.45);
+              return (
+                <rect
+                  key={col}
+                  x={bx - w}
+                  y={by - h}
+                  width={w}
+                  height={h}
+                  rx="5"
+                  fill={shelfColors[(row + col + 2) % shelfColors.length]}
+                  stroke={INK}
+                  strokeWidth="3.5"
+                />
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+// ==================== NEW SCENE 11: CAR INTERIOR (Auto nocturno 2.5D) ====================
+const CarInteriorBackScene = ({ parallaxX, localFrame }) => {
+  const dashShift = (localFrame * 24) % 240;
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        <linearGradient id="carNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#050A18" />
+          <stop offset="100%" stopColor="#1E293B" />
+        </linearGradient>
+      </defs>
+
+      {/* Windshield Night Highway View */}
+      <rect x="0" y="0" width="1080" height="1350" fill="url(#carNight)" />
+      {/* Moon */}
+      <circle cx={780 + parallaxX * 0.15} cy="360" r="46" fill="#FEF3C7" stroke={INK} strokeWidth="3.5" />
+      {/* Horizon city silhouettes */}
+      <path d="M-40,760 L120,680 L230,720 L380,650 L540,730 L720,660 L900,710 L1120,670 L1120,920 L-40,920 Z" fill="#0F172A" />
+      {/* Perspective Highway Road */}
+      <polygon points={`460,820 620,820 1120,1360 -40,1360`} fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+      {/* Animated passing road dashes */}
+      {[0, 1, 2, 3].map((i) => {
+        const y = 850 + ((i * 125 + dashShift) % 500);
+        const h = 18 + (y - 850) * 0.12;
+        return <rect key={i} x="532" y={y} width="16" height={h} rx="4" fill="#FBBF24" opacity="0.8" />;
+      })}
+      {/* Passing orange highway streetlamp glows */}
+      {[0, 1].map((i) => {
+        const p = ((localFrame * 0.045 + i * 0.5) % 1);
+        const lx = 460 - p * 420;
+        const rx = 620 + p * 420;
+        const ly = 790 - p * 340;
+        const r = 10 + p * 38;
+        return (
+          <g key={i} opacity={0.35 + p * 0.5}>
+            <circle cx={lx} cy={ly} r={r} fill="#FDE047" />
+            <circle cx={rx} cy={ly} r={r} fill="#FDE047" />
+          </g>
+        );
+      })}
+
+      {/* Car Seat Headrests behind Bruno */}
+      <rect x="260" y="760" width="210" height="310" rx="48" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+      <rect x="610" y="790" width="200" height="290" rx="44" fill="#172033" stroke={INK} strokeWidth={STROKE} />
+
+      {/* Car Roof Headliner & A-Pillars framing windshield */}
+      <polygon points="-40,0 1120,0 1120,250 940,250 140,250 -40,250" fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+      <polygon points="-40,180 155,220 70,1280 -40,1280" fill="#111827" stroke={INK} strokeWidth={STROKE} />
+      <polygon points="1120,180 925,220 1010,1280 1120,1280" fill="#111827" stroke={INK} strokeWidth={STROKE} />
+
+      {/* Rear-view Mirror */}
+      <rect x="530" y="210" width="20" height="65" fill="#0F172A" stroke={INK} strokeWidth="3" />
+      <rect x="420" y="265" width="240" height="72" rx="16" fill="#334155" stroke={INK} strokeWidth={STROKE} />
+      <rect x="434" y="278" width="212" height="46" rx="8" fill="#0F172A" />
+    </svg>
+  );
+};
+
+const CarInteriorFrontOverlay = ({ localFrame }) => {
+  const steerRot = Math.sin(localFrame * 0.08) * 6;
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      {/* Curved Cel-Shaded Dashboard */}
+      <path d="M-40,1235 Q540,1155 1120,1235 L1120,1960 L-40,1960 Z" fill="#111827" stroke={INK} strokeWidth={STROKE + 1} />
+      <path d="M-40,1295 Q540,1225 1120,1295 L1120,1960 L-40,1960 Z" fill="#1F2937" stroke={INK} strokeWidth={STROKE} />
+      {/* Glowing Instrument Cluster (Speedometer & RPM) */}
+      <rect x="190" y="1265" width="320" height="135" rx="28" fill="#050811" stroke={INK} strokeWidth={STROKE} />
+      <circle cx="285" cy="1335" r="46" fill="#0F172A" stroke="#22D3EE" strokeWidth="4" />
+      <line x1="285" y1="1335" x2="314" y2="1312" stroke="#EF4444" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="415" cy="1335" r="46" fill="#0F172A" stroke="#4ADE80" strokeWidth="4" />
+      <line x1="415" y1="1335" x2="438" y2="1320" stroke="#FACC15" strokeWidth="5" strokeLinecap="round" />
+      {/* Center Console Radio Screen */}
+      <rect x="580" y="1305" width="235" height="120" rx="14" fill="#050811" stroke={INK} strokeWidth={STROKE} />
+      <text x="698" y="1376" textAnchor="middle" fill="#4ADE80" fontFamily="'Consolas', monospace" fontWeight="900" fontSize="34">
+        23:54
+      </text>
+      {/* Steering Wheel */}
+      <g transform={`translate(350, 1455) rotate(${steerRot})`}>
+        <circle cx="0" cy="0" r="175" fill="none" stroke={INK} strokeWidth="42" />
+        <circle cx="0" cy="0" r="175" fill="none" stroke="#334155" strokeWidth="26" />
+        <line x1="-160" y1="0" x2="160" y2="0" stroke="#1E293B" strokeWidth="28" />
+        <line x1="0" y1="0" x2="0" y2="165" stroke="#1E293B" strokeWidth="30" />
+        <circle cx="0" cy="0" r="56" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+      </g>
+    </svg>
+  );
+};
+
+// ==================== NEW SCENE 12: SUBWAY STATION (Estación subterránea 3 AM) ====================
+const SubwayStationScene = ({ parallaxX, prop, localFrame }) => {
+  const shift = parallaxX * 0.45;
+  const flicker = ((localFrame % 29) === 9 || (localFrame % 29) === 10) ? 0.45 : 1;
+  const trainGlow = 0.55 + 0.45 * Math.sin(localFrame * 0.25);
+
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        <linearGradient id="subwayLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#A7F3D0" stopOpacity={0.34 * flicker} />
+          <stop offset="100%" stopColor="#050811" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      {/* Dark Tunnel Ceiling */}
+      <polygon points={`-140,0 1220,0 ${760 + shift},430 ${260 + shift},430`} fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+      {/* Left Tiled Station Wall */}
+      <polygon points={`-140,0 ${310 + shift},430 ${310 + shift},1140 -140,1480`} fill="#334155" stroke={INK} strokeWidth={STROKE} />
+      {/* Yellow/Red Subway Wall Stripe */}
+      <polygon points={`-140,620 ${310 + shift},720 ${310 + shift},780 -140,715`} fill="#EAB308" stroke={INK} strokeWidth="3.5" />
+
+      {/* Dark Right Tunnel & Subway Tracks */}
+      <rect x={310 + shift} y="430" width="940" height="710" fill="#070B14" stroke={INK} strokeWidth={STROKE} />
+      {/* Tunnel Archway & Glowing Train Headlights */}
+      <path d={`M${450 + shift},1140 L${450 + shift},690 A170,170 0 0,1 ${790 + shift},690 L${790 + shift},1140 Z`} fill="#020409" stroke="#1E293B" strokeWidth="6" />
+      {/* Perspective Rails */}
+      <line x1={535 + shift} y1="1140" x2={890 + shift} y2="1960" stroke="#64748B" strokeWidth="10" />
+      <line x1={685 + shift} y1="1140" x2={1220 + shift} y2="1960" stroke="#64748B" strokeWidth="10" />
+      {/* Oncoming Ghost Train Headlights */}
+      <g opacity={trainGlow}>
+        <circle cx={565 + shift} cy="935" r="24" fill="#FEF08A" />
+        <circle cx={675 + shift} cy="935" r="24" fill="#FEF08A" />
+        <circle cx={620 + shift} cy="835" r="10" fill="#EF4444" />
+      </g>
+
+      {/* Station Concrete Platform & Yellow Tactile Safety Edge */}
+      <polygon points={`-140,1480 ${310 + shift},1140 ${640 + shift},1140 ${940 + shift * 1.2},1960 -140,1960`} fill="#475569" stroke={INK} strokeWidth={STROKE} />
+      <polygon points={`${580 + shift},1140 ${640 + shift},1140 ${940 + shift * 1.2},1960 ${820 + shift * 1.2},1960`} fill="#FACC15" stroke={INK} strokeWidth={STROKE} />
+
+      {/* Hanging Subway Line Sign */}
+      <g transform={`translate(${175 + shift * 0.7}, 235)`}>
+        <line x1="40" y1="-235" x2="40" y2="0" stroke={INK} strokeWidth="6" />
+        <line x1="290" y1="-235" x2="290" y2="0" stroke={INK} strokeWidth="6" />
+        <rect x="0" y="0" width="330" height="84" rx="10" fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+        <rect x="14" y="14" width="56" height="56" rx="8" fill="#EAB308" stroke={INK} strokeWidth="3" />
+        <text x="42" y="54" textAnchor="middle" fill={INK} fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="34">H</text>
+        <text x="200" y="53" textAnchor="middle" fill="#FFFFFF" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="30">
+          {prop === 'nameless_station' ? '---' : 'ÚLTIMO 03:00'}
+        </text>
+      </g>
+
+      {/* Overhead Flickering Fluorescent Tubes */}
+      <rect x={360 + shift * 0.5} y="105" width="340" height="22" rx="6" fill="#CCFBF1" stroke={INK} strokeWidth="3.5" opacity={flicker} />
+      <polygon points={`320,127 740,127 ${860 + shift},1640 ${40 + shift},1640`} fill="url(#subwayLight)" />
+      {flicker < 0.5 && <rect x="0" y="0" width="1080" height="1920" fill="rgba(4,7,14,0.42)" />}
+    </svg>
+  );
+};
+
+// ==================== NEW SCENE 13: GAS STATION (Estación de servicio en ruta nocturna) ====================
+const GasStationScene = ({ parallaxX, localFrame }) => {
+  const shift = parallaxX * 0.45;
+  const flicker = ((localFrame % 33) === 14 || (localFrame % 33) === 15) ? 0.58 : 1;
+
+  return (
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        <linearGradient id="gasSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#040814" />
+          <stop offset="65%" stopColor="#0F172A" />
+          <stop offset="100%" stopColor="#1E293B" />
+        </linearGradient>
+        <linearGradient id="canopyLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FEF9C3" stopOpacity={0.36 * flicker} />
+          <stop offset="100%" stopColor="#FEF9C3" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      <rect x="-140" y="0" width="1360" height="1140" fill="url(#gasSky)" />
+      {/* Stars & Distant Desert Horizon */}
+      {[[120, 120], [310, 85], [640, 110], [880, 145], [960, 75]].map(([sx, sy], i) => (
+        <circle key={i} cx={sx} cy={sy} r="3.5" fill="#E2E8F0" opacity="0.85" />
+      ))}
+      <path d="M-140,1040 Q220,970 540,1020 T1220,1010 L1220,1150 L-140,1150 Z" fill="#0B1120" />
+
+      {/* Convenience Store Kiosk in Back */}
+      <g transform={`translate(${120 + shift * 0.55}, 660)`}>
+        <rect x="0" y="0" width="380" height="440" rx="8" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+        <rect x="28" y="88" width="210" height="200" rx="6" fill="#FEF3C7" opacity="0.58" stroke={INK} strokeWidth={STROKE} />
+        <rect x="260" y="130" width="96" height="310" rx="4" fill="#334155" stroke={INK} strokeWidth={STROKE} />
+        <rect x="20" y="20" width="160" height="42" rx="6" fill="#DC2626" stroke={INK} strokeWidth="3.5" />
+        <text x="100" y="49" textAnchor="middle" fill="#FFFFFF" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="24">24 HS</text>
+      </g>
+
+      {/* Asphalt Forecourt */}
+      <rect x="-140" y="1100" width="1360" height="860" fill="#1E293B" stroke={INK} strokeWidth={STROKE} />
+      <polygon points={`-140,1360 1220,1360 1220,1960 -140,1960`} fill="#0F172A" stroke={INK} strokeWidth={STROKE} />
+      {[120, 440, 760, 1060].map((dx, i) => (
+        <rect key={i} x={dx + parallaxX * 0.9 - 65} y="1600" width="130" height="20" rx="5" fill="#FBBF24" opacity="0.6" />
+      ))}
+
+      {/* Overhanging Gas Canopy Roof & Volumetric Light */}
+      <g transform={`translate(${shift * 0.7}, 0)`}>
+        {/* Canopy Light Wash */}
+        <polygon points="85,430 1005,430 1120,1450 -40,1450" fill="url(#canopyLight)" />
+        {/* Support Pillars */}
+        <rect x="210" y="430" width="34" height="710" fill="#CBD5E1" stroke={INK} strokeWidth={STROKE} />
+        <rect x="840" y="430" width="34" height="710" fill="#CBD5E1" stroke={INK} strokeWidth={STROKE} />
+        {/* Canopy Fascia */}
+        <rect x="55" y="325" width="970" height="110" rx="10" fill="#DC2626" stroke={INK} strokeWidth={STROKE} />
+        <rect x="55" y="405" width="970" height="30" fill="#FACC15" stroke={INK} strokeWidth="3.5" />
+        <text x="540" y="390" textAnchor="middle" fill="#FFFFFF" fontFamily="'Arial Black', sans-serif" fontWeight="900" fontSize="48" letterSpacing="3">
+          RUTA 9 · KM 66
+        </text>
+      </g>
+
+      {/* 2.5D Fuel Pumps */}
+      {[655, 815].map((px) => (
+        <g key={px} transform={`translate(${px + parallaxX * 0.78}, 865)`}>
+          <ellipse cx="52" cy="282" rx="68" ry="16" fill="rgba(0,0,0,0.45)" />
+          <rect x="0" y="0" width="104" height="275" rx="12" fill="#EF4444" stroke={INK} strokeWidth={STROKE} />
+          <rect x="14" y="24" width="76" height="74" rx="6" fill="#050811" stroke={INK} strokeWidth="3.5" />
+          <text x="52" y="70" textAnchor="middle" fill="#4ADE80" fontFamily="'Consolas', monospace" fontWeight="900" fontSize="24">00.00</text>
+          <path d="M104,95 Q138,145 104,210" fill="none" stroke={INK} strokeWidth="10" strokeLinecap="round" />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
 export const Stage25D = ({
-  env = 'living_room',
+  env = 'office',
   camera = 'pan-right',
   prop = null,
   localFrame = 0,
   durationInFrames = 66,
   focusX = 540,
   focusY = 980,
+  renderBackProps,
   renderActors,
+  renderFrontProps,
 }) => {
   return (
     <CameraRig
@@ -724,17 +1487,38 @@ export const Stage25D = ({
           {env === 'house_front_street' && (
             <HouseFrontStreetScene parallaxX={parallaxX} prop={prop} localFrame={localFrame} />
           )}
+          {env === 'street-night' && <StreetNightScene parallaxX={parallaxX} localFrame={localFrame} />}
+          {env === 'apartment-hallway' && (
+            <ApartmentHallwayScene parallaxX={parallaxX} prop={prop} localFrame={localFrame} />
+          )}
+          {env === 'office' && <SecurityOfficeScene parallaxX={parallaxX} prop={prop} localFrame={localFrame} />}
+          {env === 'police-station' && <PoliceStationScene parallaxX={parallaxX} localFrame={localFrame} />}
+          {env === 'supermarket' && <SupermarketScene parallaxX={parallaxX} />}
+          {env === 'car-interior' && <CarInteriorBackScene parallaxX={parallaxX} localFrame={localFrame} />}
+          {env === 'subway-station' && (
+            <SubwayStationScene parallaxX={parallaxX} prop={prop} localFrame={localFrame} />
+          )}
+          {env === 'gas-station' && <GasStationScene parallaxX={parallaxX} localFrame={localFrame} />}
+
+          {/* Back-layer stage props */}
+          {renderBackProps && renderBackProps({ parallaxX, localFrame })}
 
           {/* Mid-foreground Character Layer with stronger parallax */}
           <div
             style={{
               position: 'absolute',
               inset: 0,
-              transform: `translateX(${parallaxX * 0.95}px)`,
+              transform: `translateX(${env === 'car-interior' ? parallaxX * 0.35 : parallaxX * 0.95}px)`,
             }}
           >
             {renderActors && renderActors({ parallaxX, localFrame })}
           </div>
+
+          {/* Car dashboard foreground layer so Bruno sits inside the vehicle */}
+          {env === 'car-interior' && <CarInteriorFrontOverlay localFrame={localFrame} />}
+
+          {/* Front-layer stage props */}
+          {renderFrontProps && renderFrontProps({ parallaxX, localFrame })}
         </AbsoluteFill>
       )}
     </CameraRig>

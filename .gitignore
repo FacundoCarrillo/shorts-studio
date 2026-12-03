@@ -2,5 +2,12 @@ node_modules/
 temp_tts/
 temp_render/
 out/*.mp4
+out/*.png
+out/qps/*.mp4
+out/qps/*.png
+out/compilados/*.mp4
+logs/
+.env
+.env.local
 .DS_Store
 Thumbs.db
