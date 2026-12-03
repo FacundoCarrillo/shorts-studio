@@ -170,7 +170,7 @@ export const ChoiceOverlay = () => {
           position: 'absolute',
           left: 40,
           right: 168,
-          bottom: 312,
+          bottom: 342,
           display: 'flex',
           gap: 18,
           alignItems: 'stretch',
@@ -180,7 +180,7 @@ export const ChoiceOverlay = () => {
         <div
           style={{
             flex: 1,
-            minHeight: 305,
+            minHeight: 278,
             background: `linear-gradient(180deg, ${RED_LIGHT} 0%, ${RED} 100%)`,
             border: `7px solid ${INK}`,
             borderRadius: 28,
@@ -230,7 +230,7 @@ export const ChoiceOverlay = () => {
         <div
           style={{
             flex: 1,
-            minHeight: 305,
+            minHeight: 278,
             background: `linear-gradient(180deg, ${BLUE_LIGHT} 0%, ${BLUE} 100%)`,
             border: `7px solid ${INK}`,
             borderRadius: 28,
@@ -293,12 +293,13 @@ export const ChoiceOverlay = () => {
             background: '#0F172A',
             border: `4px solid ${INK}`,
             borderRadius: 999,
-            padding: '10px 28px',
+            padding: '10px 22px',
             fontFamily: FONT,
             fontWeight: 900,
-            fontSize: 25,
+            fontSize: 20,
             color: '#FFFFFF',
-            letterSpacing: 1,
+            letterSpacing: 0.8,
+            whiteSpace: 'nowrap',
             boxShadow: '0 6px 0 rgba(0,0,0,0.4)',
           }}
         >

@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from 'react';
+import React from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -10,8 +10,8 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
-import { useThree } from '@react-three/fiber';
 import timeline from './data/timeline.json';
+import { DroneCameraRig } from './components/DroneCameraRig';
 import { RobloxWorld3D } from './components/RobloxWorld3D';
 import { RobloxAvatar3D } from './components/RobloxAvatar3D';
 import { OneWordSubtitles } from './components/OneWordSubtitles';
@@ -427,18 +427,22 @@ const RobloxSceneBlock = ({ scene, prevProgress, worldRule, milestones }) => {
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#0F172A' }}>
-      {/* Real 3D WebGL Blocky Roblox World & Avatars */}
+      {/* Real 3D WebGL Blocky Roblox World & Avatars with Universal Cinematic Drone Camera */}
       <ThreeCanvas
         width={width}
         height={height}
         shadows
         camera={{ fov: 44, near: 0.1, far: 140, position: [0, 4.8, 12.2] }}
       >
-        <RobloxCameraRig
-          cameraType={scene.camera}
+        <DroneCameraRig
+          preset={scene.cameraPreset || scene.camera || 'orbit-dron'}
+          focusPos={[focusPos[0] * 0.35, 3.1, focusPos[2]]}
+          distScale={1.0}
           localFrame={localFrame}
+          globalFrame={scene.startFrame + localFrame}
           durationInFrames={durationInFrames}
-          focusPos={focusPos}
+          shakeIntensity={scene.camera === 'camera-shake' ? 0.38 : isDanger ? 0.1 : 0}
+          floatAmplitude={0.08}
         />
 
         <RobloxWorld3D

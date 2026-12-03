@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -9,8 +9,8 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
-import { useThree } from '@react-three/fiber';
 import timeline from '../data/timeline.json';
+import { DroneCameraRig } from './DroneCameraRig';
 
 const FONT = "'Montserrat', 'Segoe UI Black', 'Arial Black', Impact, sans-serif";
 const MONO = "'Consolas', 'Courier New', monospace";
@@ -849,34 +849,46 @@ const GiantObject3D = ({ giantType = 'locomotive', frame = 0, impactFrame = 420 
 };
 
 /**
- * Deterministic 3D Camera Controller for SabiasQue3D:
- * Starts tight on the innocent dummy, smoothly pulls back to reveal the approaching giant,
- * then shakes violently on comedic impact!
+ * Dynamic Scene-Aware Drone Camera wrapper for SabiasQue3D:
+ * Uses DroneCameraRig with smooth low-altitude tracking flights along the approaching giant machine
+ * and damped impact shake on the comedic collision!
  */
-const SabiasQueCameraRig = ({ frame = 0, totalFrames = 600, impactFrame = 420 }) => {
-  const { camera } = useThree();
-  const pullProgress = interpolate(frame, [0, impactFrame - 20], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+const SabiasQueDroneTracker = ({ frame = 0, scenes = [], impactFrame = 420 }) => {
+  const activeScene =
+    scenes.find((s) => frame >= s.startFrame && frame < s.endFrame) ||
+    scenes[scenes.length - 1] || { startFrame: 0, endFrame: 120, cameraPreset: 'fly-through' };
+  const localFrame = Math.max(0, frame - activeScene.startFrame);
+  const durationInFrames = Math.max(1, activeScene.endFrame - activeScene.startFrame);
 
-  const baseX = interpolate(pullProgress, [0, 1], [2.6, 4.4]);
-  const baseY = interpolate(pullProgress, [0, 1], [3.5, 5.2]);
-  const baseZ = interpolate(pullProgress, [0, 1], [8.8, 12.6]);
-
-  // Punchy damped camera shake on impact
+  // Damped violent impact shake right at comedic collision
   const dt = frame - impactFrame;
-  const shakeDecay = dt >= 0 && dt < 22 ? Math.exp(-dt * 0.14) : 0;
-  const sx = shakeDecay * Math.sin(dt * 2.5) * 0.75;
-  const sy = shakeDecay * Math.cos(dt * 3.1) * 0.55;
+  const impactShake = dt >= 0 && dt < 24 ? Math.exp(-dt * 0.13) * 0.85 : 0;
 
-  useLayoutEffect(() => {
-    camera.position.set(baseX + sx, baseY + sy, baseZ);
-    camera.lookAt(sx * 0.2, 2.55 + sy * 0.2, -1.8);
-    camera.updateProjectionMatrix();
-  }, [camera, baseX, baseY, baseZ, sx, sy, totalFrames]);
+  // Low-altitude tracking drone trajectory per beat (pull-back -> fly-through -> aerial-reveal -> crash-zoom)
+  const preset = activeScene.cameraPreset || 'fly-through';
+  const beatCoords =
+    activeScene.beat === 'accion'
+      ? { cameraStart: [1.6, 3.1, 6.8], cameraEnd: [3.4, 3.9, 10.4], lookAtStart: [0, 2.7, 0], lookAtEnd: [0, 2.5, -2.5] }
+      : activeScene.beat === 'remate'
+        ? { cameraStart: [4.2, 4.6, 12.6], cameraEnd: [2.4, 3.6, 9.2], lookAtStart: [0, 2.6, -1.5], lookAtEnd: [0, 2.9, -1.0] }
+        : null;
 
-  return null;
+  return (
+    <DroneCameraRig
+      preset={preset}
+      cameraStart={beatCoords ? beatCoords.cameraStart : null}
+      cameraEnd={beatCoords ? beatCoords.cameraEnd : null}
+      lookAtStart={beatCoords ? beatCoords.lookAtStart : null}
+      lookAtEnd={beatCoords ? beatCoords.lookAtEnd : null}
+      focusPos={[0, 2.7, -1.6]}
+      distScale={0.86}
+      localFrame={localFrame}
+      globalFrame={frame}
+      durationInFrames={durationInFrames}
+      shakeIntensity={impactShake}
+      floatAmplitude={0.08}
+    />
+  );
 };
 
 /**
@@ -1064,9 +1076,9 @@ export const SabiasQue3D = () => {
         shadows
         camera={{ fov: 44, near: 0.1, far: 180, position: [3.4, 4.2, 10.6] }}
       >
-        <SabiasQueCameraRig
+        <SabiasQueDroneTracker
           frame={frame}
-          totalFrames={timeline.totalFrames}
+          scenes={scenes}
           impactFrame={impactFrame}
         />
 

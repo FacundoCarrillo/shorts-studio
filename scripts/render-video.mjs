@@ -13,7 +13,8 @@ const timeline = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf8'));
 const slug = timeline.storySlug || 'short-video';
 const isSabiasQue = timeline.visualTheme === 'sabiasque-3d' || timeline.channel === 'sabiasque';
 const isRoblox = timeline.visualTheme === 'roblox' || timeline.channel === 'qps';
-const is3D = isRoblox || isSabiasQue;
+// All 3 channels (Bruno Toon 3D, Roblox 3D, Sabías Que 3D) now render real Three.js WebGL!
+const is3D = true;
 const subdir = timeline.outputSubdir || (isSabiasQue ? 'sabiasque' : isRoblox ? 'qps' : '');
 const OUT_DIR = subdir ? path.join(ROOT, 'out', subdir) : path.join(ROOT, 'out');
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -28,7 +29,7 @@ const glBackend =
 const chromiumOptions = glBackend
   ? {
       gl: glBackend,
-      ...(process.platform === 'linux' && (glBackend === 'swangle' || glBackend === 'angle')
+      ...(glBackend === 'swangle' || (process.platform === 'linux' && glBackend === 'angle')
         ? { flags: { 'enable-unsafe-swiftshader': true } }
         : {}),
     }
@@ -36,7 +37,7 @@ const chromiumOptions = glBackend
 const concurrency = Number(process.env.REMOTION_CONCURRENCY || 2);
 
 async function main() {
-  const modeLabel = isSabiasQue ? 'Sabías Que 3D WebGL' : isRoblox ? 'Roblox 3D WebGL' : 'Bruno 2.5D';
+  const modeLabel = isSabiasQue ? 'Sabías Que 3D WebGL' : isRoblox ? 'Roblox 3D WebGL' : 'Bruno Toon 3D WebGL';
   console.log(
     `1/3 Empaquetando proyecto Remotion (${modeLabel}${glBackend ? ` | gl=${glBackend}` : ''} | ${process.platform})...`
   );

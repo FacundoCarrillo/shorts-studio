@@ -34,6 +34,54 @@ function loadSabiasQueState() {
   return JSON.parse(fs.readFileSync(SQ_STATE_PATH, 'utf8'));
 }
 
+const DRONE_PRESETS = ['pull-back', 'fly-through', 'orbit-dron', 'aerial-reveal', 'crash-zoom'];
+
+/**
+ * Assigns a cinematic 3D drone cameraPreset to every micro-scene across all 3 channels
+ * based on scene beat, environment, and action — strictly never repeating the same preset
+ * on two consecutive scenes!
+ */
+function assignDroneCameraPresets(scenes = []) {
+  let prevPreset = null;
+  return scenes.map((scene, idx) => {
+    const env = String(scene.env || '').toLowerCase();
+    const beat = String(scene.beat || '').toLowerCase();
+    const cam = String(scene.camera || '').toLowerCase();
+
+    let preferred = 'orbit-dron';
+    if (idx === 0) {
+      preferred = beat === 'accion' ? 'pull-back' : 'crash-zoom';
+    } else if (beat === 'remate' || beat === 'cierre' || beat === 'decision' || beat === 'giro' || cam === 'dramatic-zoom' || cam === 'camera-shake') {
+      preferred = 'crash-zoom';
+    } else if (
+      env.includes('hallway') ||
+      env.includes('street') ||
+      env.includes('track') ||
+      env.includes('runway') ||
+      env.includes('subway') ||
+      env.includes('disaster')
+    ) {
+      preferred = idx % 2 === 0 ? 'fly-through' : 'aerial-reveal';
+    } else if (cam === 'closeup') {
+      preferred = 'pull-back';
+    } else if (cam === 'low-angle' || env.includes('space') || env.includes('ocean') || env.includes('city')) {
+      preferred = 'aerial-reveal';
+    } else if (cam === 'wide') {
+      preferred = 'orbit-dron';
+    } else {
+      preferred = DRONE_PRESETS[idx % DRONE_PRESETS.length];
+    }
+
+    // Strict anti-repeat guard: never repeat the same drone move on two consecutive scenes
+    if (preferred === prevPreset) {
+      const nextIdx = (DRONE_PRESETS.indexOf(preferred) + 1) % DRONE_PRESETS.length;
+      preferred = DRONE_PRESETS[nextIdx];
+    }
+    prevPreset = preferred;
+    return { ...scene, cameraPreset: preferred };
+  });
+}
+
 function buildSabiasQueStory(ep) {
   // Split technical intrusion neatly into 2 rhythmic chunks so badges pop smoothly
   const parts = String(ep.technicalIntrusion || '').split(/,\s*/);
@@ -752,6 +800,7 @@ export function writeCurrentEpisode(argv = process.argv.slice(2)) {
       : (sqState.currentEpisodeIndex || 0) % sqRoadmap.episodes.length;
     const ep = sqRoadmap.episodes[targetIdx];
     const story = buildSabiasQueStory(ep);
+    story.scenes = assignDroneCameraPresets(story.scenes);
     const header = [
       `// Generado automáticamente por scripts/write-episode.mjs --channel=sabiasque`,
       `// Canal: ¿Sabías Que...? | Episodio ${ep.id}/${sqRoadmap.episodes.length} (${ep.giantType})`,
@@ -775,6 +824,7 @@ export function writeCurrentEpisode(argv = process.argv.slice(2)) {
       : (qpsState.currentEpisodeIndex || 0) % qpsRoadmap.episodes.length;
     const ep = qpsRoadmap.episodes[targetIdx];
     const story = buildQpsStory(ep);
+    story.scenes = assignDroneCameraPresets(story.scenes);
     const header = [
       `// Generado automáticamente por scripts/write-episode.mjs --channel=qps`,
       `// Canal: ¿Qué Pasaría Si...? | Episodio ${ep.id}/${qpsRoadmap.episodes.length} (${ep.category})`,
@@ -796,7 +846,8 @@ export function writeCurrentEpisode(argv = process.argv.slice(2)) {
   const { season, episode } = getSeasonAndEpisode(roadmap, state, argv);
   const effectiveChoice = cliChoice || state.winningChoice || state.previousChoice;
 
-  const story = { channel: 'bruno', ...buildEpisodeStory(season, episode, effectiveChoice) };
+  const story = { channel: 'bruno', visualTheme: 'bruno-toon-3d', ...buildEpisodeStory(season, episode, effectiveChoice) };
+  story.scenes = assignDroneCameraPresets(story.scenes);
   const header = [
     `// Generado automáticamente por scripts/write-episode.mjs`,
     `// Serie: ${story.series} | ${story.seasonId} "${story.seasonTitle}" | Episodio ${story.episodeNumber}/6`,

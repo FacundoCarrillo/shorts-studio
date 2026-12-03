@@ -13,7 +13,7 @@ const timeline = JSON.parse(fs.readFileSync(TIMELINE_PATH, 'utf8'));
 const slug = timeline.storySlug || 'short';
 const isSabiasQue = timeline.visualTheme === 'sabiasque-3d' || timeline.channel === 'sabiasque';
 const isRoblox = timeline.visualTheme === 'roblox' || timeline.channel === 'qps';
-const is3D = isRoblox || isSabiasQue;
+const is3D = true;
 const subdir = timeline.outputSubdir || (isSabiasQue ? 'sabiasque' : isRoblox ? 'qps' : '');
 const OUT_DIR = subdir ? path.join(ROOT, 'out', subdir) : path.join(ROOT, 'out');
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -27,7 +27,7 @@ const glBackend =
 const chromiumOptions = glBackend
   ? {
       gl: glBackend,
-      ...(process.platform === 'linux' && (glBackend === 'swangle' || glBackend === 'angle')
+      ...(glBackend === 'swangle' || (process.platform === 'linux' && glBackend === 'angle')
         ? { flags: { 'enable-unsafe-swiftshader': true } }
         : {}),
     }
