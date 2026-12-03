@@ -87,6 +87,7 @@ jobs:
       - name: Run daily-auto pipeline (${{ steps.cfg.outputs.channel }} | ${{ steps.cfg.outputs.mode }})
         env:
           TTS_PROVIDER: ${{ secrets.TTS_PROVIDER || 'auto' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}

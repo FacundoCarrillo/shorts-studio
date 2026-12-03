@@ -27,6 +27,10 @@ const CHANNEL_VOICE_PROFILES = {
     similarity_boost: 0.80,
     style: 0.40,
     speed: 1.12,
+    geminiEnvVar: 'GEMINI_VOICE_BRUNO',
+    geminiVoice: 'Fenrir',
+    geminiStyle: 'Narrá en español rioplatense con voz grave, tensa y misteriosa de suspenso nocturno, ritmo ágil. Leé únicamente el siguiente texto sin agregar nada:',
+    geminiTempo: 1.08,
     googleEnvVar: 'GOOGLE_TTS_VOICE_BRUNO',
     googleVoice: 'es-US-Neural2-B',
     googleLang: 'es-US',
@@ -40,6 +44,10 @@ const CHANNEL_VOICE_PROFILES = {
     similarity_boost: 0.80,
     style: 0.65,
     speed: 1.15,
+    geminiEnvVar: 'GEMINI_VOICE_QPS',
+    geminiVoice: 'Puck',
+    geminiStyle: 'Narrá en español rioplatense con voz joven, muy enérgica, expresiva y dinámica estilo YouTuber de Roblox. Leé únicamente el siguiente texto sin agregar nada:',
+    geminiTempo: 1.10,
     googleEnvVar: 'GOOGLE_TTS_VOICE_QPS',
     googleVoice: 'es-US-Neural2-C',
     googleLang: 'es-US',
@@ -53,6 +61,10 @@ const CHANNEL_VOICE_PROFILES = {
     similarity_boost: 0.82,
     style: 0.20,
     speed: 1.12,
+    geminiEnvVar: 'GEMINI_VOICE_SABIASQUE',
+    geminiVoice: 'Orus',
+    geminiStyle: 'Narrá en español rioplatense con tono serio, calmo, neutral e informativo de documental enciclopédico, sin reírte. Leé únicamente el siguiente texto sin agregar nada:',
+    geminiTempo: 1.08,
     googleEnvVar: 'GOOGLE_TTS_VOICE_SABIASQUE',
     googleVoice: 'es-ES-Neural2-B',
     googleLang: 'es-ES',
@@ -266,6 +278,130 @@ async function synthesizeGoogleCloudTts(text, voiceProfile, googleVoiceName, api
     const approxDur = Math.max(1.2, tokens.length / 2.9);
     fs.writeFileSync(subPath, JSON.stringify(buildProportionalSubs(text, approxDur), null, 2));
   }
+}
+
+function writeMonoPcmWav(filePath, pcmBuf, sampleRate = 24000) {
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + pcmBuf.length, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(sampleRate * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(pcmBuf.length, 40);
+  fs.writeFileSync(filePath, Buffer.concat([header, pcmBuf]));
+}
+
+function buildActiveSpeechSubs(text, pcmMono24k, sampleRate = 24000, tempo = 1.0) {
+  const totalSamples = Math.floor(pcmMono24k.length / 2);
+  const win = Math.floor(0.01 * sampleRate);
+  const numWins = Math.ceil(totalSamples / win);
+  let firstWin = 0;
+  let lastWin = Math.max(0, numWins - 1);
+  const active = new Uint8Array(numWins);
+  for (let w = 0; w < numWins; w++) {
+    const s0 = w * win;
+    const s1 = Math.min(totalSamples, s0 + win);
+    let sum = 0;
+    for (let s = s0; s < s1; s++) {
+      const v = pcmMono24k.readInt16LE(s * 2) / 32768;
+      sum += v * v;
+    }
+    if (Math.sqrt(sum / Math.max(1, s1 - s0)) >= 0.012) active[w] = 1;
+  }
+  while (firstWin < numWins && !active[firstWin]) firstWin++;
+  while (lastWin > firstWin && !active[lastWin]) lastWin--;
+  if (firstWin >= lastWin) {
+    firstWin = 0;
+    lastWin = Math.max(1, numWins - 1);
+  }
+  const startSec = (firstWin * 0.01) / tempo;
+  const endSec = ((lastWin + 1) * 0.01) / tempo;
+  const usable = Math.max(0.25, endSec - startSec);
+  const tokens = String(text || '').trim().split(/\s+/).filter(Boolean);
+  const weights = tokens.map((w) => {
+    const base = Math.max(2, w.replace(/[¡!¿?.,;:"]/g, '').length);
+    const pauseBonus = /[.!?…]$/.test(w) ? 2.6 : /[,;:]$/.test(w) ? 1.5 : 0;
+    return base + pauseBonus;
+  });
+  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+  let cursor = startSec;
+  return tokens.map((word, idx) => {
+    const dur = (weights[idx] / totalWeight) * usable;
+    const st = Math.round(cursor * 1000);
+    cursor += dur;
+    const en = Math.max(st + 70, Math.round(cursor * 1000));
+    return { part: word, start: st, end: en };
+  });
+}
+
+async function synthesizeGeminiTts(text, voiceProfile, geminiVoiceName, apiKey, mp3Path, subPath) {
+  const model = (process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts').trim();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const prompt = `${voiceProfile.geminiStyle || 'Leé en español de forma natural:'}\n\n${text}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseModalities: ['AUDIO'],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: { voiceName: geminiVoiceName },
+          },
+        },
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`GeminiTTS HTTP ${res.status}: ${errText.slice(0, 260)}`);
+  }
+
+  const data = await res.json();
+  const inline = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+  if (!inline || !inline.data) {
+    throw new Error('GeminiTTS response missing inlineData audio');
+  }
+
+  const rateMatch = String(inline.mimeType || '').match(/rate=(\d+)/);
+  const srcRate = rateMatch ? Number(rateMatch[1]) : 24000;
+  const pcmBuf = Buffer.from(inline.data, 'base64');
+  const rawWavPath = `${mp3Path}.raw.wav`;
+  writeMonoPcmWav(rawWavPath, pcmBuf, srcRate);
+
+  const tempo = Number(voiceProfile.geminiTempo || 1.08);
+  try {
+    execFileSync(
+      FFMPEG,
+      [
+        '-y',
+        '-i', rawWavPath,
+        '-filter:a', `atempo=${tempo}`,
+        '-ar', '24000',
+        '-ac', '1',
+        '-b:a', '128k',
+        mp3Path,
+      ],
+      { stdio: 'ignore' }
+    );
+  } catch {
+    // Fallback if minimal ffmpeg lacks mp3 encoder/atempo: store clean WAV directly at mp3Path (ffmpeg decodes by header)
+    fs.copyFileSync(rawWavPath, mp3Path);
+  } finally {
+    if (fs.existsSync(rawWavPath)) fs.unlinkSync(rawWavPath);
+  }
+
+  const wordSubs = buildActiveSpeechSubs(text, pcmBuf, srcRate, tempo);
+  fs.writeFileSync(subPath, JSON.stringify(wordSubs, null, 2));
 }
 
 async function synthesizeEdgeTts(text, storyVoice, mp3Path) {
@@ -516,6 +652,8 @@ async function main() {
   }
 
   const ttsProviderPref = (process.env.TTS_PROVIDER || 'auto').trim().toLowerCase();
+  const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const geminiVoiceName = (process.env[voiceProfile.geminiEnvVar] || voiceProfile.geminiVoice || 'Fenrir').trim();
   const googleTtsKey = (process.env.GOOGLE_TTS_API_KEY || '').trim();
   const googleVoiceName = (process.env[voiceProfile.googleEnvVar] || voiceProfile.googleVoice || 'es-US-Neural2-B').trim();
   const elevenLabsKey = (process.env.ELEVENLABS_API_KEY || '').trim();
@@ -536,25 +674,32 @@ async function main() {
   }
 
   // Active engine selection:
+  // - TTS_PROVIDER=gemini -> Gemini 2.5 Flash TTS directly (FREE, no credit card, Chirp3 HD voices!)
   // - TTS_PROVIDER=google -> Google Cloud TTS directly (1M free Neural2 chars/month)
-  // - TTS_PROVIDER=auto (default) -> Google Cloud TTS if GOOGLE_TTS_API_KEY set and no ElevenLabs (or ElevenLabs first with automatic Google Cloud TTS fallback!)
+  // - TTS_PROVIDER=auto (default) -> ElevenLabs first while credits remain -> automatic fallback to Gemini TTS -> Google Cloud TTS -> Edge TTS
   let activeEngine = 'edge-tts';
-  if (ttsProviderPref === 'google' && googleTtsKey) {
+  if (ttsProviderPref === 'gemini' && geminiApiKey) {
+    activeEngine = 'gemini-tts';
+  } else if (ttsProviderPref === 'google' && googleTtsKey) {
     activeEngine = 'google-tts';
   } else if (ttsProviderPref === 'edge') {
     activeEngine = 'edge-tts';
   } else if (elevenValid) {
     activeEngine = 'elevenlabs';
+  } else if (geminiApiKey) {
+    activeEngine = 'gemini-tts';
   } else if (googleTtsKey) {
     activeEngine = 'google-tts';
   }
 
   console.log(
-    activeEngine === 'google-tts'
-      ? `TTS Engine: Google Cloud TTS (${googleVoiceName} | rate:${voiceProfile.googleRate} | pitch:${voiceProfile.googlePitch}st | SSML timestamps)`
-      : activeEngine === 'elevenlabs'
-        ? `TTS Engine: ElevenLabs (eleven_multilingual_v2 /with-timestamps | voice: ${elevenVoiceId}${googleTtsKey ? ` | respaldo: Google Cloud TTS ${googleVoiceName}` : ''})`
-        : `TTS Engine: node-edge-tts fallback (${edgeVoiceName}; cargá GOOGLE_TTS_API_KEY o ELEVENLABS_API_KEY en .env)`
+    activeEngine === 'gemini-tts'
+      ? `TTS Engine: Gemini 2.5 Flash TTS (voice: ${geminiVoiceName} | tempo: ${voiceProfile.geminiTempo}x | FREE no-card)`
+      : activeEngine === 'google-tts'
+        ? `TTS Engine: Google Cloud TTS (${googleVoiceName} | rate:${voiceProfile.googleRate} | pitch:${voiceProfile.googlePitch}st | SSML timestamps)`
+        : activeEngine === 'elevenlabs'
+          ? `TTS Engine: ElevenLabs (eleven_multilingual_v2 /with-timestamps | voice: ${elevenVoiceId}${geminiApiKey ? ` | respaldo: Gemini TTS ${geminiVoiceName}` : googleTtsKey ? ` | respaldo: Google Cloud TTS ${googleVoiceName}` : ''})`
+          : `TTS Engine: node-edge-tts fallback (${edgeVoiceName}; cargá GEMINI_API_KEY o ELEVENLABS_API_KEY en .env)`
   );
 
   const pcmChunks = [];
@@ -573,13 +718,16 @@ async function main() {
     const metaPath = `${mp3Path}.txt`;
 
     const profileSig = `st${Math.round(voiceProfile.stability * 100)}-sy${Math.round(voiceProfile.style * 100)}-s${Math.round(elevenSpeed * 100)}`;
+    const geminiSig = `${geminiVoiceName}-t${Math.round((voiceProfile.geminiTempo || 1.08) * 100)}`;
     const googleSig = `${googleVoiceName}-r${Math.round((voiceProfile.googleRate || 1.12) * 100)}-p${voiceProfile.googlePitch ?? 0}`;
     const cacheKeyFor = (eng, vId = elevenVoiceId) =>
-      eng === 'google-tts'
-        ? `gtts-${channel}-${googleSig}|${STORY.slug}|${scene.text}`
-        : eng === 'elevenlabs'
-          ? `el-${channel}-${profileSig}|eleven_multilingual_v2|${vId}|${STORY.slug}|${scene.text}`
-          : `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
+      eng === 'gemini-tts'
+        ? `gemtts-${channel}-${geminiSig}|${STORY.slug}|${scene.text}`
+        : eng === 'google-tts'
+          ? `gtts-${channel}-${googleSig}|${STORY.slug}|${scene.text}`
+          : eng === 'elevenlabs'
+            ? `el-${channel}-${profileSig}|eleven_multilingual_v2|${vId}|${STORY.slug}|${scene.text}`
+            : `edge-single|${edgeVoiceName}|${(STORY.voice && STORY.voice.rate) || '+10%'}|${STORY.slug}|${scene.text}`;
 
     const cacheKey = cacheKeyFor(activeEngine);
 
@@ -594,7 +742,9 @@ async function main() {
       console.log(`Synthesizing [${scene.id}] (${i + 1}/${STORY.scenes.length}) [${activeEngine}]: "${scene.text}"`);
       for (let attempt = 1; attempt <= 6; attempt++) {
         try {
-          if (activeEngine === 'google-tts') {
+          if (activeEngine === 'gemini-tts') {
+            await synthesizeGeminiTts(scene.text, voiceProfile, geminiVoiceName, geminiApiKey, mp3Path, subPath);
+          } else if (activeEngine === 'google-tts') {
             await synthesizeGoogleCloudTts(scene.text, voiceProfile, googleVoiceName, googleTtsKey, mp3Path, subPath);
           } else if (activeEngine === 'elevenlabs') {
             await synthesizeElevenLabs(scene.text, elevenVoiceId, elevenLabsKey, mp3Path, subPath, voiceProfile);
@@ -602,7 +752,7 @@ async function main() {
             await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
           }
           fs.writeFileSync(metaPath, cacheKeyFor(activeEngine));
-          await new Promise((r) => setTimeout(r, activeEngine === 'edge-tts' ? 750 : 180));
+          await new Promise((r) => setTimeout(r, activeEngine === 'gemini-tts' ? 2200 : activeEngine === 'edge-tts' ? 750 : 180));
           break;
         } catch (err) {
           const isLibraryPaidOnly = activeEngine === 'elevenlabs' && /HTTP 402/.test(err.message) && /paid_plan_required|library voices/i.test(err.message);
@@ -620,6 +770,14 @@ async function main() {
             activeEngine === 'elevenlabs' &&
             (/HTTP (400|401|402|403)/.test(err.message) || /quota_exceeded|detected_unusual_activity/i.test(err.message));
           if (isElevenQuotaOrAuth) {
+            if (geminiApiKey) {
+              console.warn(`  [!] ElevenLabs no disponible (${err.message}). Cambiando automáticamente a Gemini 2.5 Flash TTS (${geminiVoiceName})...`);
+              activeEngine = 'gemini-tts';
+              await synthesizeGeminiTts(scene.text, voiceProfile, geminiVoiceName, geminiApiKey, mp3Path, subPath);
+              fs.writeFileSync(metaPath, cacheKeyFor('gemini-tts'));
+              await new Promise((r) => setTimeout(r, 2200));
+              break;
+            }
             if (googleTtsKey) {
               console.warn(`  [!] ElevenLabs no disponible (${err.message}). Cambiando automáticamente a Google Cloud TTS (${googleVoiceName})...`);
               activeEngine = 'google-tts';
@@ -628,6 +786,21 @@ async function main() {
               break;
             }
             console.warn(`  [!] ElevenLabs no disponible (${err.message}). Cambiando automáticamente a node-edge-tts (${edgeVoiceName})...`);
+            activeEngine = 'edge-tts';
+            await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
+            fs.writeFileSync(metaPath, cacheKeyFor('edge-tts'));
+            break;
+          }
+          const isGeminiRateLimit = activeEngine === 'gemini-tts' && /HTTP 429/.test(err.message);
+          if (isGeminiRateLimit && attempt < 6) {
+            const waitMs = 22000;
+            console.warn(`  [!] Gemini TTS rate limit (429) en [${scene.id}]. Esperando ${waitMs / 1000}s (intento ${attempt}/5)...`);
+            await new Promise((r) => setTimeout(r, waitMs));
+            continue;
+          }
+          const isGeminiFatal = activeEngine === 'gemini-tts' && (/HTTP (400|401|403)/.test(err.message) || (isGeminiRateLimit && attempt === 6));
+          if (isGeminiFatal) {
+            console.warn(`  [!] Gemini TTS falló (${err.message}). Cambiando a node-edge-tts (${edgeVoiceName})...`);
             activeEngine = 'edge-tts';
             await synthesizeEdgeTts(scene.text, STORY.voice, mp3Path);
             fs.writeFileSync(metaPath, cacheKeyFor('edge-tts'));
