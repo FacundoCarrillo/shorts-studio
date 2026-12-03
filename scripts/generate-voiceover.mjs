@@ -28,9 +28,9 @@ const CHANNEL_VOICE_PROFILES = {
     style: 0.40,
     speed: 1.12,
     geminiEnvVar: 'GEMINI_VOICE_BRUNO',
-    geminiVoice: 'Fenrir',
-    geminiStyle: 'Narrá en español rioplatense con voz grave, tensa y misteriosa de suspenso nocturno, ritmo ágil. Leé únicamente el siguiente texto sin agregar nada:',
-    geminiTempo: 1.08,
+    geminiVoice: 'Iapetus', // alt: Alnilam
+    geminiStyle: 'Hablá RÁPIDO, firme, nítido y atrapante como un narrador viral de YouTube Shorts de suspenso, con urgencia y sin pausas lentas. Leé exactamente el siguiente texto de corrido sin agregar palabras:',
+    geminiTempo: 1.06,
     googleEnvVar: 'GOOGLE_TTS_VOICE_BRUNO',
     googleVoice: 'es-US-Neural2-B',
     googleLang: 'es-US',
@@ -45,9 +45,9 @@ const CHANNEL_VOICE_PROFILES = {
     style: 0.65,
     speed: 1.15,
     geminiEnvVar: 'GEMINI_VOICE_QPS',
-    geminiVoice: 'Puck',
-    geminiStyle: 'Narrá en español rioplatense con voz joven, muy enérgica, expresiva y dinámica estilo YouTuber de Roblox. Leé únicamente el siguiente texto sin agregar nada:',
-    geminiTempo: 1.10,
+    geminiVoice: 'Achird', // alt: Zubenelgenubi, Sadachbia
+    geminiStyle: 'Hablá RÁPIDO, joven, cercano, súper expresivo y con mucha energía estilo YouTuber viral de Roblox, ritmo ágil de Shorts y sin pausas lentas. Leé exactamente el siguiente texto de corrido sin agregar palabras:',
+    geminiTempo: 1.08,
     googleEnvVar: 'GOOGLE_TTS_VOICE_QPS',
     googleVoice: 'es-US-Neural2-C',
     googleLang: 'es-US',
@@ -62,9 +62,9 @@ const CHANNEL_VOICE_PROFILES = {
     style: 0.20,
     speed: 1.12,
     geminiEnvVar: 'GEMINI_VOICE_SABIASQUE',
-    geminiVoice: 'Orus',
-    geminiStyle: 'Narrá en español rioplatense con tono serio, calmo, neutral e informativo de documental enciclopédico, sin reírte. Leé únicamente el siguiente texto sin agregar nada:',
-    geminiTempo: 1.08,
+    geminiVoice: 'Charon', // alt: Zubenelgenubi
+    geminiStyle: 'Hablá RÁPIDO, claro y con autoridad de presentador viral de curiosidades, tono informativo atrapante y remate seco directo, sin pausas largas. Leé exactamente el siguiente texto de corrido sin agregar palabras:',
+    geminiTempo: 1.06,
     googleEnvVar: 'GOOGLE_TTS_VOICE_SABIASQUE',
     googleVoice: 'es-ES-Neural2-B',
     googleLang: 'es-ES',
@@ -404,6 +404,175 @@ async function synthesizeGeminiTts(text, voiceProfile, geminiVoiceName, apiKey, 
   fs.writeFileSync(subPath, JSON.stringify(wordSubs, null, 2));
 }
 
+/**
+ * Generates the ENTIRE episode in 1 SINGLE Gemini 2.5 Flash TTS request!
+ * Uses only 1 API call per video (3 calls/day across all 3 channels -> fits 100% inside Gemini's free daily quota!).
+ */
+async function synthesizeGeminiFullEpisode(story, channel, voiceProfile, geminiVoiceName, apiKey) {
+  const fullScript = story.scenes.map((s) => String(s.text || '').trim()).join('\n');
+  const fullWavPath = path.join(TEMP_DIR, `${story.slug}_gemini_full.wav`);
+  const fullMetaPath = `${fullWavPath}.txt`;
+  const model = (process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts').trim();
+  const cacheKey = `gemfull-v1|${model}|${channel}|${geminiVoiceName}|${story.slug}|${fullScript}`;
+
+  const isCached =
+    fs.existsSync(fullWavPath) &&
+    fs.existsSync(fullMetaPath) &&
+    fs.statSync(fullWavPath).size > 2048 &&
+    fs.readFileSync(fullMetaPath, 'utf8') === cacheKey;
+
+  if (!isCached) {
+    console.log(`Synthesizing FULL EPISODE in 1 single Gemini TTS request (${geminiVoiceName} | ${story.scenes.length} scenes)...`);
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const prompt = `${voiceProfile.geminiStyle}\n\n${fullScript}`;
+
+    let data = null;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoiceName } },
+            },
+          },
+        }),
+      });
+      if (res.status === 429 && attempt < 4) {
+        console.warn(`  [!] Gemini TTS rate limit (429). Esperando 22s (intento ${attempt}/3)...`);
+        await new Promise((r) => setTimeout(r, 22000));
+        continue;
+      }
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`GeminiTTS HTTP ${res.status}: ${errText.slice(0, 260)}`);
+      }
+      data = await res.json();
+      break;
+    }
+
+    const inline = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+    if (!inline || !inline.data) {
+      throw new Error('GeminiTTS full-episode response missing inlineData audio');
+    }
+    const rateMatch = String(inline.mimeType || '').match(/rate=(\d+)/);
+    const srcRate = rateMatch ? Number(rateMatch[1]) : 24000;
+    const pcmBuf = Buffer.from(inline.data, 'base64');
+    writeMonoPcmWav(fullWavPath, pcmBuf, srcRate);
+    fs.writeFileSync(fullMetaPath, cacheKey);
+  } else {
+    console.log(`Cached FULL EPISODE Gemini TTS (${geminiVoiceName})`);
+  }
+
+  // Decode 24kHz mono WAV -> 44.1kHz stereo WAV via ffmpeg
+  const stereoWavPath = path.join(TEMP_DIR, `${story.slug}_gemini_44k.wav`);
+  execFileSync(FFMPEG, [
+    '-y', '-i', fullWavPath,
+    '-ar', String(SAMPLE_RATE),
+    '-ac', '2',
+    '-sample_fmt', 's16',
+    stereoWavPath,
+  ], { stdio: 'ignore' });
+
+  const rawPcm = readWavDataChunk(fs.readFileSync(stereoWavPath));
+  const compacted = compactSilencePcm(rawPcm, []);
+  const spokenSec = compacted.samples / SAMPLE_RATE;
+
+  const isSabiasQue = channel === 'sabiasque';
+  const isQps = channel === 'qps';
+  const leadPadSamples = Math.floor(0.04 * SAMPLE_RATE);
+  const leadSec = leadPadSamples / SAMPLE_RATE;
+
+  let tailGapSec = 0.6;
+  if (story.choice) {
+    tailGapSec = Math.max(1.2, Math.min(3.4, 38.5 - (leadSec + spokenSec)));
+  } else if (isSabiasQue) {
+    tailGapSec = Math.max(0.6, Math.min(2.8, 19.6 - (leadSec + spokenSec)));
+  } else if (isQps) {
+    tailGapSec = Math.max(0.35, Math.min(2.4, 39.2 - (leadSec + spokenSec)));
+  } else {
+    tailGapSec = Math.max(0.5, Math.min(3.0, 38.5 - (leadSec + spokenSec)));
+  }
+  const tailSamples = Math.floor(tailGapSec * SAMPLE_RATE);
+
+  const pcmChunks = [
+    Buffer.alloc(leadPadSamples * BYTES_PER_FRAME),
+    compacted.pcm,
+    Buffer.alloc(tailSamples * BYTES_PER_FRAME),
+  ];
+  const totalSamples = leadPadSamples + compacted.samples + tailSamples;
+
+  // Distribute word & scene timestamps across exact active speech window by character/punctuation weight
+  const allWordEntries = [];
+  for (let i = 0; i < story.scenes.length; i++) {
+    const sc = story.scenes[i];
+    const tokens = String(sc.text || '').trim().split(/\s+/).filter(Boolean);
+    tokens.forEach((word, idx) => {
+      const cleanLen = Math.max(2, word.replace(/[¡!¿?.,;:"]/g, '').length);
+      const isLastInScene = idx === tokens.length - 1;
+      const pauseBonus = /[.!?…]$/.test(word) ? 2.8 : /[,;:]$/.test(word) ? 1.5 : isLastInScene ? 1.2 : 0;
+      allWordEntries.push({ sceneIdx: i, sceneId: sc.id, word, weight: cleanLen + pauseBonus });
+    });
+  }
+  const totalWeight = allWordEntries.reduce((a, w) => a + w.weight, 0) || 1;
+
+  const wordTimestamps = [];
+  const sceneBounds = story.scenes.map(() => ({ startSec: null, endSec: null }));
+  let cursorSec = leadSec;
+
+  for (const item of allWordEntries) {
+    const dur = (item.weight / totalWeight) * spokenSec;
+    const wStart = cursorSec;
+    cursorSec += dur;
+    const wEnd = Math.max(wStart + 0.08, cursorSec);
+
+    if (sceneBounds[item.sceneIdx].startSec === null) sceneBounds[item.sceneIdx].startSec = wStart;
+    sceneBounds[item.sceneIdx].endSec = wEnd;
+
+    wordTimestamps.push({
+      index: wordTimestamps.length,
+      word: item.word,
+      sceneId: item.sceneId,
+      startSec: Number(wStart.toFixed(3)),
+      endSec: Number(wEnd.toFixed(3)),
+      startFrame: Math.round(wStart * FPS),
+      endFrame: Math.max(Math.round(wStart * FPS) + 2, Math.round(wEnd * FPS)),
+    });
+  }
+
+  const timelineScenes = story.scenes.map((scene, i) => {
+    const isLast = i === story.scenes.length - 1;
+    const sStart = i === 0 ? 0 : (sceneBounds[i].startSec ?? leadSec);
+    const sEnd = isLast ? (totalSamples / SAMPLE_RATE) : (sceneBounds[i].endSec ?? sStart + 1.5);
+    return {
+      index: i,
+      id: scene.id,
+      beat: scene.beat,
+      mood: scene.mood || defaultMoodForBeat(scene.beat),
+      camera: scene.camera,
+      env: scene.env,
+      prop: scene.prop || null,
+      props: scene.props || [],
+      hud: scene.hud || {},
+      chatBubble: scene.chatBubble || null,
+      worldRule: scene.worldRule || null,
+      sfx: normalizeSfxList(scene.sfx),
+      text: scene.text,
+      actors: scene.actors,
+      startSec: Number(sStart.toFixed(3)),
+      endSec: Number(sEnd.toFixed(3)),
+      durationSec: Number((sEnd - sStart).toFixed(3)),
+      startFrame: i === 0 ? 0 : Math.round(sStart * FPS),
+      endFrame: Math.round(sEnd * FPS),
+    };
+  });
+
+  return { pcmChunks, currentSamples: totalSamples, timelineScenes, wordTimestamps };
+}
+
 async function synthesizeEdgeTts(text, storyVoice, mp3Path) {
   const name = (storyVoice && storyVoice.name) || 'es-AR-TomasNeural';
   const tts = new EdgeTTS({
@@ -702,15 +871,32 @@ async function main() {
           : `TTS Engine: node-edge-tts fallback (${edgeVoiceName}; cargá GEMINI_API_KEY o ELEVENLABS_API_KEY en .env)`
   );
 
-  const pcmChunks = [];
-  const timelineScenes = [];
-  const wordTimestamps = [];
-
-  // Tiny 40ms initial pad (< 60ms)
+  let pcmChunks = [];
+  let timelineScenes = [];
+  let wordTimestamps = [];
   let currentSamples = Math.floor(0.04 * SAMPLE_RATE);
-  pcmChunks.push(Buffer.alloc(currentSamples * BYTES_PER_FRAME));
 
-  for (let i = 0; i < STORY.scenes.length; i++) {
+  // Fast 1-request full-episode path when starting directly on Gemini 2.5 Flash TTS
+  let usedSingleRequestGemini = false;
+  if (activeEngine === 'gemini-tts') {
+    try {
+      const fullRes = await synthesizeGeminiFullEpisode(STORY, channel, voiceProfile, geminiVoiceName, geminiApiKey);
+      pcmChunks = fullRes.pcmChunks;
+      currentSamples = fullRes.currentSamples;
+      timelineScenes = fullRes.timelineScenes;
+      wordTimestamps = fullRes.wordTimestamps;
+      usedSingleRequestGemini = true;
+    } catch (err) {
+      console.warn(`  [!] Gemini TTS full-episode falló (${err.message}). Cambiando a respaldo...`);
+      activeEngine = googleTtsKey ? 'google-tts' : 'edge-tts';
+    }
+  }
+
+  if (!usedSingleRequestGemini) {
+    pcmChunks.push(Buffer.alloc(currentSamples * BYTES_PER_FRAME));
+  }
+
+  for (let i = 0; !usedSingleRequestGemini && i < STORY.scenes.length; i++) {
     const scene = STORY.scenes[i];
     const mp3Path = path.join(TEMP_DIR, `${STORY.slug}_${scene.id}.mp3`);
     const subPath = `${mp3Path}.json`;
@@ -770,7 +956,22 @@ async function main() {
             activeEngine === 'elevenlabs' &&
             (/HTTP (400|401|402|403)/.test(err.message) || /quota_exceeded|detected_unusual_activity/i.test(err.message));
           if (isElevenQuotaOrAuth) {
-            if (geminiApiKey) {
+            if (geminiApiKey && i === 0) {
+              console.warn(`  [!] ElevenLabs no disponible (${err.message}). Cambiando a Gemini 2.5 Flash TTS (1 solo pedido para todo el episodio: ${geminiVoiceName})...`);
+              try {
+                activeEngine = 'gemini-tts';
+                const fullRes = await synthesizeGeminiFullEpisode(STORY, channel, voiceProfile, geminiVoiceName, geminiApiKey);
+                pcmChunks = fullRes.pcmChunks;
+                currentSamples = fullRes.currentSamples;
+                timelineScenes = fullRes.timelineScenes;
+                wordTimestamps = fullRes.wordTimestamps;
+                usedSingleRequestGemini = true;
+                break;
+              } catch (gErr) {
+                console.warn(`  [!] Gemini TTS también falló (${gErr.message}). Bajando a siguiente respaldo...`);
+              }
+            }
+            if (geminiApiKey && !usedSingleRequestGemini) {
               console.warn(`  [!] ElevenLabs no disponible (${err.message}). Cambiando automáticamente a Gemini 2.5 Flash TTS (${geminiVoiceName})...`);
               activeEngine = 'gemini-tts';
               await synthesizeGeminiTts(scene.text, voiceProfile, geminiVoiceName, geminiApiKey, mp3Path, subPath);
@@ -823,6 +1024,8 @@ async function main() {
     } else {
       console.log(`Cached [${scene.id}] (${i + 1}/${STORY.scenes.length}) [${activeEngine}]`);
     }
+
+    if (usedSingleRequestGemini) break;
 
     execFileSync(FFMPEG, [
       '-y', '-i', mp3Path,
